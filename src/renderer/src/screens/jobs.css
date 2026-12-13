@@ -1,0 +1,113 @@
+/* "Vagas" screen (job targets). Builds on content.css (cards, fields, the import's command box). */
+
+.jobs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.jobs-row__open {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+}
+.jobs-row__open:hover {
+  border-color: var(--teal);
+}
+.jobs-markdown--split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.jobs-markdown__preview {
+  max-height: 420px;
+  overflow: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+.jobs-over {
+  color: var(--danger, #b42318);
+  font-weight: 600;
+}
+.jobs-actions-left {
+  justify-content: flex-start;
+}
+.jobs-reqs {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 14px;
+}
+.jobs-req {
+  display: grid;
+  gap: 6px;
+}
+.jobs-note {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--line);
+}
+.jobs-mode-hint {
+  width: 100%;
+  margin: 2px 0 0;
+}
+.jobs-confirm {
+  display: grid;
+  gap: 8px;
+}
+.jobs-confirm p {
+  margin: 0;
+}
+.jobs-review {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.jobs-review th,
+.jobs-review td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  width: 50%;
+}
+.jobs-noteview {
+  display: grid;
+  gap: 2px;
+}
+@media (max-width: 720px) {
+  .jobs-markdown--split,
+  .jobs-note {
+    grid-template-columns: 1fr;
+  }
+}
+.jobs-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.jobs-file__pick {
+  cursor: pointer;
+}
+.jobs-file__pick:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+[data-testid='job-file-done'] ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}

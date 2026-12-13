@@ -1,0 +1,56 @@
+# Regras gramaticais que o relatório verifica nas respostas do aluno.
+# Cada roteiro/bloco aponta quais checagens se aplicam (campo `checagens`).
+
+focos:
+  simple_present:
+    quando: "Para descrever o seu trabalho atual, o dia a dia e o que você busca."
+    exemplos: ["I'm a mobile developer.", "Most days, I write tests in Kotlin."]
+  simple_past:
+    quando: "Para narrar algo que já aconteceu: um projeto, um desafio, uma situação (STAR, 'Tell me about a time...')."
+    exemplos: ["Last year, I helped build a delivery app.", "I added a new search page."]
+
+checagens:
+  historia_no_passado:
+    descricao: "Em 'Tell me about a time...' e no projeto STAR, a história precisa estar no Simple Past, não no presente (hábito)."
+    errado: ["I talk to the client and change the design."]
+    certo: ["Two months ago, I talked to the client and changed the design."]
+
+  marcador_de_tempo:
+    descricao: "Abrir a história com um marcador de tempo."
+    exemplos: ["Last month,", "Two years ago,", "At my previous job,"]
+
+  verbo_base_apos_needed_to:
+    descricao: "Depois de 'needed to' o verbo fica na forma base."
+    errado: ["We needed to moved the data."]
+    certo: ["We needed to move the data."]
+
+  verbo_base_apos_adjetivo:
+    descricao: "Depois de 'was/were + adjetivo + to' o verbo fica na forma base."
+    certo: ["The new screen was easy to use."]
+
+  verbos_irregulares:
+    descricao: "Passado correto dos verbos mais usados."
+    pares: { build: built, write: wrote, fix: fixed, test: tested, create: created, give: gave, take: took, choose: chose, say: said, lead: led }
+
+  anos_de_experiencia:
+    descricao: "1 ano = singular; 2+ = plural. 'with' + ferramenta, 'in' + área."
+    errado: ["I have one years of experience.", "I have 4 year of experience."]
+    certo: ["I have one year of experience in mobile development.", "I have four years of experience with Python."]
+
+  formato_salario:
+    descricao: "Sempre valor + dollars + per month (ou per year)."
+    certo: ["I'm looking for five thousand dollars per month."]
+
+  ordem_star:
+    descricao: "Conte na sequência Situation, Task, Action, Result, com uma frase simples em cada etapa."
+    moldes:
+      S: "Last year, I helped build [project] with [people]."
+      T: "We needed to [add / reduce / automate]..."
+      A: "I was in charge of [part]. / I wrote / added..."
+      R: "In the end, [good result]."
+
+  acao_individual_no_star:
+    descricao: "Na etapa Action, mostrar a SUA contribuição ('I was in charge of...', 'I wrote...'), e não apenas o que o time fez."
+
+  nao_falar_mal_da_empresa:
+    descricao: "Ao dizer por que quer mudar, falar do que você busca (aprender, novos desafios, time global) e não reclamar do emprego atual."

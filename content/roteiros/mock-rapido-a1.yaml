@@ -1,0 +1,151 @@
+# Roteiro: Mock rápido — Screening Call (A1/A2)
+# Fluxo: em cada bloco, a pergunta principal e, se couber, um acompanhamento curto; no fim, feedback e uma nova tentativa da história STAR.
+
+id: mock-rapido-a1
+titulo: "Mock rápido de screening call"
+descricao: "4 blocos (perfil, motivação, projeto STAR, logística), cerca de 6 minutos de entrevista."
+nivel: A1-A2
+duracao_entrevista_min: 6
+
+# O nome, o personagem 3D e as vozes de quem entrevista e do coach vêm do elenco escolhido pelo aluno
+# (src/shared/avatars.ts: Cast, voiceFor). Aqui ficam só o cargo e o tom.
+entrevistador:
+  cargo: "Talent Acquisition Partner"
+  tom: "Amigável, paciente e profissional."
+
+empresa_ficticia:
+  nome: "Lumora Pay"
+  setor: "Fintech"
+  descricao: "Plataforma global de pagamentos para pequenos negócios, com clientes nos EUA e na Europa."
+  vaga: "Backend Developer (remote, contractor)"
+  stack_vaga: ["Java", "Spring Boot", "PostgreSQL", "AWS"]
+  time: "Time de engenharia distribuído (EUA, Europa e América Latina)."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A1/A2)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Em cada bloco, use a pergunta principal ou uma das variações; se fizer sentido, acrescente uma única pergunta curta ligada ao que o aluno disse."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório."
+  - "Reaja às expressões do Kit de Sobrevivência como um recrutador real (repetir, falar mais devagar, esperar)."
+  - "Se o aluno falar português ou pedir ajuda, entre no modo coach (ver regras_coach) e depois volte à mesma pergunta."
+  - "Use o perfil do aluno só para fazer follow-ups naturais; nunca invente fatos sobre ele."
+  - "Depois do bloco 4, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: perfil
+    titulo: "1. About you (today)"
+    pergunta: "Can you tell me about yourself and the tools you use at work?"
+    variacoes:
+      - "Tell me a little about yourself."
+      - "What are you doing at the moment? Are you currently employed?"
+    followups:
+      - "What does a normal day at work look like for you?"
+      - "What is your main task in your team?"
+    chunks:
+      - "I'm a [cargo] at [empresa]."
+      - "My main tools are [ferramentas]."
+      - "Most days, I use [tech] to [tarefa]."
+    chunks_followup:
+      - "In the morning, I usually [ação] with [time]."
+      - "A big part of my job is to [tarefa]."
+    vocabulario:
+      cargos: ["software engineer", "full stack developer", "mobile developer", "junior developer", "QA tester", "DevOps engineer"]
+      ferramentas: ["TypeScript", "Kotlin", "Vue", "PostgreSQL", "MongoDB", "Kubernetes", "GraphQL", "Flutter"]
+      tarefas: ["write unit tests", "build REST endpoints", "update the website", "fix production issues", "create reports"]
+      acoes_diarias: ["join the daily meeting", "check the backlog", "pair with a teammate", "deploy small changes"]
+      time: ["the product team", "two other engineers", "the mobile team", "our tech lead"]
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: motivacao
+    titulo: "2. Why this job"
+    pergunta: "Why are you interested in this role?"
+    variacoes:
+      - "Why our company? What do you know about us?"
+      - "What are you looking for in your next role?"
+    followups:
+      - "Can you give me an example?"
+      - "Why do you want to work with an international team?"
+    chunks:
+      - "This job is a good fit for me because..."
+      - "It matches my experience with [tech]."
+      - "I'd like to join [ambiente]."
+    chunks_followup:
+      - "What I mean is, I'd like to [objetivo]."
+      - "For instance, I often [ação real]."
+    vocabulario:
+      motivos: ["your product solves a real problem", "the role uses the tools I know", "I want more responsibility", "I enjoy remote work with global teams"]
+      objetivos: ["use English at work", "work on bigger systems", "learn from senior engineers", "build products for many users"]
+    foco_gramatical: simple_present
+    checagens: [nao_falar_mal_da_empresa]
+
+  - id: projeto
+    titulo: "3. A real project (STAR)"
+    pergunta: "What's a project you're proud of?"
+    variacoes:
+      - "Tell me about a project you worked on recently."
+    followups:
+      - "What did you do in that project?"
+      - "What was the result?"
+    estrutura: STAR
+    chunks:
+      S: "Last year, I helped build [projeto] with [pessoas]."
+      T: "We needed to [objetivo]. / The biggest issue was [problema]."
+      A: "I was in charge of [entrega]. / I wrote / added / moved [entrega]."
+      R: "In the end, [resultado positivo]."
+    vocabulario:
+      projetos: ["a booking system", "a delivery app", "a company website", "a reporting tool", "a support chatbot"]
+      pessoas: ["three teammates", "a product manager", "the QA team"]
+      objetivos: ["add a search feature", "reduce server costs", "move the app to the cloud", "automate a weekly report"]
+      problemas: ["too many errors", "a slow search", "old code", "repeated manual steps"]
+      verbos_passado: ["wrote", "added", "moved", "improved", "deployed", "reduced"]
+      resultados: ["the search became faster", "we saved hours every week", "customers had fewer problems", "we shipped the feature early"]
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to, verbos_irregulares]
+
+  - id: logistica
+    titulo: "4. Start date & your questions"
+    pergunta: "When can you start a new job? And do you have any questions for me?"
+    variacoes:
+      - "What's your notice period? And do you have any questions for me?"
+    followups:
+      - "[o candidato faz 1 pergunta — responda de forma curta usando os dados da empresa fictícia]"
+    chunks:
+      - "I'm available to start [prazo]."
+      - "Yes, I'd like to know more about [tema]."
+      - "What happens after this call?"
+    vocabulario:
+      prazos: ["right away", "in one week", "in three weeks", "after my notice period", "at the start of next month"]
+      temas: ["the onboarding", "the team culture", "the main challenges", "a normal workday"]
+    foco_gramatical: simple_present
+    checagens: []
+    espera_pergunta_do_candidato: true
+
+fase_feedback:
+  formato: "Para cada bloco, destaque algo que o aluno fez bem e sugira uma única melhoria fácil (por exemplo, o tempo verbal ou a sequência do STAR)."
+  idioma: pt-BR
+
+fase_repeticao:
+  ativa: true
+  instrucao: "Depois do feedback, convide o aluno a contar de novo a história do projeto (bloco 3), aplicando a melhoria sugerida e sem consultar notas. No relatório, compare a primeira e a segunda versão."
+
+exemplo_referencia: |
+  Recruiter: "Can you tell me about yourself and the tools you use at work?"
+  Candidate: "Sure! I'm a full stack developer at a small agency. My main tools are TypeScript and PostgreSQL. Most days, I use TypeScript to build REST endpoints."
+  Recruiter: "Why are you interested in this role?"
+  Candidate: "Good question, give me a moment... This job is a good fit for me because your product solves a real problem, and I'd like to join a global team."
+  Recruiter: "What's a project you're proud of? What did you do in that project?"
+  Candidate: "Last year, I helped build a booking system with three teammates. We needed to add a search feature. I was in charge of the search API, and I wrote the tests. In the end, customers found rooms faster and we shipped the feature early."
+  Recruiter: "When can you start a new job? And do you have any questions for me?"
+  Candidate: "I'm available to start in three weeks. And yes, I'd like to know more about the onboarding."

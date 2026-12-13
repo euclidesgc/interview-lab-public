@@ -1,0 +1,26 @@
+{
+  "version": "1.9.6-ww1",
+  "whisperCpp": {
+    "tag": "v1.9.6",
+    "commit": "96ec4d9823e9d0211944172da35f9f29134af990"
+  },
+  "emsdk": "4.0.20",
+  "poolSize": 8,
+  "sourcesSha256": "ae9b11cd81ed2d6676c3825232321ede97a91e3fc5537645d0453dfb3f801399",
+  "models": {
+    "repo": "ggerganov/whisper.cpp",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "files": {
+      "small-q5_1": {
+        "file": "ggml-small-q5_1.bin",
+        "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+        "bytes": 190085487
+      },
+      "base-q5_1": {
+        "file": "ggml-base-q5_1.bin",
+        "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+        "bytes": 59707625
+      }
+    }
+  }
+}

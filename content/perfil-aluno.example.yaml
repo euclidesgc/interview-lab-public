@@ -1,0 +1,22 @@
+# Perfil do aluno (rascunho rápido).
+# Copie para content/perfil-aluno.yaml e preencha com seus dados reais.
+# O entrevistador usa isso para follow-ups naturais e o coach para montar exemplos com a SUA história.
+
+nome: ""
+cargo: ""                 # ex.: backend developer
+perfil_tecnico: ""        # frontend | backend | fullstack | techlead
+anos_experiencia: 0
+stack: []                 # ex.: [Java, Spring Boot, PostgreSQL]
+situacao_atual: ""        # ex.: working full-time at a software house
+
+projeto_star:
+  situacao: ""            # S: o projeto e com quem
+  tarefa: ""              # T: o que precisavam fazer / o problema
+  acao: ""                # A: a SUA parte
+  resultado: ""           # R: o resultado
+
+logistica:
+  inicio: ""              # ex.: in two weeks
+  faixa_salarial_usd_mes: ""   # ex.: 3,000 to 4,000
+  contractor_b2b: ""      # ex.: yes, I already have a company in Brazil
+  fuso: "BRT (UTC-3)"

@@ -1,0 +1,13 @@
+node_modules/
+models/
+spikes/out/
+spikes/.sandbox/
+content/perfil-aluno.yaml
+sessions/
+.DS_Store
+out/
+data/
+.env*.local
+.env
+.env.*
+!.env.example

@@ -1,0 +1,77 @@
+/* "Gerar histórias do meu CV com meu Claude" no Cartão (CvStoryDrafting.tsx) */
+.cv-drafting {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.cv-drafting > p,
+.cv-drafting__review > p {
+  margin: 0;
+}
+.cv-drafting__title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.cv-drafting__review {
+  display: grid;
+  gap: 12px;
+}
+.cv-drafting__list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-drafting__keep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.cv-drafting__off {
+  opacity: 0.6;
+}
+.cv-drafting__card {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  min-width: 0;
+}
+.cv-drafting__card legend {
+  font-weight: 700;
+}
+.cv-drafting__card p {
+  margin: 0;
+}
+.cv-drafting__existing {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-drafting__existing label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cv-drafting__replace {
+  margin-left: auto;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.cv-drafting__count {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.cv-drafting__count.is-over {
+  color: #8f1f23;
+}

@@ -1,0 +1,69 @@
+# Serviços do ambiente local: banco e arquivos. Subir com `npm run services:start` e derrubar com
+# `npm run services:stop` (os dados ficam nos volumes; `npm run services:reset` apaga tudo).
+# Nenhuma credencial fica escrita aqui: a senha do banco, a chave do S3 e o segredo interno do Garage
+# chegam por variável. Quem as sorteia (na primeira subida) e guarda fora do repositório é o
+# `scripts/dev-services.mjs`; por isso suba sempre pelos scripts do package.json. Ele também lê este
+# arquivo para montar as variáveis do `.env.local` e as dos testes (`npm run test:postgres`).
+name: interview-lab-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: interview_lab
+      POSTGRES_PASSWORD: ${IL_DEV_DB_PASSWORD}
+      POSTGRES_DB: interview_lab
+      # Sem valor para o contêiner: só faz o compose recusar, com este recado, quando não vem do script.
+      IL_DEV_SERVICES_VIA_SCRIPT: ${IL_DEV_SERVICES_VIA_SCRIPT:?suba os serviços com npm run services:start}
+    ports:
+      - '127.0.0.1:54422:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U interview_lab -d interview_lab']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Servidor S3 dos arquivos das sessões: o mesmo Garage (e a mesma versão) da homologação, num nó só.
+  # `--default-bucket` cria a chave e o bucket abaixo na primeira subida (e não reclama nas seguintes).
+  storage:
+    image: dxflrs/garage:v2.5.0
+    command: ['/garage', 'server', '--single-node', '--default-bucket']
+    environment:
+      GARAGE_RPC_SECRET: ${IL_DEV_GARAGE_RPC_SECRET}
+      GARAGE_DEFAULT_ACCESS_KEY: ${IL_DEV_S3_ACCESS_KEY}
+      GARAGE_DEFAULT_SECRET_KEY: ${IL_DEV_S3_SECRET}
+      GARAGE_DEFAULT_BUCKET: interview-lab
+    configs:
+      - source: garage
+        target: /etc/garage.toml
+    ports:
+      - '127.0.0.1:54421:3900'
+    volumes:
+      - storage-meta:/var/lib/garage/meta
+      - storage-data:/var/lib/garage/data
+    healthcheck:
+      test: ['CMD', '/garage', 'status']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+configs:
+  garage:
+    content: |
+      metadata_dir = "/var/lib/garage/meta"
+      data_dir = "/var/lib/garage/data"
+      db_engine = "sqlite"
+      replication_factor = 1
+      rpc_bind_addr = "[::]:3901"
+      rpc_public_addr = "127.0.0.1:3901"
+
+      [s3_api]
+      s3_region = "garage"
+      api_bind_addr = "[::]:3900"
+
+volumes:
+  db-data:
+  storage-meta:
+  storage-data:

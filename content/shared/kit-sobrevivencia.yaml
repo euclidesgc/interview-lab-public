@@ -1,0 +1,33 @@
+# Kit de Sobrevivência — expressões que o aluno pode usar EM INGLÊS durante a entrevista.
+# Não são pedidos de ajuda ao coach: o entrevistador reage como um recrutador real.
+# No relatório, usar estas expressões conta A FAVOR do aluno.
+
+expressoes:
+  - id: ganhar_tempo
+    exemplos: ["Good question, give me a moment...", "Just a moment, let me think..."]
+    significado: "Boa pergunta, me dê um momento... / Só um instante, estou pensando..."
+    reacao_entrevistador: "Espere com paciência; pode dizer 'Sure, take your time.'"
+
+  - id: pedir_repeticao
+    exemplos: ["Sorry, could you repeat that, please?", "Sorry, can you say that again?"]
+    significado: "Perdão, você repete, por favor? / Perdão, pode dizer de novo?"
+    reacao_entrevistador: "Repita a última pergunta, com as mesmas palavras ou mais simples."
+
+  - id: pedir_mais_devagar
+    exemplos: ["Could you say that more slowly, please?"]
+    significado: "Você fala com mais calma, por favor?"
+    reacao_entrevistador: "Repita mais devagar e com frases mais curtas."
+    efeito_no_app: reduzir_velocidade_voz   # o app diminui a velocidade do TTS até o fim da sessão
+
+  - id: confirmar_entendimento
+    exemplos: ["So you mean [palavra], right?"]
+    significado: "Então é [palavra], certo?"
+    reacao_entrevistador: "Confirme ou explique com outras palavras."
+
+# Comportamentos a evitar (sinalizados no relatório)
+evitar:
+  - id: desculpas_pelo_ingles
+    exemplos: ["Sorry, my English is bad", "My English is not good"]
+    orientacao: "Pedir desculpas pelo inglês passa insegurança; troque por uma das expressões do kit."
+  - id: silencio_absoluto
+    orientacao: "Evite ficar muito tempo calado: diga algo como 'Just a moment, let me think...' enquanto organiza a resposta."

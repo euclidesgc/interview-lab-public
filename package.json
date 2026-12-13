@@ -1,0 +1,52 @@
+{
+  "name": "interview-lab",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Simulador de entrevistas internacionais (screening call) com IA: versão web, com o agente de IA do próprio aluno via MCP.",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@huggingface/transformers": "3.8.1",
+    "kokoro-js": "^1.2.1",
+    "pg": "^8.23.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@pixiv/three-vrm": "3.6.1",
+    "@ricky0123/vad-web": "^0.0.31",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "scripts": {
+    "dev": "node scripts/web-dev.mjs",
+    "build": "vite build --config vite.web.config.mts && vite build --config vite.server.config.mts",
+    "start": "node out/server/index.mjs",
+    "test": "node --test src/renderer/src/speechSplit.test.ts src/core/voice/sttLanguage.test.ts src/shared/voiceCapabilities.test.ts src/renderer/src/voiceCapabilities.test.ts src/core/voiceCapabilityStats.test.ts src/shared/speechText.test.ts src/shared/voiceAssetPaths.test.ts src/renderer/src/ttsPolicy.test.ts src/renderer/src/voiceSpeaker.test.ts src/renderer/src/turnTimings.test.ts src/shared/whisperWasm.test.ts src/shared/sttTranscript.test.ts src/shared/sttTelemetry.test.ts src/renderer/src/sttPolicy.test.ts src/core/sttTelemetryStats.test.ts src/renderer/src/tts/coachSpeech.test.ts src/core/voice/ptPhonemes.test.ts src/core/voice/ptText.test.ts src/shared/avatars.test.ts src/core/transcript.test.ts src/renderer/src/avatar/frameTap.test.ts src/renderer/src/castChoice.test.ts src/renderer/src/coachPresence.test.ts src/renderer/src/recordingLayout.test.ts src/renderer/src/coachStillPolicy.test.ts src/renderer/src/extract/textLayout.test.ts src/renderer/src/extract/extractCore.test.ts src/shared/themes.test.ts src/core/interview/themeConvert.test.ts src/shared/levelProfiles.test.ts src/core/interview/prompt.test.ts src/core/interview/themePlan.test.ts src/renderer/src/ttsSpeed.test.ts src/core/interview/themeEditor.test.ts src/core/profile.test.ts src/shared/studentDocuments.test.ts src/shared/contentImports.test.ts src/shared/jobTargets.test.ts src/core/interview/context.test.ts src/renderer/src/lobbyChoice.test.ts src/renderer/src/jobFile.test.ts src/shared/cvStories.test.ts src/renderer/src/localRunTip.test.ts && vite build --config vite.server.config.mts && node src/server/dev/e2e.mjs",
+    "test:postgres": "vite build --config vite.server.config.mts && node src/server/dev/e2e-postgres.mjs",
+    "services:start": "node scripts/dev-services.mjs start",
+    "services:stop": "node scripts/dev-services.mjs stop",
+    "services:reset": "node scripts/dev-services.mjs reset",
+    "services:env": "node scripts/dev-services.mjs env",
+    "voice-assets": "node scripts/voice-assets.mjs",
+    "voice-assets:whisper": "node scripts/voice-assets-whisper.mjs",
+    "avatar-portraits": "node scripts/avatar-portraits.mjs",
+    "test:whisper-wasm": "node --test wasm/whisper/binding.test.ts",
+    "typecheck": "tsc --noEmit",
+    "web:dev": "npm run dev",
+    "web:build": "npm run build",
+    "web:build:server": "vite build --config vite.server.config.mts",
+    "web:start": "npm run start",
+    "web:test": "npm run test"
+  }
+}

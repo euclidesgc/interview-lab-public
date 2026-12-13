@@ -1,0 +1,16 @@
+# Fora da imagem: dependências (instaladas no build), modelos locais, dados e sessões,
+# saídas de build, o perfil pessoal, segredos e o histórico do git.
+node_modules
+models
+data
+sessions
+out
+content/perfil-aluno.yaml
+.env*
+.git
+.claude
+.DS_Store
+# Spikes antigos (e as saídas deles, com tokens de teste) não entram no contexto.
+spikes
+spikes/**/out
+src/server/dev/fixtures
