@@ -41,6 +41,7 @@
     "voice-assets": "node scripts/voice-assets.mjs",
     "voice-assets:whisper": "node scripts/voice-assets-whisper.mjs",
     "avatar-portraits": "node scripts/avatar-portraits.mjs",
+    "brand:build": "node scripts/build-brand.mjs",
     "test:whisper-wasm": "node --test wasm/whisper/binding.test.ts",
     "typecheck": "tsc --noEmit",
     "web:dev": "npm run dev",
