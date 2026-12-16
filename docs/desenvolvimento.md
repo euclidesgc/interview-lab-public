@@ -100,7 +100,7 @@ npm run services:reset   # derruba e apaga os volumes e as credenciais locais
   aluno do começo ao fim: é o ensaio do que se confere no navegador depois de publicar.
 - Login central no navegador, sem o login de verdade: `npm run build && node src/server/dev/login-demo.mjs`
   sobe o login falso e o servidor apontando para ele (abra `http://localhost:8788`).
-- Agente falso (sem gastar o Claude): gere o token na interface e rode
+- Agente falso (sem gastar o seu agente de IA): gere o token na interface e rode
   `IL_MCP_URL=http://localhost:5180/mcp IL_MCP_TOKEN=il_… node src/server/dev/fake-agent.mjs`.
 - O container em modo de teste local:
 

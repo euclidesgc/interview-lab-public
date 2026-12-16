@@ -175,7 +175,7 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
     if (!imp) return;
     setError(null);
     if (!reply.trim()) {
-      setError({ text: 'Cole a resposta do Claude (o JSON) antes de enviar.' });
+      setError({ text: 'Cole a resposta da IA (o JSON) antes de enviar.' });
       return;
     }
     setBusy(true);
@@ -260,8 +260,8 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
     <div className="cv-drafting" data-testid="cv-drafting">
       <h3 className="cv-drafting__title">Histórias a partir do seu CV</h3>
       <p className="hint">
-        O seu Claude lê o CV salvo na aba CV e sugere histórias no formato STAR. Você revisa, edita e escolhe o que vai para o
-        cartão. Confira tudo: o Claude pode errar ou exagerar.
+        O seu agente de IA lê o CV salvo na aba CV e sugere histórias no formato STAR. Você revisa, edita e escolhe o que vai para o
+        cartão. Confira tudo: a IA pode errar ou exagerar.
       </p>
 
       {error && (
@@ -288,7 +288,7 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
       {!imp && (
         <div className="content__actions">
           <button type="button" className="btn btn--outline" name="cv-draft-start" disabled={busy} onClick={() => void start()}>
-            Gerar histórias do meu CV com meu Claude
+            Gerar histórias do meu CV com minha IA
           </button>
         </div>
       )}
@@ -296,9 +296,9 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
       {imp && imp.status === 'pending' && (
         <div data-testid="cv-draft-step">
           <p className="content-import__status" data-status={imp.status} aria-live="polite">
-            Aguardando o seu Claude…
+            Aguardando o seu agente de IA…
           </p>
-          <p>Rode no Claude Code (com o conector do Interview Lab):</p>
+          <p>No seu agente de IA, com o conector do Interview Lab, use o prompt <code>draft-content</code>. No Claude Code:</p>
           <p>
             <code className="content-import__command">{DRAFT_COMMAND}</code>
           </p>
@@ -309,7 +309,7 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
               if (e.currentTarget.open && promptText === null) void showPrompt();
             }}
           >
-            <summary>Sem Claude Code? Copie o pedido para qualquer Claude e cole a resposta</summary>
+            <summary>Sem o conector? Copie o pedido para qualquer IA e cole a resposta</summary>
             <div className="content__actions">
               <button type="button" className="btn btn--ghost" name="cv-copy-prompt" disabled={promptText === null} onClick={() => void copyPrompt()}>
                 {copied ? 'Copiado' : 'Copiar pedido'}
@@ -317,14 +317,14 @@ export function CvStoryDrafting({ existing, dirty, onSaved, onOpenCv }: Props) {
             </div>
             <textarea
               name="cv-prompt"
-              aria-label="Pedido para o Claude"
+              aria-label="Pedido para a IA"
               rows={8}
               readOnly
               value={promptText ?? 'Carregando…'}
               onFocus={(e) => e.currentTarget.select()}
             />
             <label className="content-field content-field--wide">
-              <span>Resposta do Claude (JSON)</span>
+              <span>Resposta da IA (JSON)</span>
               <textarea name="cv-reply" rows={8} value={reply} onChange={(e) => setReply(e.target.value)} placeholder='{"draft": {"stories": [...]}}' />
             </label>
             <div className="content__actions">

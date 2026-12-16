@@ -1199,7 +1199,7 @@ try {
     assert.equal(await call, '<student>Hello?</student>');
     // ...e o agente nunca mais chama.
     const err = await ev.waitFor((e) => e.type === 'interview' && e.event.sessionId === sid && e.event.type === 'error', T.gone + 3000, 'erro de agente sumido');
-    assert.equal(err.event.message, 'Seu agente de IA desconectou. No Claude Code, rode /mcp__interview-lab-local__entrevista de novo.');
+    assert.equal(err.event.message, 'Seu agente de IA desconectou. Use o prompt entrevista de novo (no Claude Code: /mcp__interview-lab-local__entrevista).');
     const ended = await ev.waitFor((e) => e.type === 'interview' && e.event.sessionId === sid && e.event.type === 'ended', 2000);
     assert.equal(ended.event.reason, 'error');
     // Se ele voltar, recebe o aviso de fim (para parar o loop).
@@ -1210,7 +1210,7 @@ try {
     const s = await api('POST', '/api/interview/start', { roteiroId: 'mock-rapido-a1' });
     const sid = s.json.sessionId;
     const err = await ev.waitFor((e) => e.type === 'interview' && e.event.sessionId === sid && e.event.type === 'error', T.join + 3000, 'erro de entrada');
-    assert.match(err.event.message, /^Seu agente de IA não entrou na chamada em 1 minuto\. No Claude Code, rode \/mcp__interview-lab-local__entrevista/);
+    assert.match(err.event.message, /^Seu agente de IA não entrou na chamada em 1 minuto\. Logo depois de começar a chamada, use o prompt entrevista no seu agente \(no Claude Code: \/mcp__interview-lab-local__entrevista\)/);
     const c = await api('GET', '/api/connector');
     assert.equal(c.json.awaitingAgent, false);
   });

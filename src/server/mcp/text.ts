@@ -78,6 +78,7 @@ export const PROMPT = {
   description: 'Start the Interview Lab call (you are the interviewer).',
 };
 
+/** Also copied into public/README.md (for agents without MCP prompts): keep both in sync. */
 export const PROMPT_TEXT =
   `Start the Interview Lab call now. You are the interviewer. Call the ${TOOL_NAME} tool (Interview Lab MCP server) with no arguments ` +
   '(load it first if your client defers it) and follow the instructions it returns. Answer every message by calling it again with your ' +
@@ -197,7 +198,7 @@ export const WAITING = `Still waiting for the student. Call ${TOOL_NAME} again n
 export const NOT_STARTED = `The student has not started the call yet. Call ${TOOL_NAME} again now, with no "reply", to keep waiting.`;
 export const ENDED = 'INTERVIEW OVER. The call has ended: stop calling tools now and tell the user, in one short line, that the interview ended.';
 export const RETIRED =
-  'Another Claude Code session took over this interview. Stop calling tools now and tell the user, in one short line, that this session is no longer connected to Interview Lab.';
+  'Another session of your AI agent took over this interview. Stop calling tools now and tell the user, in one short line, that this session is no longer connected to Interview Lab.';
 export const SUPERSEDED = `This call was replaced by a newer ${TOOL_NAME} call. Ignore this result.`;
 export const TOKEN_ROTATED =
   'The Interview Lab connector token was replaced. Stop calling tools now and tell the user to update the connector with the new command from the site.';
@@ -206,9 +207,9 @@ export const TOKEN_ROTATED =
 
 export function joinTimeoutMessage(ms: number, slashCommand: string): string {
   const min = Math.max(1, Math.round(ms / 60_000));
-  return `Seu agente de IA não entrou na chamada em ${min} minuto${min > 1 ? 's' : ''}. No Claude Code, rode ${slashCommand} logo depois de começar a chamada e tente de novo.`;
+  return `Seu agente de IA não entrou na chamada em ${min} minuto${min > 1 ? 's' : ''}. Logo depois de começar a chamada, use o prompt entrevista no seu agente (no Claude Code: ${slashCommand}) e tente de novo.`;
 }
 
 export function agentGoneMessage(slashCommand: string): string {
-  return `Seu agente de IA desconectou. No Claude Code, rode ${slashCommand} de novo.`;
+  return `Seu agente de IA desconectou. Use o prompt entrevista de novo (no Claude Code: ${slashCommand}).`;
 }

@@ -295,7 +295,7 @@ export function ContentImport({
     if (!imp) return;
     setError(null);
     if (!reply.trim()) {
-      setError('Cole a resposta do Claude (o JSON) antes de enviar.');
+      setError('Cole a resposta da IA (o JSON) antes de enviar.');
       return;
     }
     setBusy(true);
@@ -472,7 +472,7 @@ export function ContentImport({
                 {open.map((i) => (
                   <li key={i.id} data-import-id={i.id}>
                     <span>
-                      <strong>{targetText(i)}</strong> · {i.sourceLabel || 'sem rótulo'} · {i.status === 'drafted' ? 'rascunho pronto' : 'aguardando o Claude'}
+                      <strong>{targetText(i)}</strong> · {i.sourceLabel || 'sem rótulo'} · {i.status === 'drafted' ? 'rascunho pronto' : 'aguardando a IA'}
                     </span>
                     <button className="content-mini" name="resume-import" onClick={() => void resume(i.id)}>
                       Continuar
@@ -606,7 +606,7 @@ export function ContentImport({
             }}
           />
           <p className="hint">
-            {text.length.toLocaleString('pt-BR')} caracteres. Destino: {target === 'theme' ? 'novo tema' : `apoio ${packLevel} do tema ${packThemeId}`}. Ao continuar, o texto sobe para o seu Claude
+            {text.length.toLocaleString('pt-BR')} caracteres. Destino: {target === 'theme' ? 'novo tema' : `apoio ${packLevel} do tema ${packThemeId}`}. Ao continuar, o texto sobe para o seu agente de IA
             rascunhar.
           </p>
           <div className="content__actions">
@@ -624,9 +624,9 @@ export function ContentImport({
         <section className="content-card" data-testid="draft-step">
           <h2>Rascunho · {targetText(imp)}</h2>
           <p className="content-import__status" data-status={imp.status} aria-live="polite">
-            {imp.status === 'pending' ? 'Aguardando o seu Claude…' : 'Importação fechada.'}
+            {imp.status === 'pending' ? 'Aguardando o seu agente de IA…' : 'Importação fechada.'}
           </p>
-          <p>Rode no Claude Code (com o conector do Interview Lab):</p>
+          <p>No seu agente de IA, com o conector do Interview Lab, use o prompt <code>draft-content</code>. No Claude Code:</p>
           <p>
             <code className="content-import__command">{DRAFT_COMMAND}</code>
           </p>
@@ -635,14 +635,14 @@ export function ContentImport({
           <details className="content-import__fallback" onToggle={(e) => {
               if (e.currentTarget.open && promptText === null) void showPrompt();
             }}>
-            <summary>Sem Claude Code? Copie o pedido para qualquer Claude e cole a resposta</summary>
+            <summary>Sem o conector? Copie o pedido para qualquer IA e cole a resposta</summary>
             <div className="content__actions">
               <button className="btn btn--ghost" name="import-copy-prompt" disabled={promptText === null} onClick={() => void copyPrompt()}>
                 {copied ? 'Copiado' : 'Copiar pedido'}
               </button>
             </div>
             <textarea name="import-prompt" rows={8} readOnly value={promptText ?? 'Carregando…'} onFocus={(e) => e.currentTarget.select()} />
-            <Field label="Resposta do Claude (JSON)" wide>
+            <Field label="Resposta da IA (JSON)" wide>
               <textarea name="import-reply" rows={8} value={reply} onChange={(e) => setReply(e.target.value)} placeholder='{"draft": {...}, "uncertain": [...]}' />
             </Field>
             <button className="btn btn--primary" name="import-send-reply" disabled={busy} onClick={() => void sendReply()}>
@@ -699,7 +699,7 @@ export function ContentImport({
               <ul className="content-import__warnings">
                 {imp.review.uncertain.map((u) => (
                   <li key={`u-${u.field}`}>
-                    <code>{u.field}</code>: {u.note || 'o Claude marcou como incerto.'}
+                    <code>{u.field}</code>: {u.note || 'a IA marcou como incerto.'}
                   </li>
                 ))}
                 {imp.review.warnings.map((w) => (

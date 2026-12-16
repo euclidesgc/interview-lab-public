@@ -297,7 +297,7 @@ export function Call({ lobby, themeIds, level, job, themeMinutes, onNavigate }: 
         <h2 ref={endRef} tabIndex={-1}>
           O conector de IA não está configurado
         </h2>
-        <p>Gere o token do conector e ligue o seu Claude Code para {article} {firstName} poder conduzir a entrevista.</p>
+        <p>Gere o token do conector e ligue o seu agente de IA para {article} {firstName} poder conduzir a entrevista.</p>
         <div className="call-end__actions">
           <button className="btn btn--primary" onClick={() => onNavigate('settings', 'connector')}>
             Abrir configurações
@@ -336,8 +336,8 @@ export function Call({ lobby, themeIds, level, job, themeMinutes, onNavigate }: 
       <div className="call-end agent-wait" role="status">
         <h2>Aguardando seu agente de IA…</h2>
         <p>
-          No Claude Code (de preferência numa sessão nova), digite o comando abaixo. {capitalize(article)} {firstName} entra na chamada assim
-          que ele conectar.
+          No seu agente de IA (de preferência numa conversa nova), use o prompt <code>entrevista</code> do conector; no Claude Code,
+          é o comando abaixo. {capitalize(article)} {firstName} entra na chamada assim que ele conectar.
         </p>
         <code>{slash}</code>
       </div>

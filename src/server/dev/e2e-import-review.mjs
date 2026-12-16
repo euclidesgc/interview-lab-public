@@ -269,7 +269,7 @@ export async function importReviewTests(ctx) {
       const other = await api('POST', '/api/content-imports', { target: 'theme', sourceText: 'Theme: To Drop', sourceLabel: 'to-drop.txt' });
       await openImport();
       await page.waitFor(`document.querySelector('[data-import-id="${other.json.import.id}"]') !== null`, 10000);
-      assert.match(await textOf('[data-testid=open-imports]'), /left-open\.txt · aguardando o Claude/);
+      assert.match(await textOf('[data-testid=open-imports]'), /left-open\.txt · aguardando a IA/);
 
       await page.evaluate(`document.querySelector('[data-import-id="${other.json.import.id}"] button[name=discard-open-import]').click()`);
       await page.waitFor(`document.querySelector('[data-import-id="${other.json.import.id}"]') === null`, 10000);

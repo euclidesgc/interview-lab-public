@@ -454,7 +454,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
     if (!imp) return;
     setError(null);
     if (!reply.trim()) {
-      setError('Cole a resposta do Claude (o JSON) antes de enviar.');
+      setError('Cole a resposta da IA (o JSON) antes de enviar.');
       return;
     }
     setBusy(true);
@@ -826,7 +826,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
         <section className="content-card" data-testid="job-crossref">
           <h2>Cruzamento com o CV</h2>
           <p className="hint">
-            O seu Claude lê a vaga, o seu CV e o seu cartão e sugere requisitos e notas. Você revisa antes de aplicar.
+            O seu agente de IA lê a vaga, o seu CV e o seu cartão e sugere requisitos e notas. Você revisa antes de aplicar.
           </p>
           {hasCv === false && (
             <p className="notice" data-testid="job-no-cv">
@@ -836,7 +836,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
           {!imp && (
             <div className="content__actions jobs-actions-left">
               <button className="btn btn--ghost" name="job-crossref" disabled={busy} onClick={() => void startCrossRef()}>
-                Atualizar cruzamento com meu Claude
+                Atualizar cruzamento com minha IA
               </button>
             </div>
           )}
@@ -844,9 +844,9 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
           {imp && imp.status === 'pending' && (
             <div data-testid="job-draft-step">
               <p className="content-import__status" data-status={imp.status} aria-live="polite">
-                Aguardando o seu Claude…
+                Aguardando o seu agente de IA…
               </p>
-              <p>Rode no Claude Code (com o conector do Interview Lab):</p>
+              <p>No seu agente de IA, com o conector do Interview Lab, use o prompt <code>draft-content</code>. No Claude Code:</p>
               <p>
                 <code className="content-import__command">{DRAFT_COMMAND}</code>
               </p>
@@ -857,7 +857,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
                   if (e.currentTarget.open && promptText === null) void showPrompt();
                 }}
               >
-                <summary>Sem Claude Code? Copie o pedido para qualquer Claude e cole a resposta</summary>
+                <summary>Sem o conector? Copie o pedido para qualquer IA e cole a resposta</summary>
                 <div className="content__actions jobs-actions-left">
                   <button className="btn btn--ghost" name="job-copy-prompt" disabled={promptText === null} onClick={() => void copyPrompt()}>
                     {copied ? 'Copiado' : 'Copiar pedido'}
@@ -865,7 +865,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
                 </div>
                 <textarea name="job-prompt" rows={8} readOnly value={promptText ?? 'Carregando…'} onFocus={(e) => e.currentTarget.select()} />
                 <label className="content-field content-field--wide">
-                  <span>Resposta do Claude (JSON)</span>
+                  <span>Resposta da IA (JSON)</span>
                   <textarea name="job-reply" rows={8} value={reply} onChange={(e) => setReply(e.target.value)} placeholder='{"draft": {...}, "uncertain": [...]}' />
                 </label>
                 <button className="btn btn--primary" name="job-send-reply" disabled={busy} onClick={() => void sendReply()}>
@@ -899,7 +899,7 @@ export function Jobs({ onNavigate, onBack, onUseJob }: Props) {
                 <table className="jobs-review">
                   <thead>
                     <tr>
-                      <th scope="col">Sugestão do Claude</th>
+                      <th scope="col">Sugestão da IA</th>
                       <th scope="col">Agora</th>
                     </tr>
                   </thead>

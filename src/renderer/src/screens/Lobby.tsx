@@ -332,12 +332,12 @@ export function Lobby({
       : connector.phase === 'rejected'
         ? { tone: 'warn', text: 'Conector de IA com token antigo' }
         : connector.phase === 'pending'
-          ? { tone: 'wait', text: 'Conector de IA aguardando o Claude Code' }
+          ? { tone: 'wait', text: 'Conector de IA aguardando o seu agente' }
           : connector.phase === 'ready'
             ? { tone: 'ok', text: 'Conector de IA pronto' }
             : { tone: 'ok', text: 'Agente de IA conectado' };
   // "Conectado" = o aluno já gerou o token do conector. O agente só entra depois que a chamada começa
-  // (o aluno roda o comando no Claude Code), então não dá para exigir o agente on-line aqui.
+  // (o aluno começa a entrevista no agente de IA dele), então não dá para exigir o agente on-line aqui.
   // O microfone não é obrigatório: sem ele, o aluno responde digitando.
   const connected = Boolean(connector?.hasToken);
   // Dica de rodar na máquina do aluno: só no site publicado, até o aluno fechar.

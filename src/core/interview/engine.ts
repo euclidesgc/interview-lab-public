@@ -220,7 +220,7 @@ export class InterviewSession {
       this.adapter = adapter;
       adapter.onUnexpectedExit((message) => this.fail(message));
     } catch (e) {
-      this.fail(e instanceof Error ? e.message : 'Não foi possível abrir o Claude Code.');
+      this.fail(e instanceof Error ? e.message : 'Não foi possível falar com o seu agente de IA.');
       return;
     }
     if (this.context) {
@@ -310,7 +310,7 @@ export class InterviewSession {
       // Já encerrada: desligou antes (abandoned) ou o agente caiu no meio (fail() encerrou com 'error').
       const outcome = this.finished ? (this.endReason === 'error' ? 'failed' : 'abandoned') : timedOut ? 'timeout' : 'failed';
       this.deps.onAgentTurn?.(Date.now() - t0, first, outcome);
-      if (!this.finished) this.fail(e instanceof Error ? e.message : 'Falha ao falar com o Claude Code.');
+      if (!this.finished) this.fail(e instanceof Error ? e.message : 'Falha ao falar com o seu agente de IA.');
       return;
     } finally {
       clearTimeout(timer);
