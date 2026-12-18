@@ -48,7 +48,9 @@ export async function themeStorageContract(
   o: { contentDir: string; userId: string; tag: string; scratch: boolean },
 ): Promise<{ seededNow: boolean }> {
   const seed = readContentSeed(o.contentDir);
-  const [bundle] = seed.bundles;
+  // The checks below use the old mock (theme screening-call); the seed holds every built-in theme.
+  const bundle = seed.bundles.find((x) => x.theme.id === 'screening-call');
+  assert.ok(bundle, 'the seed has the screening-call theme');
   const seededNow = await storage.seedThemeContent(seed);
   assert.equal(await storage.seedThemeContent(seed), false, 'the seed runs only on a storage without themes');
   assert.match(await seedThemeContent(storage, o.contentDir), /já estavam no armazenamento/);
@@ -165,6 +167,6 @@ export async function yamlFallbackCheck(emptyStorage: Storage, contentDir: strin
   assert.equal(loaded.source, 'yaml');
   assert.equal(loaded.themeId, 'screening-call');
   assert.equal(buildSystemPrompt(loaded.content, NAMES, 'male'), yamlPrompt(contentDir));
-  assert.deepEqual((await listThemeSummaries(emptyStorage, contentDir)).map((t) => t.id), ['screening-call']);
+  assert.deepEqual((await listThemeSummaries(emptyStorage, contentDir)).map((t) => t.id), readContentSeed(contentDir).bundles.map((b) => b.theme.id));
   await assert.rejects(loadThemeContent(emptyStorage, contentDir, 'nao-existe', null), (e: Error) => e.name === 'ThemeNotFoundError');
 }

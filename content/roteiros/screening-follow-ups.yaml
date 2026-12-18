@@ -1,0 +1,256 @@
+# Roteiro: Screening call com follow-ups e "Why?" (A1-A2)
+# Fluxo: em cada bloco, a pergunta principal e um follow-up curto que cava a resposta ("Why...?", "What do you mean by...?").
+
+id: screening-follow-ups
+titulo: "Screening call: follow-ups and why"
+descricao: "A1-A2 · 4 blocos (trajetória, stack, vaga global, inglês no trabalho) com follow-ups de Why/Because, cerca de 7 minutos."
+tipo: screening
+nivel: A1-A2
+nivel_pacote: A1
+duracao_entrevista_min: 7
+
+entrevistador:
+  cargo: "Talent Acquisition Partner"
+  tom: "Amigável, curioso e paciente; gosta de perguntar o porquê das respostas."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A1/A2)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Em cada bloco, use a pergunta principal ou uma das variações e depois UM follow-up curto ligado a uma palavra que o aluno disse (Why...?, What do you mean by...?, Can you give me an example?)."
+  - "Se o aluno responder um 'Why' sem motivo, pergunte de novo de forma simples: 'Why is that?'."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório (verbo, preposição ou falta do Because)."
+  - "Reaja às expressões do Kit de Sobrevivência como um recrutador real (repetir, falar mais devagar, esperar)."
+  - "Use o perfil do aluno só para fazer follow-ups naturais; nunca invente fatos sobre ele."
+  - "Depois do bloco 4, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: background
+    titulo: "1. Your background"
+    proposito: "Resumir a trajetória profissional em poucas frases, com cargo, área e anos."
+    pergunta: "Can you walk me through your background?"
+    intencao: "Entender o caminho do aluno até hoje e se ele combina com a vaga."
+    variacoes:
+      - "Tell me about your career so far."
+    followups:
+      - "Why did you choose this area?"
+    chunks:
+      - "I started my career as [cargo inicial]."
+      - "Now I work as [cargo] for [setor]."
+      - "I have [anos] years of experience in [área]."
+    chunks_followup:
+      - "I chose this area because I like [motivo]."
+    vocabulario:
+      cargos_iniciais: ["a support analyst", "an IT intern", "a junior developer", "a freelance developer", "a QA tester"]
+      cargos: ["a backend developer", "a frontend developer", "a full stack developer", "a QA analyst", "a data engineer"]
+      setores: ["a fintech", "an e-commerce company", "a software house", "a bank", "a startup"]
+      anos: ["two", "three", "four", "five", "six"]
+      areas: ["web development", "mobile apps", "software testing", "cloud systems"]
+      motivos: ["solving problems", "building things people use", "working with data", "learning new tools"]
+    explicacao: "Conte a trajetória em ordem: como começou, o que faz hoje, quantos anos. Use 'as' para cargo, 'for' para o tipo de empresa e 'in' para a área."
+    resposta_modelo: "I started my career as a support analyst. Now I work as a backend developer for a fintech. I have four years of experience in web development."
+    pergunta_simples: "What was your first job in tech? What is your job now?"
+    foco_gramatical: simple_present
+    checagens: [anos_de_experiencia, preposicoes_trabalho]
+
+  - id: stack
+    titulo: "2. Your current stack"
+    proposito: "Listar as tecnologias do dia a dia e dizer por que prefere uma delas."
+    pergunta: "What's your current stack?"
+    intencao: "Ver se a stack do aluno combina com a da vaga e se ele explica as escolhas."
+    variacoes:
+      - "What tools and technologies do you use in your job today?"
+    followups:
+      - "Why do you prefer that tool?"
+    chunks:
+      - "My current stack is [linguagem], [framework] and [banco de dados]."
+      - "I work with [ferramenta] every day to [tarefa]."
+      - "I have [anos] years of experience with [ferramenta]."
+      - "I'm still learning [ferramenta], but I know the basics."
+    chunks_followup:
+      - "Because it is [qualidade]."
+      - "For example, I [ação no passado] with it."
+    vocabulario:
+      linguagens: ["Java", "Python", "TypeScript", "C#", "Go"]
+      frameworks: ["Spring Boot", "Node.js", "React", "Django", ".NET"]
+      bancos_de_dados: ["PostgreSQL", "MySQL", "MongoDB", "SQL Server"]
+      ferramentas: ["Docker", "AWS", "Git", "Kafka", "Redis"]
+      tarefas: ["build REST APIs", "deploy small services", "write automated tests", "manage the database"]
+      anos: ["two", "three", "four", "five"]
+      qualidades: ["fast and easy to maintain", "simple to test", "very popular, with good docs", "safe for big systems"]
+      acoes_no_passado: ["built a REST API", "created a payment service", "fixed slow queries", "deployed a new feature"]
+    explicacao: "Diga a stack numa frase, com 'with' antes das ferramentas. No follow-up 'Why...?', comece com 'Because' e dê um motivo concreto ou um exemplo."
+    resposta_modelo: "My current stack is Java, Spring Boot and PostgreSQL. I work with Docker every day to deploy small services. I prefer Spring Boot because it is simple to test."
+    pergunta_simples: "What tools do you use at work?"
+    foco_gramatical: simple_present
+    checagens: [anos_de_experiencia]
+
+  - id: global-role
+    titulo: "3. Why a global role"
+    proposito: "Explicar a motivação para trabalhar num time internacional, com um motivo real."
+    pergunta: "Why are you looking for a global role?"
+    intencao: "Saber se o aluno busca a vaga por crescimento e não por fugir do emprego atual."
+    variacoes:
+      - "Why do you want to work for an international company?"
+    followups:
+      - "What do you mean by that?"
+    chunks:
+      - "I'm looking for a global role because I want [objetivo]."
+      - "I enjoy [atividade]."
+    chunks_followup:
+      - "I mean that I want to [ação futura]."
+      - "For example, I [ação real] in English."
+    vocabulario:
+      objetivos: ["bigger technical challenges", "to grow as a developer", "global exposure", "to learn from senior engineers"]
+      atividades: ["working with people from other countries", "building products for many users", "using English every day"]
+      acoes_futuras: ["work on bigger systems", "practice English every day", "learn new technologies", "help the team deliver faster"]
+      acoes_reais: ["read documentation", "write my pull requests", "watch technical videos", "write commit messages"]
+    explicacao: "Responda o 'Why' com 'because' e fale do futuro (crescer, aprender, desafios). Não reclame do emprego atual. Se o recrutador perguntar 'What do you mean by...?', explique com 'I mean that...' ou dê um exemplo."
+    resposta_modelo: "I'm looking for a global role because I want bigger technical challenges. I enjoy working with people from other countries. For example, I read documentation in English every day."
+    pergunta_simples: "Why do you want to work for a company in another country?"
+    foco_gramatical: simple_present
+    checagens: [nao_falar_mal_da_empresa, porque_com_motivo, verbo_base_apos_to]
+
+  - id: english
+    titulo: "4. English at work"
+    proposito: "Mostrar com segurança como usa o inglês no trabalho, sem pedir desculpas."
+    pergunta: "Have you worked in English before? Are you comfortable in meetings?"
+    intencao: "Avaliar a confiança do aluno para falar inglês em reuniões e com clientes."
+    variacoes:
+      - "Do you use English at work? How do you feel in meetings in English?"
+    followups:
+      - "Can you give me an example?"
+      - "Have you worked with clients in other time zones?"
+    chunks:
+      - "I [tarefa em inglês] in English every day."
+      - "I'm practicing my speaking, and I can explain my ideas clearly."
+      - "Not yet, but I'm used to [rotina remota]."
+    chunks_followup:
+      - "For example, last month I [exemplo] in English."
+    vocabulario:
+      tarefas_em_ingles: ["read documentation", "write code and commits", "write pull requests", "watch technical videos"]
+      rotinas_remotas: ["remote work", "daily standups on video", "async messages on Slack", "Jira tickets"]
+      exemplos: ["presented a demo", "joined a call with a client", "wrote a technical document", "answered questions on Slack"]
+    explicacao: "Nunca comece com 'Sorry, my English is bad'. Diga o que você já faz em inglês e que está praticando. Se ainda não trabalhou com clientes de fora, use 'Not yet, but...'."
+    resposta_modelo: "I read documentation and write pull requests in English every day. I'm practicing my speaking, and I can explain my ideas clearly. For example, last month I presented a demo in English."
+    pergunta_simples: "Do you use English at work?"
+    foco_gramatical: simple_present
+    checagens: []
+
+erros_comuns:
+  - errado: "I work like developer in a fintech."
+    certo: "I work as a developer for a fintech."
+    explicacao: "Cargo com 'as' (não 'like'); tipo de empresa com 'for'."
+  - errado: "I have 3 years of experience with web development."
+    certo: "I have three years of experience in web development."
+    explicacao: "'in' + área; 'with' + ferramenta (with Java, with React)."
+  - errado: "Why? Because yes."
+    certo: "Because I want bigger technical challenges."
+    explicacao: "Depois do 'Because', dê um motivo real ou um exemplo."
+  - errado: "Sorry, my English is not good."
+    certo: "I'm practicing my speaking every day."
+    explicacao: "Não peça desculpas pelo inglês; fale do que você já faz."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: background
+        chunks:
+          - "I started as [cargo inicial] at [setor], where I [conquista]."
+          - "Then I moved to [cargo], and now I [responsabilidade]."
+          - "That path brought me to roles like this one."
+        chunks_followup:
+          - "I chose this area because I enjoy [motivo], and I saw the impact of [resultado]."
+        vocabulario:
+          cargos_iniciais: ["a support analyst", "a junior developer", "an intern"]
+          setores: ["a software house", "a bank", "an e-commerce company"]
+          conquistas: ["learned SQL by fixing real issues", "automated our first reports", "built internal tools"]
+          cargos: ["a backend role", "a full stack role", "a mobile team"]
+          responsabilidades: ["own the payment services", "lead small features end to end", "review most pull requests"]
+          motivos: ["solving problems with data", "building tools people use", "making systems faster"]
+          resultados: ["my first automation", "a faster checkout flow", "better internal tools"]
+        explicacao: "No B1, conte a trajetória como uma linha (comecei, mudei, hoje) e ligue o fim à vaga. 20 a 40 segundos bastam."
+        resposta_modelo: "I started as a support analyst at a software house, where I learned SQL by fixing real issues. Then I moved to a backend role, and now I own the payment services. That path brought me to roles like this one."
+      - id: stack
+        chunks:
+          - "My current stack is [stack], with [ferramenta de teste] for tests and [ferramenta de ci] for CI."
+          - "I've used [tecnologia] for [tempo], so I can work independently with it."
+        chunks_followup:
+          - "I prefer [tecnologia] because [motivo técnico]."
+        vocabulario:
+          stacks: ["Java, Spring Boot and PostgreSQL", "TypeScript, Node.js and MongoDB", "Python, FastAPI and AWS"]
+          ferramentas_de_teste: ["JUnit", "Jest", "pytest", "Cypress"]
+          ferramentas_de_ci: ["GitHub Actions", "GitLab CI", "Jenkins"]
+          tecnologias: ["Spring Boot", "TypeScript", "PostgreSQL", "Docker"]
+          tempos: ["three years", "about four years", "most of my career"]
+          motivos_tecnicos: ["it has a large ecosystem", "type safety catches bugs early", "it scales well for our traffic"]
+        explicacao: "Mostre profundidade: anos com a tecnologia, o que faz sozinho e uma razão técnica para a preferência."
+        resposta_modelo: "My current stack is Java, Spring Boot and PostgreSQL, with JUnit for tests and GitHub Actions for CI. I've used Spring Boot for about four years, so I can work independently with it."
+      - id: global-role
+        chunks:
+          - "I've learned a lot at my current company, and now I want [objetivo]."
+          - "An international team would give me [benefício]."
+        chunks_followup:
+          - "What I mean is, I want to [ação futura], for example [exemplo]."
+        vocabulario:
+          objetivos: ["more ownership", "international exposure", "a bigger technical scope"]
+          beneficios: ["experience with large-scale systems", "more diverse ways of working", "contact with senior engineers"]
+          acoes_futuras: ["work on products with global users", "grow into a senior role", "improve my communication skills"]
+          exemplos: ["designing APIs used in many countries", "joining design discussions", "mentoring newer developers"]
+        explicacao: "Agradeça o que aprendeu no emprego atual e fale do próximo passo. Isso mostra motivação sem crítica."
+        resposta_modelo: "I've learned a lot at my current company, and now I want international exposure. An international team would give me experience with large-scale systems."
+      - id: english
+        chunks:
+          - "I'm confident with technical topics, and I'm still improving in [situação difícil]."
+          - "I've worked with [região] clients, and I adjusted my schedule to overlap by [número de horas] hours."
+        chunks_followup:
+          - "For example, I [exemplo] with a [região] team."
+        vocabulario:
+          situacoes_dificeis: ["fast conversations", "informal small talk", "long meetings"]
+          regioes: ["US", "European", "Canadian"]
+          numeros_de_horas: ["four", "five", "six"]
+          exemplos: ["ran weekly demos", "planned a release", "solved a production issue"]
+        explicacao: "Seja honesto: diga onde é forte e onde ainda melhora. Números (horas em comum) dão credibilidade."
+        resposta_modelo: "I'm confident with technical topics, and I'm still improving in fast conversations. I've worked with US clients, and I adjusted my schedule to overlap by four hours."
+    erros_comuns:
+      - errado: "I work in this company since 2021."
+        certo: "I've worked at this company since 2021."
+        explicacao: "Com 'since' + algo que continua até hoje, use Present Perfect."
+      - errado: "I left because my boss was terrible."
+        certo: "I've learned a lot there, and now I want more ownership."
+        explicacao: "Fale do que você busca, não do que deu errado."
+    exemplo_referencia: |
+      Recruiter: "Can you walk me through your background?"
+      Candidate: "I started as a support analyst at a software house, where I learned SQL by fixing real issues. Then I moved to a backend role, and now I own the payment services."
+      Recruiter: "What's your current stack?"
+      Candidate: "My current stack is Java, Spring Boot and PostgreSQL, with JUnit for tests and GitHub Actions for CI. I prefer Spring Boot because it has a large ecosystem."
+      Recruiter: "Why are you looking for a global role?"
+      Candidate: "I've learned a lot at my current company, and now I want international exposure. What I mean is, I want to work on products with global users."
+      Recruiter: "Have you worked in English before? Are you comfortable in meetings?"
+      Candidate: "I'm confident with technical topics, and I'm still improving in fast conversations. I've worked with US clients, and I adjusted my schedule to overlap by four hours."
+
+exemplo_referencia: |
+  Recruiter: "Can you walk me through your background?"
+  Candidate: "Sure. I started my career as an IT intern. Now I work as a backend developer for a fintech. I have three years of experience in web development."
+  Recruiter: "Why did you choose this area?"
+  Candidate: "I chose this area because I like solving problems."
+  Recruiter: "What's your current stack?"
+  Candidate: "My current stack is Java, Spring Boot and PostgreSQL. I prefer Spring Boot, and I work with Docker every day to deploy small services."
+  Recruiter: "Why do you prefer that tool?"
+  Candidate: "Because it is simple to test. For example, I built a REST API with it."
+  Recruiter: "Why are you looking for a global role?"
+  Candidate: "Let me think for a second... I'm looking for a global role because I want to grow as a developer."
+  Recruiter: "What do you mean by that?"
+  Candidate: "I mean that I want to work on bigger systems."
+  Recruiter: "Have you worked in English before? Are you comfortable in meetings?"
+  Candidate: "I read documentation in English every day. I'm practicing my speaking, and I can explain my ideas clearly."

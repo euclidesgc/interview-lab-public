@@ -76,7 +76,11 @@ test('shared YAML → libraries: survival phrases (use/avoid) and grammar points
   const { grammarPoints, survivalPhrases } = libs();
   for (const g of grammarPoints) assert.deepEqual(validateGrammarPoint(g), g);
   for (const s of survivalPhrases) assert.deepEqual(validateSurvivalPhrase(s), s);
-  assert.deepEqual(grammarPoints.filter((g) => g.kind === 'focus').map((g) => g.id), ['simple_present', 'simple_past']);
+  // The two base focuses come first (the older content and the golden prompt rely on them); the rest are extras.
+  const focuses = grammarPoints.filter((g) => g.kind === 'focus').map((g) => g.id);
+  assert.deepEqual(focuses.slice(0, 2), ['simple_present', 'simple_past']);
+  for (const id of ['present_vs_past', 'want_to_future']) assert.ok(focuses.includes(id), id);
+  assert.equal(new Set(grammarPoints.map((g) => g.id)).size, grammarPoints.length, 'distinct grammar ids');
   assert.ok(grammarPoints.some((g) => g.kind === 'check' && g.pairs && g.pairs.length > 3));
   assert.ok(grammarPoints.some((g) => g.kind === 'check' && g.templates?.S && g.templates.R));
   assert.ok(survivalPhrases.filter((s) => s.kind === 'use').length >= 4);

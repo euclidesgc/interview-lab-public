@@ -1,0 +1,305 @@
+# Roteiro: Cultural fit — como você trabalha (A2)
+# Fluxo: cinco perguntas curtas sobre o jeito de trabalhar; cada resposta segue resposta → motivo → exemplo, no presente.
+
+id: cultural-fit
+titulo: "Cultural fit: how you work"
+descricao: "A2 · 5 blocos (ambiente de trabalho, organização no remoto, pontos fortes, planos de carreira, combina com o time?), cerca de 7 minutos."
+tipo: behavioral
+nivel: A2
+nivel_pacote: A1
+duracao_entrevista_min: 7
+
+entrevistador:
+  cargo: "Engineering Manager"
+  tom: "Caloroso, curioso e direto."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A2)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Em cada bloco, depois da resposta, faça no máximo um acompanhamento curto: 'Why?', 'Can you give me an example?' ou o follow-up do bloco."
+  - "Reaja de forma breve e natural ('Great.', 'I see.', 'Interesting.') antes da próxima pergunta."
+  - "Se o aluno não trabalhou remoto, aceite a rotina de estudo ou de um projeto pessoal como resposta."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes (presente nas preferências, want to + verbo, good at + -ing)."
+  - "Reaja às expressões do Kit de Sobrevivência como um gestor real (repetir, falar mais devagar, dizer a palavra pedida e esperar)."
+  - "Depois do bloco 5, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: work-environment
+    titulo: "1. Your best work environment"
+    proposito: "Descrever o ambiente em que rende mais, com um motivo."
+    pergunta: "What kind of work environment do you work best in?"
+    intencao: "Ver se o jeito de trabalhar do candidato combina com o time e se ele se conhece."
+    variacoes:
+      - "Where do you do your best work?"
+    followups:
+      - "Why?"
+      - "What helps you most?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I work best in a [adjetivo] environment."
+      - "I like [condição de trabalho] because [motivo]."
+    chunks_followup:
+      - "It helps me [benefício]."
+      - "For example, I [ação]."
+    vocabulario:
+      adjetivos: ["quiet", "friendly", "flexible", "structured", "calm"]
+      condicoes_de_trabalho: ["clear goals", "time to focus", "honest feedback", "flexible hours", "a supportive team"]
+      motivos: ["I can focus", "I can plan my day", "I learn faster", "I feel safe to ask questions"]
+      beneficios: ["focus", "plan my day", "finish on time", "learn new things"]
+      acoes: ["share my progress every day", "ask questions early", "turn off notifications to focus", "read the tasks before I start"]
+    explicacao: "Use a fórmula resposta → motivo → exemplo, tudo no presente: 'I work best in…', '…because…', 'For example, I…'."
+    resposta_modelo: "I work best in a quiet environment. I like honest feedback because I learn faster. For example, I share my progress every day."
+    pergunta_simples: "Where do you like to work? Why?"
+    foco_gramatical: present_vs_past
+    checagens: [porque_com_motivo]
+
+  - id: remote-organization
+    titulo: "2. Staying organized when you work remotely"
+    proposito: "Mostrar uma rotina simples de organização, em sequência."
+    pergunta: "How do you stay organized when you work remotely?"
+    intencao: "Ver se o candidato tem autonomia e não precisa de alguém controlando o dia dele."
+    variacoes:
+      - "How do you plan your day?"
+    followups:
+      - "What do you do first in the morning?"
+    estrutura: direct-detail-link
+    chunks:
+      - "First, I [primeira ação]."
+      - "Then, I [segunda ação]."
+      - "It helps me [benefício]."
+    chunks_followup:
+      - "In the morning, I usually [ação da manhã]."
+    vocabulario:
+      primeiras_acoes: ["write my priorities", "make a to-do list", "check my messages", "look at the task board"]
+      segundas_acoes: ["start the main task", "talk to my team", "take short breaks", "share an update"]
+      beneficios: ["stay organized", "focus", "finish on time", "stay calm"]
+      acoes_da_manha: ["check my messages", "plan my day", "read the task board", "join the daily meeting"]
+    explicacao: "Use 'First, I… Then, I…' para mostrar uma ordem e feche com 'It helps me…' (helps com -s). Sem experiência remota? Fale de como você estuda: 'When I study, I…'."
+    resposta_modelo: "First, I make a to-do list. Then, I start the main task. It helps me focus."
+    pergunta_simples: "How do you plan your work day?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: strengths
+    titulo: "3. Your main strengths"
+    proposito: "Dizer dois pontos fortes e provar um deles com um exemplo."
+    pergunta: "What are your main strengths?"
+    intencao: "Ver se o candidato conhece as próprias forças e consegue mostrar uma prova real."
+    variacoes:
+      - "What are you good at?"
+    followups:
+      - "Can you give me an example?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I am [qualidade] and [qualidade]."
+      - "I'm good at [atividade]."
+    chunks_followup:
+      - "For example, I [ação]."
+    vocabulario:
+      qualidades: ["organized", "curious", "patient", "reliable", "a fast learner", "a team player"]
+      atividades: ["solving problems", "learning new tools", "explaining ideas", "testing my code"]
+      acoes: ["check my work twice", "ask good questions", "help new colleagues", "read the documentation first"]
+    explicacao: "Depois de 'good at' o verbo leva -ing: 'good at solving', 'good at learning'. Um exemplo curto vale mais que uma lista grande de qualidades."
+    resposta_modelo: "I am patient and reliable. I'm good at learning new tools. For example, I read the documentation first."
+    pergunta_simples: "What are you good at?"
+    foco_gramatical: present_vs_past
+    checagens: [good_at_ing]
+
+  - id: career-goals
+    titulo: "4. Your next two or three years"
+    proposito: "Falar de uma meta de carreira e do que quer aprender."
+    pergunta: "Where do you see yourself in two or three years?"
+    intencao: "Ver se o candidato tem um plano e se esse plano cabe na vaga."
+    variacoes:
+      - "What are your career goals for the next few years?"
+    followups:
+      - "What do you want to learn next?"
+    estrutura: direct-detail-link
+    chunks:
+      - "In two years, I want to be a [cargo]."
+      - "I want to learn [tema]."
+      - "I also want to [meta]."
+    chunks_followup:
+      - "I want to learn [tema] because [motivo]."
+    vocabulario:
+      cargos: ["senior developer", "tech lead", "backend specialist", "mobile specialist", "mentor for new developers"]
+      temas: ["cloud", "system design", "more English", "automated testing", "a new framework"]
+      metas: ["mentor other developers", "take more ownership", "grow with the team", "work on bigger systems"]
+      motivos: ["many teams use it", "I want to build bigger systems", "it helps me in meetings", "I like to learn new things"]
+    explicacao: "Para metas use 'I want to' + verbo na forma base: 'I want to be', 'I want to learn' (nunca 'want to learned' nem 'want learn')."
+    resposta_modelo: "In two years, I want to be a tech lead. I want to learn system design. I also want to mentor other developers."
+    pergunta_simples: "What do you want to do in two years?"
+    foco_gramatical: want_to_future
+    checagens: [verbo_base_apos_to]
+
+  - id: company-match
+    titulo: "5. Is it a match?"
+    proposito: "Dizer, com sinceridade, se o jeito do time combina com você."
+    pergunta: "We have flexible hours and a daily meeting. Is that a good match for you?"
+    intencao: "Ver se o candidato compara a cultura do time com o próprio jeito de trabalhar, sem só dizer 'yes'."
+    followups:
+      - "How does a daily meeting help you?"
+    estrutura: direct-detail-link
+    chunks:
+      - "Yes, it is a match because I like [preferência]."
+      - "It is not a perfect match because I prefer [preferência], but I can [adaptação]."
+    chunks_followup:
+      - "It helps me [benefício]."
+    vocabulario:
+      preferencias: ["flexible hours", "short meetings", "clear goals", "time to focus", "talking to my team every day"]
+      adaptacoes: ["join the meeting every day", "adapt my schedule", "share updates in writing", "plan my focus time"]
+      beneficios: ["know my priorities", "ask for help early", "stay aligned with the team", "see the blockers"]
+    explicacao: "Responda sim ou não com um motivo. Se não combina 100%, diga do que você gosta e como se adapta: '…but I can…'."
+    resposta_modelo: "Yes, it is a match because I like flexible hours. The daily meeting helps me know my priorities."
+    foco_gramatical: present_vs_past
+    checagens: [porque_com_motivo]
+
+erros_comuns:
+  - errado: "I'm good in solving problems."
+    certo: "I'm good at solving problems."
+    explicacao: "A preposição é 'at': good at."
+  - errado: "I'm good at solve problems."
+    certo: "I'm good at solving problems."
+    explicacao: "Depois de 'good at' o verbo leva -ing."
+  - errado: "In two years, I want to being a senior developer."
+    certo: "In two years, I want to be a senior developer."
+    explicacao: "Depois de 'want to' o verbo fica na forma base."
+  - errado: "I want learn cloud."
+    certo: "I want to learn cloud."
+    explicacao: "'Want' pede 'to' antes do verbo."
+  - errado: "It help me to focus."
+    certo: "It helps me focus."
+    explicacao: "It + helps (com -s); depois, o verbo na forma base."
+  - errado: "I work best in quiet environment."
+    certo: "I work best in a quiet environment."
+    explicacao: "'Environment' é contável: use 'a' antes do adjetivo."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: work-environment
+        chunks:
+          - "I do my best work in [tipo de ambiente], where [condição]."
+          - "That's because [motivo]."
+        chunks_followup:
+          - "For example, at my last job, [exemplo no passado], and [resultado]."
+          - "What helps me most is [ajuda]."
+        vocabulario:
+          tipos_de_ambiente: ["a calm, remote team", "a small product team", "a flexible, hybrid setup", "a team with a strong review culture"]
+          condicoes: ["goals are clear", "people give honest feedback", "I have time to focus", "it's okay to ask questions"]
+          motivos: ["I can plan deep work around meetings", "I learn faster with honest feedback", "clear goals help me make good decisions"]
+          exemplos_no_passado: ["we had no-meeting afternoons", "my lead reviewed my code every day", "we agreed on goals every Monday"]
+          resultados: ["I delivered features faster", "my code quality improved", "I made fewer mistakes"]
+          ajudas: ["clear priorities", "quick code reviews", "written decisions", "a short daily check-in"]
+        explicacao: "No B1, prove a preferência com algo que aconteceu: a opinião no presente, o exemplo no passado, e um resultado concreto."
+        resposta_modelo: "I do my best work in a calm, remote team, where goals are clear. That's because I can plan deep work around meetings. For example, at my last job, we had no-meeting afternoons, and I delivered features faster."
+      - id: remote-organization
+        chunks:
+          - "I start the day by [ação com -ing], so I [benefício]."
+          - "During the day, I [hábito], and I [comunicação]."
+        chunks_followup:
+          - "When things get busy, I [estratégia]."
+        vocabulario:
+          acoes_com_ing: ["reviewing my priorities", "checking the task board", "reading my messages", "blocking time for focus"]
+          beneficios: ["know what matters most", "don't waste time", "can focus on the hard task first"]
+          habitos: ["work in focus blocks", "update my tasks on the board", "take short breaks", "keep notes of my decisions"]
+          comunicacoes: ["post a short written update", "tell the team when I'm blocked", "answer messages at set times"]
+          estrategias: ["ask my lead what comes first", "split big tasks into small ones", "say early if a deadline is at risk"]
+        explicacao: "Depois de 'by' o verbo leva -ing (by reviewing). Mostre também como você se comunica: no remoto, organização inclui avisar o time."
+        resposta_modelo: "I start the day by reviewing my priorities, so I know what matters most. During the day, I work in focus blocks, and I post a short written update. When things get busy, I ask my lead what comes first."
+      - id: strengths
+        chunks:
+          - "One of my main strengths is [força]."
+          - "For example, at my last job I [prova no passado], which [resultado]."
+        chunks_followup:
+          - "My team often asks me to [tarefa]."
+        vocabulario:
+          forcas: ["solving problems step by step", "learning new tools fast", "explaining technical ideas simply", "being reliable with deadlines"]
+          provas_no_passado: ["found the cause of a slow report", "learned a new framework in two weeks", "wrote a guide for new developers", "delivered every sprint task on time"]
+          resultados: ["saved the team a lot of time", "helped us start the project early", "made onboarding easier", "built trust with my manager"]
+          tarefas: ["review their code", "help with tricky bugs", "explain how a service works"]
+        explicacao: "Uma força + uma prova real com resultado. 'One of my main strengths is' pede o substantivo no plural antes e o verbo no singular (strengths is)."
+        resposta_modelo: "One of my main strengths is solving problems step by step. For example, at my last job I found the cause of a slow report, which saved the team a lot of time. My team often asks me to help with tricky bugs."
+      - id: career-goals
+        chunks:
+          - "In two or three years, I'd like to be [papel]."
+          - "To get there, I'm currently [ação em andamento]."
+        chunks_followup:
+          - "I'm interested in [tema com -ing] because [motivo]."
+        vocabulario:
+          papeis: ["a senior engineer with more ownership", "a tech lead for a small team", "a specialist in cloud systems", "someone who mentors new developers"]
+          acoes_em_andamento: ["studying system design", "taking a cloud course", "practicing English every day", "leading small features at work"]
+          temas_com_ing: ["designing bigger systems", "working with cloud services", "mentoring developers", "improving performance"]
+          motivos: ["it has a big impact on the product", "I enjoy helping people grow", "it's the next step in my career"]
+        explicacao: "'I'd like to' + verbo base para a meta; 'I'm currently + -ing' para o que você já faz para chegar lá; 'interested in' + -ing."
+        resposta_modelo: "In two or three years, I'd like to be a senior engineer with more ownership. To get there, I'm currently studying system design. I'm interested in designing bigger systems because it has a big impact on the product."
+      - id: company-match
+        chunks:
+          - "Yes, I think it's a good match, because [motivo]."
+          - "The only thing I'd need is [necessidade], but I'm used to [adaptação com -ing]."
+        chunks_followup:
+          - "In my last team, we [experiência no passado], and it helped us [benefício]."
+        vocabulario:
+          motivos: ["flexible hours help me plan deep work", "I like to stay aligned with the team", "short meetings keep everyone on the same page"]
+          necessidades: ["some time without meetings to focus", "clear goals for each sprint", "a short agenda for the meeting"]
+          adaptacoes_com_ing: ["working across time zones", "joining a daily check-in", "sharing written updates"]
+          experiencias_no_passado: ["had a 15-minute daily meeting", "used written updates on busy days", "kept two focus afternoons a week"]
+          beneficios: ["find blockers early", "avoid rework", "keep the sprint on track"]
+        explicacao: "No B1, compare de verdade: diga o que combina, o que você precisaria e mostre que já viveu algo parecido. 'I'm used to' + -ing."
+        resposta_modelo: "Yes, I think it's a good match, because flexible hours help me plan deep work. The only thing I'd need is some time without meetings to focus, but I'm used to joining a daily check-in. In my last team, we had a 15-minute daily meeting, and it helped us find blockers early."
+    erros_comuns:
+      - errado: "I'm interested to learn cloud."
+        certo: "I'm interested in learning cloud."
+        explicacao: "'Interested in' + verbo com -ing."
+      - errado: "I'm used to work remotely."
+        certo: "I'm used to working remotely."
+        explicacao: "Em 'I'm used to' (estou acostumado), o 'to' é preposição: verbo com -ing."
+      - errado: "One of my main strength is..."
+        certo: "One of my main strengths is..."
+        explicacao: "'One of' pede o substantivo no plural."
+      - errado: "Actually, I'm studying system design."
+        certo: "Currently, I'm studying system design."
+        explicacao: "'Actually' não é 'atualmente'; é 'na verdade'."
+      - errado: "I start the day by review my priorities."
+        certo: "I start the day by reviewing my priorities."
+        explicacao: "Depois de preposição (by) o verbo leva -ing."
+    exemplo_referencia: |
+      Manager: "What kind of work environment do you work best in?"
+      Candidate: "I do my best work in a calm, remote team, where goals are clear. That's because I can plan deep work around meetings. For example, at my last job, we had no-meeting afternoons, and I delivered features faster."
+      Manager: "How do you stay organized when you work remotely?"
+      Candidate: "I start the day by reviewing my priorities, so I know what matters most. During the day, I work in focus blocks, and I post a short written update."
+      Manager: "What do you do first in the morning?"
+      Candidate: "First thing, I check the task board. When things get busy, I ask my lead what comes first."
+      Manager: "What are your main strengths?"
+      Candidate: "One of my main strengths is solving problems step by step. For example, at my last job I found the cause of a slow report, which saved the team a lot of time."
+      Manager: "Where do you see yourself in two or three years?"
+      Candidate: "I'd like to be a senior engineer with more ownership. To get there, I'm currently studying system design."
+      Manager: "We have flexible hours and a daily meeting. Is that a good match for you?"
+      Candidate: "Yes, I think it's a good match, because flexible hours help me plan deep work. The only thing I'd need is some time without meetings to focus, but I'm used to joining a daily check-in."
+
+exemplo_referencia: |
+  Manager: "What kind of work environment do you work best in?"
+  Candidate: "I work best in a quiet environment. I like honest feedback because I learn faster."
+  Manager: "What helps you most?"
+  Candidate: "Honest feedback. It helps me learn new things."
+  Manager: "How do you stay organized when you work remotely?"
+  Candidate: "Let me think... First, I make a to-do list. Then, I start the main task. It helps me focus."
+  Manager: "What are your main strengths?"
+  Candidate: "I am patient and reliable. I'm good at learning new tools."
+  Manager: "Can you give me an example?"
+  Candidate: "For example, I read the documentation first."
+  Manager: "Where do you see yourself in two or three years?"
+  Candidate: "In two years, I want to be a tech lead. I want to learn system design. I also want to mentor other developers."
+  Manager: "We have flexible hours and a daily meeting. Is that a good match for you?"
+  Candidate: "Yes, it is a match because I like flexible hours. The daily meeting helps me know my priorities."

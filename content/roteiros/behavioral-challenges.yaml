@@ -1,0 +1,346 @@
+# Roteiro: Behavioral — erros e pressão (A2-B1)
+# Fluxo: quatro histórias STAR no passado (erro, prazo apertado, requisitos confusos, aprender rápido)
+# e um bloco final no presente sobre um ponto que o aluno está melhorando.
+
+id: behavioral-challenges
+titulo: "Behavioral: mistakes and pressure"
+descricao: "A2-B1 · 5 blocos (um erro, prazo apertado, requisitos confusos, aprender rápido, ponto a melhorar), cerca de 8 minutos."
+tipo: behavioral
+nivel: A2-B1
+nivel_pacote: A2
+duracao_entrevista_min: 8
+
+entrevistador:
+  cargo: "Engineering Manager"
+  tom: "Calmo, curioso e acolhedor; trata erros como algo normal no trabalho."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A2/B1)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Em cada bloco, use a pergunta principal ou uma das variações; se fizer sentido, acrescente um único follow-up curto ligado ao que o aluno disse."
+  - "Se faltar a ação ou o resultado na história, pergunte 'What did you do?' ou 'What was the result?'."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes (tempo verbal, ordem STAR, 'I' versus 'we', passado que soou como presente)."
+  - "Trate erros e fraquezas com naturalidade; nunca julgue o aluno nem peça detalhes que ele não quer dar."
+  - "Use o perfil do aluno só para fazer follow-ups naturais; nunca invente fatos sobre ele."
+  - "Depois do bloco 5, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: mistake
+    titulo: "1. A mistake you made"
+    proposito: "Ver se o aluno assume um erro real, conta o que fez para corrigir e o que aprendeu."
+    pergunta: "Tell me about a mistake you made at work. What did you learn?"
+    intencao: "Quer honestidade e maturidade: um erro pequeno e real, a correção e uma mudança de hábito, sem culpar outras pessoas."
+    variacoes:
+      - "Can you tell me about a time something went wrong because of you?"
+    followups:
+      - "What would you do differently?"
+    estrutura: STAR
+    chunks:
+      S: "In my last project, I [erro]."
+      T: "So I needed to [correção] fast."
+      A: "First, I [ação]. Then, I told [pessoa]."
+      R: "In the end, [resultado]. I learned to [aprendizado]."
+    chunks_followup:
+      - "Next time, I would [mudança] before [momento]."
+    vocabulario:
+      erros: ["deployed a bug to production", "deleted the wrong test data", "forgot to update the API docs", "merged code without tests", "used the wrong config"]
+      correcoes: ["fix the bug", "restore the data", "roll back the release", "update the docs"]
+      acoes: ["checked the logs", "rolled back the change", "wrote a test for the bug", "fixed the config"]
+      pessoas: ["my tech lead", "the team", "the product owner", "the QA tester"]
+      resultados: ["the app worked again", "users had no more errors", "we lost only one hour", "the release was safe"]
+      aprendizados: ["test every change", "use a checklist", "ask for a code review", "check the environment first"]
+      mudancas: ["run all the tests", "ask for a review", "read the checklist", "test in staging"]
+      momentos: ["a deploy", "a merge", "a release", "a big change"]
+    explicacao: "Escolha um erro pequeno e real. Conte no passado: o erro, a correção, a SUA ação e o que você faz diferente hoje. Não culpe ninguém."
+    resposta_modelo: "In my last project, I merged code without tests. So I needed to fix the bug fast. First, I checked the logs and rolled back the change. Then, I told my tech lead. In the end, the app worked again. I learned to test every change."
+    pergunta_simples: "Tell me about a mistake at work. What did you learn?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to, nao_inventar_resultado, pronuncia_ed]
+
+  - id: tight-deadline
+    titulo: "2. A tight deadline"
+    proposito: "Ver como o aluno se organiza sob pressão de tempo e decide o que vem primeiro."
+    pergunta: "Tell me about a time you had a very tight deadline."
+    intencao: "Quer ver planejamento e comunicação: dividir o trabalho, priorizar, alinhar com o time e entregar."
+    variacoes:
+      - "Tell me about a time you had very little time to finish a task."
+    followups:
+      - "How did you prioritize?"
+    estrutura: STAR
+    chunks:
+      S: "Last month, we had only [prazo] to deliver [entrega]."
+      T: "I had to [tarefa] before the deadline."
+      A: "First, I [ação]. After that, I [ação]."
+      R: "In the end, [resultado]."
+    chunks_followup:
+      - "I did [prioridade] first because [motivo]."
+    vocabulario:
+      prazos: ["two days", "one week", "three days", "one sprint"]
+      entregas: ["a new login page", "a payment feature", "a bug fix for a client", "a report for the client"]
+      tarefas: ["finish the API", "test the main flow", "fix three bugs", "build the screen"]
+      acoes: ["split the work into small tasks", "talked to the product owner", "asked a teammate for help", "removed the extra features"]
+      resultados: ["we delivered on time", "the client was happy", "we shipped the main part first", "the demo worked"]
+      prioridades: ["the main flow", "the bug fix", "the login", "the client's request"]
+      motivos: ["the users needed it", "the client asked for it", "it blocked the team", "it was the riskiest part"]
+    explicacao: "Mostre a ordem do que você fez: dividir, priorizar, avisar. Depois de 'had to' o verbo fica na forma base (I had to finish, não 'had to finished')."
+    resposta_modelo: "Last month, we had only three days to deliver a payment feature. I had to finish the API before the deadline. First, I split the work into small tasks. After that, I talked to the product owner about the main flow. In the end, we delivered on time."
+    pergunta_simples: "Tell me about a time you had very little time for a task."
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_had_to]
+
+  - id: unclear-requirements
+    titulo: "3. Unclear requirements"
+    proposito: "Ver se o aluno pergunta e confirma antes de construir, em vez de adivinhar."
+    pergunta: "Tell me about a time the requirements were not clear."
+    intencao: "Quer ver iniciativa para esclarecer: fazer perguntas, escrever um resumo e confirmar com quem pediu."
+    variacoes:
+      - "Tell me about a time you didn't understand what you needed to build."
+    followups:
+      - "What questions did you ask?"
+    estrutura: STAR
+    chunks:
+      S: "At my previous job, I got a task about [funcionalidade]."
+      T: "The problem was that [dúvida]."
+      A: "So I [ação] and wrote a short summary."
+      R: "After that, [resultado]."
+    chunks_followup:
+      - "I asked, 'Who [pergunta]?'"
+      - "I asked about [assunto]."
+    vocabulario:
+      funcionalidades: ["a new report", "a search filter", "a sign-up form", "an export button", "a dashboard"]
+      duvidas: ["the ticket had no details", "two people wanted different things", "I didn't know the users", "there was no design"]
+      acoes: ["asked the product owner", "set up a short call", "showed a simple draft", "read the old tickets"]
+      resultados: ["everyone agreed on the plan", "we avoided rework", "the feature was right the first time", "the team had a clear ticket"]
+      perguntas: ["uses this feature", "can approve the design", "is the main user", "needs this data"]
+      assuntos: ["the main user", "the deadline", "the expected result", "the edge cases"]
+    explicacao: "A boa história mostra que você não adivinhou: perguntou, resumiu e confirmou. Use 'didn't know' (não 'didn't knew')."
+    resposta_modelo: "At my previous job, I got a task about a new report. The problem was that the ticket had no details. So I asked the product owner and wrote a short summary. After that, everyone agreed on the plan and we avoided rework."
+    pergunta_simples: "Tell me about a task that was not clear. What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbos_irregulares]
+
+  - id: learn-fast
+    titulo: "4. Learning something new quickly"
+    proposito: "Ver como o aluno aprende uma ferramenta nova com pouco tempo e aplica no trabalho."
+    pergunta: "Tell me about a time you had to learn something new quickly."
+    intencao: "Quer ver autonomia e método de estudo: como aprendeu, com quais recursos e o que entregou."
+    variacoes:
+      - "Tell me about a time you used a new tool for the first time."
+    followups:
+      - "How do you learn a new tool?"
+    estrutura: STAR
+    chunks:
+      S: "Two years ago, my team started using [ferramenta]."
+      T: "I had to learn it in [prazo]."
+      A: "First, I [ação]. Then, I built [projeto]."
+      R: "In the end, [resultado]."
+    chunks_followup:
+      - "Usually, I [hábito] and then I build something small."
+    vocabulario:
+      ferramentas: ["Docker", "GraphQL", "React Native", "Terraform", "Kafka"]
+      prazos: ["one week", "two weeks", "a few days", "one sprint"]
+      acoes: ["read the official docs", "watched a short course", "asked a senior developer", "followed a tutorial"]
+      projetos: ["a small test app", "a demo", "a simple endpoint", "a proof of concept"]
+      resultados: ["I used it in the real project", "I helped my teammates with it", "we finished the migration", "the demo worked"]
+      habitos: ["read the docs", "watch a short video", "look at examples", "follow the quick start guide"]
+    explicacao: "Conte o passo a passo do aprendizado (docs, curso, teste pequeno) e o que você entregou com a ferramenta. O som do -ed importa: 'started', 'watched', 'followed'."
+    resposta_modelo: "Two years ago, my team started using Docker. I had to learn it in one week. First, I read the official docs. Then, I built a small test app. In the end, I used it in the real project and helped my teammates."
+    pergunta_simples: "Tell me about a time you learned a new tool fast."
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_had_to, pronuncia_ed]
+
+  - id: improve-area
+    titulo: "5. An area to improve"
+    proposito: "Ver se o aluno fala de um ponto fraco real com honestidade e mostra um plano concreto."
+    pergunta: "What is one area you are working to improve?"
+    intencao: "Quer autoconhecimento: um ponto fraco verdadeiro (não um elogio disfarçado) e o que a pessoa já faz para melhorar."
+    variacoes:
+      - "What is a weakness you are working on?"
+    followups:
+      - "How do you practice that?"
+    estrutura: direct-detail-link
+    chunks:
+      - "One area I'm working to improve is [ponto]."
+      - "To improve, I [prática] every week."
+      - "It helps me [benefício]."
+    chunks_followup:
+      - "For example, last month I [exemplo]."
+    vocabulario:
+      pontos: ["my English in fast meetings", "public speaking", "writing documentation", "saying no to extra tasks", "estimating tasks"]
+      praticas: ["practice English conversation", "write short notes after meetings", "present in our team demo", "track my estimates"]
+      beneficios: ["speak with more confidence", "share my ideas clearly", "plan my week better", "help new teammates"]
+      exemplos: ["led the daily meeting", "wrote the docs for a new API", "presented a demo", "asked for more time on a task"]
+    explicacao: "Seja honesto e escolha algo que não impede o trabalho. Fale do presente (o que você faz agora para melhorar) e, se quiser, dê um exemplo no passado."
+    resposta_modelo: "One area I'm working to improve is my English in fast meetings. To improve, I practice English conversation every week. It helps me speak with more confidence. For example, last month I led the daily meeting."
+    pergunta_simples: "What is one thing you want to do better at work?"
+    foco_gramatical: simple_present
+    checagens: [fraqueza_com_plano, verbo_base_apos_to]
+
+erros_comuns:
+  - errado: "Last month, I have a tight deadline."
+    certo: "Last month, I had a tight deadline."
+    explicacao: "História que já aconteceu vai no passado."
+  - errado: "I had to finished the API."
+    certo: "I had to finish the API."
+    explicacao: "Depois de 'had to', o verbo fica na forma base."
+  - errado: "I didn't knew the users."
+    certo: "I didn't know the users."
+    explicacao: "Depois de 'didn't', o verbo volta para a forma base."
+  - errado: "We fixed the bug."
+    certo: "I checked the logs and fixed the bug."
+    explicacao: "Na ação, use 'I' para mostrar o que VOCÊ fez."
+  - errado: "My weakness is that I work too hard."
+    certo: "One area I'm working to improve is public speaking."
+    explicacao: "Escolha um ponto real e diga o que está fazendo para melhorar."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: mistake
+        chunks:
+          S: "In my previous role, I [erro], and it affected [impacto]."
+          T: "My priority was to [correção] and keep [pessoa] informed."
+          A: "I took ownership: I [ação], and then I added [prevenção]."
+          R: "We fixed it in [tempo], and since then I always [aprendizado]."
+        chunks_followup:
+          - "Looking back, I would have [mudança] before [momento]."
+        vocabulario:
+          erros: ["deployed a config change without testing it", "ran a migration on the wrong database", "missed an edge case in the payment flow", "merged a change that broke the build"]
+          impactos: ["about 200 users", "the checkout page", "the nightly reports", "the whole team for an hour"]
+          correcoes: ["roll back the change", "restore the data", "ship a hotfix", "unblock the team"]
+          pessoas: ["the support team", "my manager", "the product owner", "the client"]
+          acoes: ["rolled back the release", "wrote a hotfix with a test", "restored the backup", "found the root cause in the logs"]
+          prevencoes: ["an automated test", "a step to our deploy checklist", "an alert in our monitoring", "a code review rule"]
+          tempos: ["less than an hour", "about 30 minutes", "two hours", "a few hours", "a day"]
+          aprendizados: ["test config changes in staging", "follow the checklist", "ask for a second review", "check the target environment"]
+          mudancas: ["tested it in staging", "asked for a review", "run the full test suite", "written a test"]
+          momentos: ["the deploy", "the merge", "the release", "the migration"]
+        explicacao: "No B1, mostre o impacto real, a responsabilidade assumida e uma prevenção concreta que mudou o processo. Não exagere o resultado."
+        resposta_modelo: "In my previous role, I deployed a config change without testing it, and it affected the checkout page. My priority was to roll back the change and keep the support team informed. I took ownership: I rolled back the release, and then I added an automated test. We fixed it in less than an hour, and since then I always test config changes in staging."
+      - id: tight-deadline
+        chunks:
+          S: "A client moved [entrega] forward, so we had only [prazo]."
+          T: "I was responsible for [tarefa], and it was the critical part."
+          A: "I split the work, agreed with [pessoa] to [acordo], and focused on [prioridade]."
+          R: "We delivered on time, and [resultado medido]."
+        chunks_followup:
+          - "I prioritized by impact and risk: [prioridade] first, and [item adiado] in the next sprint."
+        vocabulario:
+          entregas: ["a payment feature", "a product launch", "a demo", "a security fix"]
+          prazos: ["three days instead of two weeks", "one week", "two days", "half a sprint"]
+          tarefas: ["the backend API", "the integration with the bank", "the main checkout flow", "the data migration"]
+          pessoas: ["the product owner", "my manager", "the client", "the designer"]
+          acordos: ["cut two nice-to-have features", "release the admin page later", "keep the old design for now", "skip the extra reports"]
+          prioridades: ["the main user flow", "the riskiest integration", "the payment step", "the login"]
+          itens_adiados: ["the reports", "the admin page", "the animations", "the export feature"]
+          resultados_medidos: ["the client signed the contract", "we had zero critical bugs", "500 users used it in the first week", "the demo had no errors"]
+        explicacao: "No B1, fale do trade-off: o que você cortou ou adiou, com quem combinou e por quê. Feche com um resultado que dá para medir."
+        resposta_modelo: "A client moved a product launch forward, so we had only one week. I was responsible for the backend API, and it was the critical part. I split the work, agreed with the product owner to cut two nice-to-have features, and focused on the main user flow. We delivered on time, and we had zero critical bugs."
+      - id: unclear-requirements
+        chunks:
+          S: "I received a ticket for [funcionalidade], but [dúvida]."
+          T: "Before writing code, I wanted to understand [objetivo]."
+          A: "I [ação], wrote down the assumptions, and asked [pessoa] to confirm."
+          R: "That saved us [economia], and the team now [mudança no processo]."
+        chunks_followup:
+          - "My main question was, 'What problem are we solving for [usuário]?'"
+        vocabulario:
+          funcionalidades: ["a new billing report", "a role-based permission system", "a search filter", "an onboarding flow"]
+          duvidas: ["the ticket had only one line", "two managers wanted different things", "there were no acceptance criteria", "the design and the ticket did not match"]
+          objetivos: ["who the main user was", "what success looked like", "the business goal", "the edge cases"]
+          acoes: ["set up a 15-minute call", "built a quick prototype", "listed my open questions", "talked to a user"]
+          pessoas: ["the product owner", "the stakeholder", "the designer", "my tech lead"]
+          economias: ["about a week of rework", "two days of work", "a second release", "a lot of back and forth"]
+          mudancas_no_processo: ["adds acceptance criteria to every ticket", "has a short kickoff call", "uses a ticket template", "reviews new tickets together"]
+          usuarios: ["the finance team", "our customers", "the support team", "new users"]
+        explicacao: "No B1, mostre como você transformou dúvida em acordo (suposições escritas, confirmação) e o ganho: retrabalho evitado ou processo melhorado."
+        resposta_modelo: "I received a ticket for a new billing report, but there were no acceptance criteria. Before writing code, I wanted to understand who the main user was. I set up a 15-minute call, wrote down the assumptions, and asked the product owner to confirm. That saved us about a week of rework, and the team now adds acceptance criteria to every ticket."
+      - id: learn-fast
+        chunks:
+          S: "When we decided to adopt [ferramenta], nobody on the team knew it well."
+          T: "I volunteered to learn it in [prazo] and set it up for [uso]."
+          A: "I [ação], built [projeto], and shared [compartilhamento] with the team."
+          R: "We [resultado medido], and I learned that [aprendizado]."
+        chunks_followup:
+          - "I start with the basics, build something small, and then compare it with [referência]."
+        vocabulario:
+          ferramentas: ["Kubernetes", "GraphQL", "Terraform", "a new testing framework", "Kafka"]
+          prazos: ["two weeks", "one sprint", "ten days", "a week"]
+          usos: ["our staging environment", "the new mobile app", "the CI pipeline", "the event system"]
+          acoes: ["went through the official docs", "paired with a senior engineer", "took a short online course", "read real examples on GitHub"]
+          projetos: ["a small proof of concept", "a demo service", "a test pipeline", "a sample app"]
+          compartilhamentos: ["a short guide", "a 20-minute demo", "a checklist", "a recorded walkthrough"]
+          resultados_medidos: ["cut deploy time from 30 to 10 minutes", "migrated three services in a month", "reduced test time by half", "onboarded two teammates in a week"]
+          aprendizados: ["a small project teaches more than reading", "asking early saves time", "sharing what I learn helps the team", "good examples save hours"]
+          referencias: ["real projects", "the docs", "a senior's code", "official examples"]
+        explicacao: "No B1, mostre método e impacto: como aprendeu, como espalhou o conhecimento e um resultado com número. Termine com o que aprendeu."
+        resposta_modelo: "When we decided to adopt Terraform, nobody on the team knew it well. I volunteered to learn it in two weeks and set it up for our staging environment. I went through the official docs, built a small proof of concept, and shared a short guide with the team. We cut deploy time from 30 to 10 minutes, and I learned that a small project teaches more than reading."
+      - id: improve-area
+        chunks:
+          - "Honestly, one area I'm working on is [ponto], because [impacto]."
+          - "To improve, I've started [prática], and I [acompanhamento]."
+          - "It's getting better: [progresso]."
+        chunks_followup:
+          - "My next step is to [próximo passo]."
+        vocabulario:
+          pontos: ["speaking up in fast meetings", "delegating tasks", "estimating complex tasks", "writing clear documentation"]
+          impactos: ["my ideas sometimes get lost", "I take on too much work", "some tasks took longer than planned", "new teammates had questions"]
+          praticas: ["preparing two key points before each meeting", "breaking tasks into smaller pieces", "writing a short design doc for each feature", "taking English conversation lessons"]
+          acompanhamentos: ["ask my manager for feedback every month", "compare my estimates with the real time", "review my notes every Friday", "keep a short weekly log"]
+          progressos: ["last sprint I presented our demo", "my estimates are closer now", "my last doc had no follow-up questions", "I delegated two tasks last week"]
+          proximos_passos: ["lead a technical discussion", "mentor a junior developer", "present at our engineering meeting", "write a guide for new teammates"]
+        explicacao: "No B1, ligue o ponto fraco a um impacto real, mostre o plano e uma evidência de progresso. Use o presente e o present perfect ('I've started')."
+        resposta_modelo: "Honestly, one area I'm working on is speaking up in fast meetings, because my ideas sometimes get lost. To improve, I've started preparing two key points before each meeting, and I ask my manager for feedback every month. It's getting better: last sprint I presented our demo."
+    erros_comuns:
+      - errado: "Since then, I always test before."
+        certo: "Since then, I always test config changes in staging."
+        explicacao: "Feche a frase do aprendizado com o que você faz agora, de forma completa."
+      - errado: "We improved a lot the performance."
+        certo: "We improved the performance a lot."
+        explicacao: "'a lot' vem depois do objeto."
+      - errado: "I would do it different."
+        certo: "I would do it differently."
+        explicacao: "Para descrever como você faz algo, use o advérbio (-ly)."
+      - errado: "The result was very good."
+        certo: "We cut deploy time from 30 to 10 minutes."
+        explicacao: "No B1, troque adjetivos vagos por um resultado medido (sem inventar números)."
+    exemplo_referencia: |
+      Manager: "Tell me about a mistake you made at work. What did you learn?"
+      Candidate: "In my previous role, I deployed a config change without testing it, and it affected the checkout page. My priority was to roll back the change and keep the support team informed. I rolled back the release and added an automated test. We fixed it in less than an hour, and since then I always test config changes in staging."
+      Manager: "What would you do differently?"
+      Candidate: "Looking back, I would have tested it in staging before the deploy."
+      Manager: "Tell me about a time you had a very tight deadline."
+      Candidate: "A client moved a product launch forward, so we had only one week. I was responsible for the backend API. I split the work, agreed with the product owner to cut two nice-to-have features, and focused on the main user flow. We delivered on time with zero critical bugs."
+      Manager: "Tell me about a time the requirements were not clear."
+      Candidate: "I received a ticket for a new billing report, but there were no acceptance criteria. I set up a 15-minute call, wrote down the assumptions, and asked the product owner to confirm. That saved us about a week of rework."
+      Manager: "Tell me about a time you had to learn something new quickly."
+      Candidate: "When we decided to adopt Terraform, nobody on the team knew it well. I volunteered to learn it in two weeks, built a small proof of concept, and shared a short guide with the team. We cut deploy time from 30 to 10 minutes."
+      Manager: "What is one area you are working to improve?"
+      Candidate: "Honestly, one area I'm working on is speaking up in fast meetings, because my ideas sometimes get lost. I've started preparing two key points before each meeting. It's getting better: last sprint I presented our demo."
+
+exemplo_referencia: |
+  Manager: "Tell me about a mistake you made at work. What did you learn?"
+  Candidate: "In my last project, I merged code without tests. So I needed to fix the bug fast. First, I checked the logs and rolled back the change. Then, I told my tech lead. In the end, the app worked again. I learned to test every change."
+  Manager: "What would you do differently?"
+  Candidate: "Next time, I would run all the tests before a merge."
+  Manager: "Tell me about a time you had a very tight deadline."
+  Candidate: "Last month, we had only three days to deliver a payment feature. I had to finish the API. First, I split the work into small tasks. After that, I talked to the product owner. In the end, we delivered on time."
+  Manager: "How did you prioritize?"
+  Candidate: "I did the main flow first because the users needed it."
+  Manager: "Tell me about a time the requirements were not clear."
+  Candidate: "At my previous job, I got a task about a new report. The problem was that the ticket had no details. So I asked the product owner and wrote a short summary. After that, everyone agreed on the plan."
+  Manager: "Tell me about a time you had to learn something new quickly."
+  Candidate: "Two years ago, my team started using Docker. I had to learn it in one week. First, I read the official docs. Then, I built a small test app. In the end, I used it in the real project."
+  Manager: "What is one area you are working to improve?"
+  Candidate: "One area I'm working to improve is my English in fast meetings. To improve, I practice English conversation every week. It helps me speak with more confidence."

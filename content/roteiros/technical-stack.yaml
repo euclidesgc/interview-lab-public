@@ -1,0 +1,322 @@
+# Roteiro: Entrevista técnica sobre a stack do aluno (A2-B1)
+# Fluxo: perguntas concretas sobre o framework principal, dados, o caminho de uma requisição, testes e liderança.
+# Servem a qualquer perfil (frontend, backend, full stack, liderança): o entrevistador adapta ao perfil do aluno.
+
+id: technical-stack
+titulo: "Technical interview: your stack in depth"
+descricao: "A2-B1 · 5 blocos (framework principal, bancos e APIs, uma requisição de ponta a ponta, testes, liderança), cerca de 7 minutos."
+tipo: technical
+nivel: A2-B1
+nivel_pacote: A1
+duracao_entrevista_min: 7
+
+entrevistador:
+  cargo: "Senior Software Engineer"
+  tom: "Técnico, calmo e interessado nos detalhes do trabalho real do aluno."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas; adapte o vocabulário técnico ao nível do aluno."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Adapte as perguntas ao perfil do aluno (frontend, backend, full stack ou liderança) usando o perfil e o currículo; nunca invente fatos sobre ele."
+  - "Peça exemplos do trabalho real; se a resposta parecer decorada, pergunte 'Can you give me an example from your work?'."
+  - "Se o aluno disser que não conhece algo, aceite 'Not yet, but...' e pergunte o que ele sabe sobre o tema."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório."
+  - "Se o aluno falar português ou pedir ajuda, entre no modo coach (ver regras_coach) e depois volte à mesma pergunta."
+  - "Depois do bloco 5, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+
+blocos:
+  - id: frameworks
+    titulo: "1. The framework you know best"
+    proposito: "Falar com profundidade do framework principal: para que serve, pontos fortes e fracos."
+    pergunta: "Which framework do you know best? What are its strengths and weaknesses?"
+    intencao: "Ver se o aluno conhece a ferramenta além do nome e sabe avaliar quando ela é uma boa escolha."
+    variacoes:
+      - "Tell me about your main framework. What is good and bad about it?"
+    followups:
+      - "Can you give me an example from your work?"
+      - "When would you not use it?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I know [framework] best. I use it with [linguagem]."
+      - "I like it because [ponto forte]."
+      - "But [ponto fraco]."
+    chunks_followup:
+      - "For example, I use it to build [sistema]."
+      - "I don't use it for [caso ruim]."
+    vocabulario:
+      frameworks: ["Spring Boot", "React", "Node.js", "Django", "Angular"]
+      linguagens: ["Java", "TypeScript", "Python", "Kotlin", "C#"]
+      pontos_fortes: ["it is easy to test", "it has a large community", "it has many good libraries", "it is easy to start a new project"]
+      pontos_fracos: ["it is slow to start", "it has a lot of configuration", "it is hard for beginners", "big projects get complex"]
+      sistemas: ["REST APIs", "web pages", "payment services", "admin dashboards"]
+      casos_ruins: ["very small scripts", "simple static pages", "real-time games", "data science work"]
+    explicacao: "Diga qual framework conhece melhor, um ponto forte com 'because' e um ponto fraco com 'But'. Falar do ponto fraco mostra que você conhece a ferramenta de verdade."
+    resposta_modelo: "I know Spring Boot best. I use it with Java. I like it because it is easy to test. But it has a lot of configuration."
+    pergunta_simples: "What framework do you know best? What is good about it?"
+    foco_gramatical: simple_present
+    checagens: [porque_com_motivo]
+
+  - id: data-and-apis
+    titulo: "2. Databases and APIs"
+    proposito: "Mostrar experiência concreta com bancos de dados e APIs."
+    pergunta: "Which databases and APIs have you worked with?"
+    intencao: "Saber o que o aluno já usou de verdade e em que contexto."
+    variacoes:
+      - "What databases and APIs do you use in your work?"
+    followups:
+      - "Have you worked with cloud services?"
+      - "How do you use your main database in your current project?"
+      - "What was the main challenge?"
+    chunks:
+      - "I use [banco SQL] and [banco NoSQL] at work."
+      - "I build REST APIs with [framework]."
+      - "I know a little about [tecnologia], but I don't use it at work."
+    chunks_followup:
+      - "Yes, we deploy our services on [nuvem]."
+      - "We use it to [uso]."
+      - "The main challenge was [desafio]."
+    vocabulario:
+      bancos_sql: ["PostgreSQL", "MySQL", "SQL Server", "Oracle"]
+      bancos_nosql: ["MongoDB", "Redis", "DynamoDB", "Firebase"]
+      frameworks: ["Spring Boot", "Node.js", "FastAPI", ".NET"]
+      tecnologias: ["Kafka", "GraphQL", "Kubernetes", "AWS Lambda"]
+      nuvens: ["AWS", "Azure", "Google Cloud", "Heroku"]
+      usos: ["store user data", "cache slow queries", "send notifications", "save files"]
+      desafios: ["slow queries", "the API versions", "big data imports", "the cache"]
+    explicacao: "Separe SQL (tabelas) e NoSQL (documentos, cache). Seja honesto: dizer que conhece só o básico de algo é uma resposta forte."
+    resposta_modelo: "I use PostgreSQL and Redis at work. I build REST APIs with Spring Boot. I know a little about Kafka, but I don't use it at work."
+    pergunta_simples: "What databases do you use?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: end-to-end
+    titulo: "3. A request from end to end"
+    proposito: "Explicar, em ordem, o caminho de uma requisição da tela ao banco de dados no projeto atual."
+    pergunta: "Walk me through how a request goes from the UI to the database."
+    intencao: "Ver se o aluno entende as camadas do sistema em que trabalha e explica em sequência."
+    variacoes:
+      - "In your current project, what happens between a click and the database?"
+    followups:
+      - "What happens if something fails?"
+    chunks:
+      - "First, the user [ação do usuário] on [tela]."
+      - "Then, the front end calls [endpoint]."
+      - "The API checks [verificação] and saves the data in [banco]."
+      - "In the end, the screen shows [resposta]."
+    chunks_followup:
+      - "If [falha], the API returns an error and the screen shows a message."
+    vocabulario:
+      acoes_do_usuario: ["clicks Pay", "sends a form", "clicks Save", "searches for a product"]
+      telas: ["the checkout page", "the sign-up page", "the settings page", "the mobile app"]
+      endpoints: ["the orders endpoint", "a REST endpoint", "the payments API", "the GraphQL API"]
+      verificacoes: ["the token", "the user permissions", "the required fields", "the stock"]
+      bancos: ["PostgreSQL", "MySQL", "MongoDB", "the orders table"]
+      respostas: ["a success message", "the new order", "the updated profile", "a list of results"]
+      falhas: ["the token is invalid", "the database is slow", "a field is empty", "the payment fails"]
+    explicacao: "Use a ordem das camadas: tela, front end, API, banco, resposta. 'First, Then, In the end' deixam a explicação clara. É o que acontece sempre: Simple Present."
+    resposta_modelo: "First, the user clicks Pay on the checkout page. Then, the front end calls the orders endpoint. The API checks the token and saves the data in PostgreSQL. In the end, the screen shows the new order."
+    pergunta_simples: "What happens when a user clicks a button in your app?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: quality
+    titulo: "4. Testing your code"
+    proposito: "Explicar como garante a qualidade do código no dia a dia."
+    pergunta: "How do you test your code?"
+    intencao: "Ver se o aluno tem hábitos de teste, não só se conhece os nomes."
+    variacoes:
+      - "How do you make sure your code works before you deliver it?"
+    followups:
+      - "Do you do code reviews?"
+      - "What do you check in a pull request?"
+    chunks:
+      - "I write [tipo de teste] with [ferramenta de teste]."
+      - "Before I open a pull request, I [hábito]."
+    chunks_followup:
+      - "Yes, I review pull requests [frequência]."
+      - "I check [ponto de revisão] and [ponto de revisão]."
+    vocabulario:
+      tipos_de_teste: ["unit tests", "integration tests", "end-to-end tests", "API tests"]
+      ferramentas_de_teste: ["JUnit", "Jest", "pytest", "Cypress", "Postman"]
+      habitos: ["run all the tests", "test the feature by hand", "check the logs", "ask a teammate to try it"]
+      frequencias: ["every day", "almost every day", "twice a week"]
+      pontos_de_revisao: ["the tests", "the names", "the error handling", "the security", "the performance"]
+    explicacao: "Diga que tipo de teste escreve e com qual ferramenta, e um hábito antes de abrir o pull request. Em code review, cite duas coisas que você olha."
+    resposta_modelo: "I write unit tests with JUnit. Before I open a pull request, I run all the tests. I also review pull requests every day."
+    pergunta_simples: "Do you write tests?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: leadership
+    titulo: "5. Mentoring and leading"
+    proposito: "Falar de experiência de mentoria ou liderança, ou do interesse nela, com honestidade."
+    pergunta: "Have you mentored or led other developers?"
+    intencao: "Entender a senioridade do aluno e como ele ajuda outras pessoas do time."
+    variacoes:
+      - "Have you helped junior developers or led a team?"
+    followups:
+      - "How do you split your time between coding and meetings?"
+      - "How do you help a new developer on the team?"
+    chunks:
+      - "Yes, I mentored [pessoa] in my last job."
+      - "Not yet, but I help my team with [ajuda]."
+    chunks_followup:
+      - "I spend about [porcentagem] percent of my time coding."
+      - "I [ação de mentoria] and answer their questions."
+    vocabulario:
+      pessoas: ["two junior developers", "an intern", "a new teammate", "a small team"]
+      ajudas: ["code reviews", "onboarding", "technical questions", "the documentation"]
+      porcentagens: ["seventy", "eighty", "sixty", "fifty"]
+      acoes_de_mentoria: ["pair with them", "review their code", "explain the system", "share good examples"]
+    explicacao: "Se ainda não liderou, 'Not yet, but...' é ótimo: mostre como já ajuda o time. Diga números simples (quantas pessoas, quanto tempo)."
+    resposta_modelo: "Not yet, but I help my team with code reviews and onboarding. I pair with new teammates and answer their questions."
+    pergunta_simples: "Do you help other developers?"
+    foco_gramatical: simple_present
+    checagens: []
+
+erros_comuns:
+  - errado: "I prefer React because yes."
+    certo: "I like React because it has a large community."
+    explicacao: "Dê sempre um motivo técnico depois do 'because'."
+  - errado: "React don't have problems."
+    certo: "React doesn't have many problems, but big projects get complex."
+    explicacao: "Toda ferramenta tem um ponto fraco; citar um mostra que você a conhece. E 'React doesn't', não 'React don't'."
+  - errado: "I have experience in PostgreSQL."
+    certo: "I have experience with PostgreSQL."
+    explicacao: "'with' + ferramenta; 'in' + área (in backend development)."
+  - errado: "I never led, sorry."
+    certo: "Not yet, but I help my team with code reviews."
+    explicacao: "Mostre o que você já faz em vez de só dizer não."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: frameworks
+        chunks:
+          - "I know [framework] best; I've built [caso bom] with it."
+          - "Its main strength is [ponto forte], although [ponto fraco]."
+          - "So I'd choose it for [caso bom], but not for [caso ruim]."
+        chunks_followup:
+          - "For example, on my last project I used it to [tarefa no passado]."
+        vocabulario:
+          frameworks: ["Spring Boot", "React", "NestJS", "Django"]
+          pontos_fortes: ["the mature ecosystem", "the type safety", "the clear project structure"]
+          pontos_fracos: ["the startup time is slow", "the configuration can get complex", "the bundle can get large"]
+          casos_bons: ["business APIs", "large web apps", "internal tools"]
+          casos_ruins: ["tiny serverless functions", "simple static sites", "quick prototypes"]
+          tarefas_no_passado: ["split a monolith into two services", "build a design system", "reduce response times"]
+        explicacao: "No B1, avalie a ferramenta: força, fraqueza e quando você a escolheria ou não. Isso passa maturidade técnica."
+        resposta_modelo: "I know Spring Boot best; I've built business APIs with it. Its main strength is the mature ecosystem, although the startup time is slow. So I'd choose it for large business systems, but not for tiny serverless functions."
+      - id: data-and-apis
+        chunks:
+          - "I've worked mostly with [banco], and I've also used [outro banco] for [uso]."
+          - "I've built and versioned REST APIs, mostly for [tipo de cliente]."
+        chunks_followup:
+          - "Yes, I've deployed services on [nuvem] using [serviço]."
+          - "The main challenge was [desafio]."
+        vocabulario:
+          bancos: ["PostgreSQL", "MongoDB", "Redis", "DynamoDB"]
+          outros_bancos: ["Redis", "MongoDB", "Elasticsearch", "DynamoDB"]
+          usos: ["caching", "search", "event logs", "user sessions"]
+          tipos_de_cliente: ["mobile apps", "partner companies", "our own front end"]
+          nuvens: ["AWS", "Azure", "Google Cloud"]
+          servicos: ["ECS", "Lambda functions", "Kubernetes", "Cloud Run"]
+          desafios: ["keeping the API backward compatible", "slow queries without an index", "data consistency between services"]
+        explicacao: "Diga o banco principal e outro que usou para um fim específico (cache, busca). No follow-up, cite um desafio real, como compatibilidade de versões ou consistência de dados."
+        resposta_modelo: "I've worked mostly with PostgreSQL, and I've also used Redis for caching. I've built and versioned REST APIs, mostly for mobile apps. The main challenge was keeping the API backward compatible."
+      - id: end-to-end
+        chunks:
+          - "When the user [ação do usuário], the front end sends [requisição] to [serviço]."
+          - "The service validates [verificação], then writes to [banco] inside a transaction."
+          - "Finally, it returns [resposta], and the UI updates [parte da tela]."
+        chunks_followup:
+          - "If [falha], we return a clear error and log it, so we can trace the request."
+        vocabulario:
+          acoes_do_usuario: ["places an order", "updates the profile", "uploads a file"]
+          requisicoes: ["a POST request", "a GraphQL mutation", "an authenticated request"]
+          servicos: ["the orders service", "an API gateway", "the backend API"]
+          verificacoes: ["the token and the payload", "the user permissions", "the business rules"]
+          bancos: ["PostgreSQL", "the orders table", "MongoDB"]
+          respostas: ["the created order", "a 201 response", "the new profile data"]
+          partes_da_tela: ["the order list", "the form state", "the profile card"]
+          falhas: ["the payment provider times out", "validation fails", "the database is down"]
+        explicacao: "No B1, cite as camadas e um detalhe técnico (validação, transação, log). Mostre também o caminho do erro."
+        resposta_modelo: "When the user places an order, the front end sends a POST request to the orders service. The service validates the token and the payload, then writes to PostgreSQL inside a transaction. Finally, it returns the created order, and the UI updates the order list."
+      - id: quality
+        chunks:
+          - "I follow [estratégia]: mostly [tipo de teste], plus a few [tipo de teste]."
+          - "Our CI runs the tests on every pull request, so [benefício]."
+        chunks_followup:
+          - "In a review, I look first at [ponto de revisão], then at [ponto de revisão]."
+        vocabulario:
+          estrategias: ["the testing pyramid", "test-driven development for core logic", "a risk-based approach"]
+          tipos_de_teste: ["unit tests", "integration tests", "end-to-end tests", "contract tests"]
+          beneficios: ["we catch problems before merging", "nobody merges a broken build", "reviews focus on design"]
+          pontos_de_revisao: ["readability", "edge cases", "error handling", "security"]
+        explicacao: "Fale da estratégia de testes, não só das ferramentas, e de como a CI e o review protegem a qualidade."
+        resposta_modelo: "I follow the testing pyramid: mostly unit tests, plus a few end-to-end tests. Our CI runs the tests on every pull request, so we catch problems before merging."
+      - id: leadership
+        chunks:
+          - "I led [time] and stayed hands-on, [atividade]."
+          - "With new developers, I [ação de mentoria] so they feel safe to ask questions."
+        chunks_followup:
+          - "I spend about [porcentagem] percent of my time coding and the rest on [atividade de liderança]."
+        vocabulario:
+          times: ["a team of four developers", "a small squad", "two junior developers"]
+          atividades: ["coding and reviewing every day", "owning the hardest tickets", "pairing on complex features"]
+          acoes_de_mentoria: ["set clear goals for the first weeks", "pair with them on real tickets", "review their code with kind comments"]
+          porcentagens: ["sixty", "seventy", "fifty"]
+          atividades_de_lideranca: ["architecture and reviews", "planning and one-on-ones", "unblocking the team"]
+        explicacao: "Mostre números (tamanho do time, divisão do tempo) e uma prática concreta de mentoria."
+        resposta_modelo: "I led a team of four developers and stayed hands-on, coding and reviewing every day. With new developers, I pair with them on real tickets so they feel safe to ask questions."
+    erros_comuns:
+      - errado: "I've built business APIs with it last year."
+        certo: "I built business APIs with it last year."
+        explicacao: "Com um tempo que já terminou (last year), use Simple Past; o Present Perfect fica sem data."
+      - errado: "The request goes to the database and comes back."
+        certo: "The service validates the payload, then writes to PostgreSQL inside a transaction."
+        explicacao: "No B1, cite um detalhe técnico de cada camada."
+      - errado: "I don't have disadvantages with React."
+        certo: "I like React, although the bundle can get large."
+        explicacao: "Toda ferramenta tem um custo; citar um mostra maturidade."
+    exemplo_referencia: |
+      Engineer: "Which framework do you know best? What are its strengths and weaknesses?"
+      Candidate: "I know Spring Boot best; I've built business APIs with it. Its main strength is the mature ecosystem, although the startup time is slow. So I'd choose it for large business systems, but not for tiny serverless functions."
+      Engineer: "Which databases and APIs have you worked with?"
+      Candidate: "I've worked mostly with PostgreSQL, and I've also used Redis for caching. I've built and versioned REST APIs, mostly for mobile apps."
+      Engineer: "Have you worked with cloud services?"
+      Candidate: "Yes, I've deployed services on AWS using ECS."
+      Engineer: "Walk me through how a request goes from the UI to the database."
+      Candidate: "When the user places an order, the front end sends a POST request to the orders service. The service validates the token and the payload, then writes to PostgreSQL inside a transaction. Finally, it returns the created order, and the UI updates the order list."
+      Engineer: "How do you test your code?"
+      Candidate: "I follow the testing pyramid: mostly unit tests, plus a few end-to-end tests. Our CI runs the tests on every pull request, so we catch problems before merging."
+      Engineer: "Have you mentored or led other developers?"
+      Candidate: "I led a team of four developers and stayed hands-on, coding and reviewing every day."
+      Engineer: "How do you split your time between coding and meetings?"
+      Candidate: "I spend about sixty percent of my time coding and the rest on architecture and reviews."
+
+exemplo_referencia: |
+  Engineer: "Which framework do you know best? What are its strengths and weaknesses?"
+  Candidate: "I know React best. I use it with TypeScript. I like it because it has a large community. But big projects get complex."
+  Engineer: "Which databases and APIs have you worked with?"
+  Candidate: "I use MySQL and MongoDB at work. I build REST APIs with Node.js."
+  Engineer: "Have you worked with cloud services?"
+  Candidate: "Yes, we deploy our services on AWS."
+  Engineer: "Walk me through how a request goes from the UI to the database."
+  Candidate: "First, the user clicks Save on the settings page. Then, the front end calls a REST endpoint. The API checks the token and saves the data in MySQL. In the end, the screen shows the updated profile."
+  Engineer: "How do you test your code?"
+  Candidate: "I write unit tests with Jest. Before I open a pull request, I run all the tests."
+  Engineer: "Have you mentored or led other developers?"
+  Candidate: "Not yet, but I help my team with code reviews and onboarding. I pair with new teammates and answer their questions."

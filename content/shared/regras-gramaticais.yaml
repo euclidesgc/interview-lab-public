@@ -8,6 +8,12 @@ focos:
   simple_past:
     quando: "Para narrar algo que já aconteceu: um projeto, um desafio, uma situação (STAR, 'Tell me about a time...')."
     exemplos: ["Last year, I helped build a delivery app.", "I added a new search page."]
+  present_vs_past:
+    quando: "Opinião, preferência e rotina no presente; o exemplo que prova (algo que já aconteceu) no passado."
+    exemplos: ["I prefer to work in a team. Last month, we fixed a big bug together.", "Every day, I test the API. Last sprint, I tested the new login."]
+  want_to_future:
+    quando: "Para falar de metas e planos: 'I want to' + verbo na forma base."
+    exemplos: ["In two years, I want to be a senior developer.", "I want to learn more about cloud."]
 
 checagens:
   historia_no_passado:
@@ -30,7 +36,7 @@ checagens:
 
   verbos_irregulares:
     descricao: "Passado correto dos verbos mais usados."
-    pares: { build: built, write: wrote, fix: fixed, test: tested, create: created, give: gave, take: took, choose: chose, say: said, lead: led }
+    pares: { build: built, write: wrote, fix: fixed, test: tested, create: created, give: gave, take: took, choose: chose, say: said, lead: led, have: had, do: did, go: went, get: got, know: knew, find: found, make: made, tell: told, think: thought }
 
   anos_de_experiencia:
     descricao: "1 ano = singular; 2+ = plural. 'with' + ferramenta, 'in' + área."
@@ -54,3 +60,71 @@ checagens:
 
   nao_falar_mal_da_empresa:
     descricao: "Ao dizer por que quer mudar, falar do que você busca (aprender, novos desafios, time global) e não reclamar do emprego atual."
+
+  preposicoes_trabalho:
+    descricao: "'as' + cargo, 'for' + empresa ou setor, 'with' + ferramenta, 'in' + área, 'on' + projeto."
+    errado: ["I work like a developer in a fintech.", "I work on React."]
+    certo: ["I work as a developer for a fintech.", "I work with React on a payments project."]
+
+  porque_com_motivo:
+    descricao: "Responder 'Why...?' com 'Because...' e um detalhe real (uma tarefa, uma ferramenta, um exemplo)."
+    errado: ["Because yes.", "Because I like."]
+    certo: ["Because I enjoy building APIs, and your team works with Node.js."]
+
+  suggested_ing:
+    descricao: "Depois de 'suggest' use o verbo com -ing (ou 'that we' + verbo), nunca 'suggested to' + verbo."
+    errado: ["I suggested to test the two options."]
+    certo: ["I suggested testing the two options.", "I suggested that we test the two options."]
+
+  was_were:
+    descricao: "'was' com I/he/she/it e um só item; 'were' com we/they/you e itens no plural."
+    errado: ["My messages was not clear.", "The tests was slow."]
+    certo: ["My messages were not clear.", "My code was hard to read."]
+
+  verbo_base_apos_had_to:
+    descricao: "Na história no passado, depois de 'had to' e 'decided to' o verbo fica na forma base."
+    errado: ["We had to finished the task.", "I decided to checked the logs."]
+    certo: ["We had to finish the task.", "I decided to check the logs."]
+
+  verbo_base_apos_to:
+    descricao: "Em planos e desejos, depois de 'want to' e 'I'd like to' o verbo fica na forma base."
+    errado: ["In two years, I want to became a senior developer.", "I'd like to learned cloud."]
+    certo: ["In two years, I want to become a senior developer.", "I'd like to learn cloud."]
+
+  good_at_ing:
+    descricao: "'good at' e 'interested in' pedem substantivo ou verbo com -ing."
+    errado: ["I'm good at solve problems.", "I'm interested in learn cloud."]
+    certo: ["I'm good at solving problems.", "I'm interested in learning cloud."]
+
+  prefer_to:
+    descricao: "'I prefer to' + verbo na forma base (ou 'I prefer' + -ing), nunca 'prefer' + verbo direto."
+    errado: ["I prefer work in a team."]
+    certo: ["I prefer to work in a team.", "I prefer working in a team."]
+
+  i_value:
+    descricao: "Para dizer o que é importante para você, use 'I value' + substantivo, não 'I give value to'."
+    errado: ["I give value to communication."]
+    certo: ["I value communication. For example, I share updates every day."]
+
+  feedback_incontavel:
+    descricao: "'feedback' é incontável: sem 'a' e sem plural; para contar, 'some feedback' ou 'a piece of feedback'."
+    errado: ["I received a feedback.", "My lead gave me two feedbacks."]
+    certo: ["I received feedback.", "My lead gave me some feedback."]
+
+  pronuncia_ed:
+    descricao: "O -ed tem 3 sons: /t/ (worked), /d/ (deployed), /id/ só depois de t ou d (tested). Nunca 'work-ed'. Anote quando o passado soar como presente."
+    exemplos: ["worked /t/, fixed /t/, asked /t/", "deployed /d/, reviewed /d/, changed /d/", "tested /id/, updated /id/, needed /id/"]
+
+  nao_inventar_resultado:
+    descricao: "O resultado precisa ser real. Sem um número, diga o que mudou; se não deu certo, 'It was still difficult, but I learned...'."
+    errado: ["The app became 500% faster and we made one million dollars."]
+    certo: ["In the end, the page was faster.", "It was still difficult, but I learned to ask for help early."]
+
+  fraqueza_com_plano:
+    descricao: "Ao falar de um ponto a melhorar, seja honesto e diga o que você já está fazendo para melhorar."
+    errado: ["I don't have weaknesses.", "I'm a perfectionist."]
+    certo: ["I want to improve my English in meetings, so I practice speaking every day."]
+
+  trade_off:
+    descricao: "Ao explicar uma escolha técnica, diga o que você ganhou e o que perdeu: 'I chose... because...', 'The trade-off is...'."
+    certo: ["I chose PostgreSQL because we needed transactions. The trade-off is that it is harder to scale."]

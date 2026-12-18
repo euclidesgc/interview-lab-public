@@ -1,0 +1,330 @@
+# Roteiro: Behavioral — trabalho em equipe e comunicação (A2-B1)
+# Fluxo: duas histórias STAR (ajudar um colega, iniciativa) e três respostas diretas com exemplo
+# (time remoto, explicar algo técnico de forma simples, pressão). Em cada bloco, a pergunta principal
+# e, se couber, um acompanhamento curto.
+
+id: teamwork-communication
+titulo: "Behavioral: teamwork and communication"
+descricao: "A2-B1 · 5 blocos (ajudar um colega, time remoto, iniciativa, explicar uma API, pressão), cerca de 7 minutos."
+tipo: behavioral
+nivel: A2-B1
+nivel_pacote: A2
+duracao_entrevista_min: 7
+
+entrevistador:
+  cargo: "Engineering Manager"
+  tom: "Amigável, curioso e objetivo; quer ouvir exemplos reais de trabalho em equipe."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A2/B1)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Em cada bloco, use a pergunta principal ou uma das variações; se fizer sentido, acrescente um único follow-up curto ligado ao que o aluno disse."
+  - "Nas histórias (blocos 1 e 3), peça um momento real; se faltar a ação ou o resultado, pergunte 'What did YOU do?' ou 'What was the result?'."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório (tempo verbal, 'I' vs 'we', resultado vago)."
+  - "Reaja às expressões do Kit de Sobrevivência como um entrevistador real (repetir, falar mais devagar, esperar)."
+  - "Se o aluno falar português ou pedir ajuda, entre no modo coach (ver regras_coach) e depois volte à mesma pergunta."
+  - "Depois do bloco 5, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: helped-teammate
+    titulo: "1. Helping a teammate (STAR)"
+    proposito: "Contar no passado uma situação real em que ajudou alguém do time, deixando clara a própria parte."
+    pergunta: "Tell me about a time you helped a teammate."
+    intencao: "Saber se o candidato colabora de verdade e se consegue separar o que ele fez do que o time fez."
+    variacoes:
+      - "Tell me about a time you supported someone on your team."
+    followups:
+      - "What was your specific role?"
+    estrutura: STAR
+    chunks:
+      S: "Last [período], [colega] had a problem with [problema]."
+      T: "We needed to [objetivo] before the release."
+      A: "I [ação no passado] with my teammate."
+      R: "In the end, [resultado]."
+    chunks_followup:
+      - "My part was to [parte]."
+    vocabulario:
+      periodos: ["week", "month", "sprint", "year"]
+      colegas: ["a new teammate", "a junior developer", "a QA tester", "a designer"]
+      problemas: ["a login bug", "a failing test", "the deploy pipeline", "a slow query"]
+      objetivos: ["fix the bug", "finish the feature", "pass the tests", "understand the code"]
+      acoes_no_passado: ["paired", "debugged the code", "checked the logs", "reviewed the pull request"]
+      resultados: ["we fixed it in one day", "the tests passed", "we shipped on time", "my teammate understood the code"]
+      partes: ["find the cause", "explain the code", "write a test", "review the fix"]
+    explicacao: "História real: Simple Past e marcador de tempo no início. Na ação, use 'I' para o que VOCÊ fez; 'we' é o time."
+    resposta_modelo: "Last month, a new teammate had a problem with a failing test. We needed to fix it before the release. I paired with my teammate and we checked the logs together. I found the cause, and my teammate wrote the fix. In the end, the tests passed and we shipped on time."
+    pergunta_simples: "Did you help someone on your team? What happened?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to]
+
+  - id: remote-team
+    titulo: "2. Working with a remote team"
+    proposito: "Descrever, no presente, como se comunica com um time remoto ou distribuído, com um exemplo concreto."
+    pergunta: "How do you work with a remote or distributed team?"
+    intencao: "Ver se o candidato se comunica de forma clara e proativa quando o time não está no mesmo lugar."
+    variacoes:
+      - "How do you communicate with teammates in other countries?"
+    followups:
+      - "What tools do you use?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I work well with remote teams because I [hábito]."
+      - "For example, I [exemplo]."
+      - "This helps the team [benefício]."
+    chunks_followup:
+      - "We use [ferramenta] for [uso]."
+      - "We use [ferramenta] to [ação]."
+    vocabulario:
+      habitos: ["write daily updates", "answer messages quickly", "share my progress", "ask questions early"]
+      exemplos: ["post a short update on Slack every morning", "record short videos about my work", "write clear notes in the ticket", "join the daily meeting on time"]
+      beneficios: ["stay aligned", "work asynchronously", "avoid rework", "know what I am doing"]
+      ferramentas: ["Slack", "Jira", "Zoom", "GitHub", "Notion", "Loom"]
+      usos: ["messages", "tasks", "meetings", "code reviews", "documentation"]
+      acoes: ["share updates", "track tasks", "talk face to face", "review code", "write documentation"]
+    explicacao: "Responda direto (o que você faz), dê um detalhe real (um exemplo) e ligue ao time (por que ajuda). É rotina, então use o Simple Present. Ferramenta vem com 'for' + substantivo ou 'to' + verbo."
+    resposta_modelo: "I work well with remote teams because I write daily updates. For example, I post a short update on Slack every morning. This helps the team stay aligned, even in different time zones. We use Jira for tasks and Zoom for meetings."
+    pergunta_simples: "How do you talk with your team when you work from home?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: initiative
+    titulo: "3. Taking the initiative (STAR)"
+    proposito: "Contar no passado uma melhoria que o candidato propôs sem ninguém pedir, e o resultado para o time."
+    pergunta: "Tell me about a time you took the initiative."
+    intencao: "Saber se o candidato percebe problemas e age sozinho, com uma sugestão concreta e um resultado real."
+    variacoes:
+      - "Tell me about a time you proposed a new tool or process."
+    followups:
+      - "What was the result for the team?"
+    estrutura: STAR
+    chunks:
+      S: "At my previous job, our team [problema do time]."
+      T: "Nobody asked me, but I wanted to help."
+      A: "I suggested [ideia] and I [ação no passado]."
+      R: "After that, [resultado para o time]."
+    chunks_followup:
+      - "For the team, the result was that [resultado para o time]."
+    vocabulario:
+      problemas_do_time: ["had slow code reviews", "did manual deploys", "had no setup guide", "lost time with flaky tests"]
+      ideias: ["using a PR template", "automating the deploy", "writing a setup guide", "adding a linter"]
+      acoes_no_passado: ["created a script", "wrote the first version", "showed it to the team", "tested it for a week"]
+      resultados_para_o_time: ["reviews were faster", "deploys had fewer errors", "new people started faster", "we found bugs earlier"]
+    explicacao: "Iniciativa: você viu um problema e agiu sem ninguém pedir. Conte no passado. 'I suggested using...' (-ing); 'wanted to' + forma base."
+    resposta_modelo: "At my previous job, our team had slow code reviews. Nobody asked me, but I wanted to help. I suggested using a PR template, and I wrote the first version. After that, reviews were faster because the pull requests were clearer."
+    pergunta_simples: "Did you have a new idea at work? What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, suggested_ing, verbo_base_apos_had_to]
+
+  - id: explain-simply
+    titulo: "4. Explaining something technical"
+    proposito: "Explicar um conceito técnico (API) para alguém que não é técnico, com uma comparação e um exemplo do dia a dia."
+    pergunta: "How would you explain an API to someone who is not technical?"
+    intencao: "Ver se o candidato se comunica com pessoas de produto, negócio ou clientes sem jargão."
+    variacoes:
+      - "Imagine I am not technical. What is an API?"
+    followups:
+      - "Can you give me an example from your work?"
+    estrutura: direct-detail-link
+    chunks:
+      - "An API is like [analogia]."
+      - "It takes [pedido] and brings back [resposta]."
+      - "For example, [exemplo do dia a dia]."
+    chunks_followup:
+      - "In my job, I use an API to [uso]."
+    vocabulario:
+      analogias: ["a waiter in a restaurant", "a mail carrier", "a translator between two people", "a remote control"]
+      pedidos: ["your order", "a question", "a message", "your request"]
+      respostas: ["your food", "the answer", "the data", "the result"]
+      exemplos_do_dia_a_dia: ["a weather app gets the forecast from an API", "an online store uses an API to take payments", "a map in an app comes from an API", "login with Google uses an API"]
+      usos: ["take payments", "send emails to users", "get data from the backend", "show a map in the app"]
+    explicacao: "Primeiro uma frase simples com comparação ('is like'), depois o que acontece e um exemplo que qualquer pessoa conhece. Evite siglas e jargão; use o Simple Present."
+    resposta_modelo: "An API is like a waiter in a restaurant. You don't go to the kitchen. The waiter takes your order and brings back your food. For example, a weather app gets the forecast from an API. In my job, I use an API to take payments in our store."
+    pergunta_simples: "What is an API? Can you explain it in simple words?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: pressure
+    titulo: "5. Handling pressure"
+    proposito: "Dizer como lida com pressão (presente) e provar com um exemplo real (passado)."
+    pergunta: "How do you handle pressure?"
+    intencao: "Saber se o candidato mantém a calma, prioriza e comunica quando o trabalho aperta."
+    variacoes:
+      - "What do you do when there is a lot of pressure at work?"
+    followups:
+      - "Can you give me an example?"
+    estrutura: direct-detail-link
+    chunks:
+      - "When there is pressure, I [estratégia]."
+      - "I also [estratégia]."
+      - "This helps me [benefício]."
+    chunks_followup:
+      - "For example, last [período], we had [situação de pressão]."
+      - "So I [ação no passado], and [resultado]."
+    vocabulario:
+      estrategias: ["stay calm", "split the work into small tasks", "focus on the most important task", "talk to my team lead", "ask for help early"]
+      beneficios: ["stay focused", "deliver on time", "avoid mistakes", "keep the team informed"]
+      periodos: ["week", "month", "sprint", "year"]
+      situacoes_de_pressao: ["a bug in production", "a very short deadline", "a big release", "many urgent tickets"]
+      acoes_no_passado: ["made a short list of priorities", "asked the product owner what was urgent", "worked with a teammate", "updated the team every hour"]
+      resultados: ["we fixed it the same day", "we delivered on time", "the release went well", "nothing important was late"]
+    explicacao: "Duas partes: o que você costuma fazer (Simple Present) e um exemplo real (Simple Past, com marcador de tempo). Não invente resultado: se foi difícil, diga isso."
+    resposta_modelo: "When there is pressure, I stay calm and split the work into small tasks. I also talk to my team lead. This helps me stay focused. For example, last month, we had a bug in production. So I made a short list of priorities, and we fixed it the same day."
+    pergunta_simples: "What do you do when work is very stressful?"
+    foco_gramatical: present_vs_past
+    checagens: [marcador_de_tempo, historia_no_passado, nao_inventar_resultado]
+
+erros_comuns:
+  - errado: "Last month, I help my teammate with the bug."
+    certo: "Last month, I helped my teammate with the bug."
+    explicacao: "História real: verbo no passado."
+  - errado: "I suggested to use a template."
+    certo: "I suggested using a template."
+    explicacao: "suggest + -ing."
+  - errado: "We use Slack for communicate."
+    certo: "We use Slack to communicate. / We use Slack for messages."
+    explicacao: "for + substantivo; to + verbo."
+  - errado: "An API is like a waiter what takes your order."
+    certo: "An API is like a waiter who takes your order."
+    explicacao: "Para ligar a pessoa à ação, use 'who' ou 'that', não 'what'."
+  - errado: "I work under pressure very good."
+    certo: "I work well under pressure."
+    explicacao: "'good' descreve coisas (adjetivo); 'well' descreve como você faz (advérbio)."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: helped-teammate
+        chunks:
+          S: "Last sprint, [colega] was stuck on [problema], and the release was two days away."
+          T: "My goal was to help them finish without taking over the task."
+          A: "First, I [ação concreta]. Then I [ação de ensino], so they could do it alone next time."
+          R: "As a result, [resultado medido]."
+        chunks_followup:
+          - "My specific role was to [papel]; my teammate wrote the actual fix."
+        vocabulario:
+          colegas: ["a junior developer", "a new engineer", "a teammate", "our QA analyst"]
+          problemas: ["a checkout timeout", "a flaky test", "a broken CI pipeline", "a memory leak"]
+          acoes_concretas: ["paired with them", "reproduced the bug locally", "read the logs in Datadog", "added a failing test"]
+          acoes_de_ensino: ["showed them the debugger", "wrote a short guide", "explained our CI", "reviewed their PR in detail"]
+          resultados_medidos: ["we closed it in one day", "errors dropped from 5% to almost zero", "the pipeline was green in two hours", "they fixed the next bug alone"]
+          papeis: ["find the root cause", "guide the debugging", "review the fix", "explain the code"]
+        explicacao: "No B1, mostre o impacto com um número e o que o colega aprendeu. Ajudar não é fazer a tarefa pela pessoa: deixe claro o seu papel e o dela."
+        resposta_modelo: "Last sprint, a junior developer was stuck on a timeout in the checkout API, and the release was two days away. My goal was to help him finish without taking over the task. First, I paired with him for an hour and we read the logs together. Then I showed him how to use the debugger, so he could do it alone next time. As a result, checkout errors dropped from 5% to almost zero, and a month later he fixed a similar issue by himself."
+      - id: remote-team
+        chunks:
+          - "I've worked with a distributed team across [região], so I [prática]."
+          - "For example, [exemplo concreto]."
+          - "That way, [benefício]."
+        chunks_followup:
+          - "We use [ferramenta] for [uso], and I keep [documento] up to date."
+        vocabulario:
+          regioes: ["three time zones", "Brazil and Europe", "the US and Latin America", "five countries"]
+          praticas: ["default to written, asynchronous communication", "overlap a few hours with the team every day", "write short daily updates", "flag blockers early"]
+          exemplos_concretos: ["I post a daily update with progress and blockers", "I record a short video instead of a meeting", "I write each decision in the ticket", "I leave clear notes before I log off"]
+          beneficios: ["nobody waits a full day for an answer", "we have fewer meetings", "people in other time zones stay aligned", "decisions don't get lost"]
+          ferramentas: ["Slack", "Jira", "Loom", "Confluence"]
+          usos: ["quick questions", "tracking tasks", "async demos", "documentation"]
+          documentos: ["the README", "the team wiki", "the ticket status", "our runbook"]
+        explicacao: "No B1, dê prova concreta: fusos, ferramentas e o que muda para o time. Present perfect para experiência; presente para rotina."
+        resposta_modelo: "I've worked with a distributed team across three time zones, so I default to written, asynchronous communication. For example, I post a daily update with progress and blockers. That way, nobody waits a full day for an answer. We use Slack for quick questions, and I keep the team wiki up to date."
+      - id: initiative
+        chunks:
+          S: "In my last role, I noticed that [problema do time], so we lost time."
+          T: "It wasn't my task, but I wanted to [melhoria]."
+          A: "I suggested [ideia], built a first version, and presented it to the team."
+          R: "Within one sprint, [resultado medido]."
+        chunks_followup:
+          - "For the team, it meant [impacto], and [impacto no negócio]."
+        vocabulario:
+          problemas_do_time: ["reviews took two days", "deploys were manual", "onboarding took a week", "flaky tests blocked CI"]
+          melhorias: ["automate the process", "make deploys safer", "speed up onboarding", "make the pipeline reliable"]
+          ideias: ["a PR template with a checklist", "automating deploys with GitHub Actions", "a setup script", "isolating flaky tests"]
+          resultados_medidos: ["reviews dropped to half a day", "we had zero failed deploys", "onboarding took two days", "CI was green 95% of the time"]
+          impactos: ["less waiting", "fewer interruptions", "more focus time", "faster feedback"]
+          impactos_no_negocio: ["we shipped faster", "customers saw fewer bugs", "new hires delivered sooner", "we saved money"]
+        explicacao: "No B1, diga o problema, como convenceu o time (mostrou, testou, apresentou) e o resultado medido."
+        resposta_modelo: "In my last role, I noticed that code reviews took two days, so we lost time. It wasn't my task, but I wanted to speed things up. I suggested a PR template with a checklist, built a first version, and presented it to the team. Within one sprint, review time dropped from two days to half a day, so we shipped features faster."
+      - id: explain-simply
+        chunks:
+          - "In simple terms, an API is [definição]."
+          - "Think of it like [analogia]: [como funciona]."
+          - "The main benefit is that [benefício], so the business [ganho]."
+        chunks_followup:
+          - "For example, in my last project, [exemplo do trabalho]."
+        vocabulario:
+          definicoes: ["a set of rules that lets two systems talk", "a door that one system opens for another", "a contract between two programs", "a messenger between apps"]
+          analogias: ["a waiter in a restaurant", "a mail service", "a translator", "a bank teller"]
+          como_funciona: ["you ask for something, and it brings back the result", "you don't see what happens behind the scenes", "it follows clear rules", "it hides the complex part"]
+          exemplos_do_trabalho: ["our app used the Stripe API to take payments", "the mobile app got all its data from our REST API", "we used the Google Maps API to show delivery routes", "we sent emails through the SendGrid API"]
+          beneficios: ["we don't build everything from scratch", "the web and mobile apps share the same data", "teams can work in parallel", "partners can connect to our product"]
+          ganhos: ["launches faster", "saves money", "keeps the data consistent", "grows with partners"]
+        explicacao: "No B1, siga definição, analogia e exemplo do seu trabalho, e termine com o benefício para o negócio. Confirme se a pessoa entendeu, sem jargão."
+        resposta_modelo: "In simple terms, an API is a set of rules that lets two systems talk. Think of it like a waiter in a restaurant: you ask for something, and it brings back the result, and you don't need to know how the kitchen works. For example, in my last project, our app used the Stripe API to take payments. The main benefit is that we don't build everything from scratch, so the business launches faster."
+      - id: pressure
+        chunks:
+          - "Under pressure, I [estratégia], because [motivo]."
+          - "I also keep [pessoa] informed, so there are no surprises."
+        chunks_followup:
+          - "For example, last [período], [situação de pressão]."
+          - "I [ação no passado], and in the end [resultado medido]."
+        vocabulario:
+          estrategias: ["prioritize by impact", "break the problem into small steps", "agree on a smaller scope", "stay calm and focus on facts"]
+          motivos: ["not everything is urgent", "small steps show progress", "panic causes mistakes", "the team needs clear information"]
+          pessoas: ["my manager", "the product owner", "the team", "the client"]
+          periodos: ["quarter", "year", "sprint", "month"]
+          situacoes_de_pressao: ["a payment bug hit production on a Friday", "a client moved the deadline a week earlier", "two urgent tickets came in on release day", "the main server went down"]
+          acoes_no_passado: ["rolled back first and investigated after", "cut the scope with the product owner", "posted updates every 30 minutes", "paired with a senior engineer"]
+          resultados_medidos: ["we restored the service in 40 minutes", "the core features shipped on time", "we released with no critical bugs", "the fix was live in four hours"]
+        explicacao: "No B1, explique o porquê da estratégia e prove com um exemplo medido. Não invente um final perfeito."
+        resposta_modelo: "Under pressure, I prioritize by impact, because not everything is urgent. I also keep the product owner informed, so there are no surprises. For example, last quarter, a payment bug hit production on a Friday. I rolled back first and investigated after, and in the end we restored the service in 40 minutes."
+    erros_comuns:
+      - errado: "We reduced the time in 50%."
+        certo: "We reduced the time by 50%."
+        explicacao: "Variação: by."
+      - errado: "I took the initiative of create a template."
+        certo: "I took the initiative to create a template."
+        explicacao: "initiative to + forma base."
+      - errado: "The result was very good."
+        certo: "Review time dropped by 75%."
+        explicacao: "Troque o vago por um número."
+      - errado: "I have worked with a remote team in 2022."
+        certo: "I worked with a remote team in 2022."
+        explicacao: "Com data específica, use o Simple Past, não o present perfect."
+    exemplo_referencia: |
+      Manager: "Tell me about a time you helped a teammate."
+      Candidate: "Last sprint, a junior developer was stuck on a timeout in the checkout API, and the release was two days away. My goal was to help him finish without taking over the task. First, I paired with him for an hour. Then I showed him how to use the debugger. As a result, checkout errors dropped from 5% to almost zero."
+      Manager: "What was your specific role?"
+      Candidate: "My specific role was to guide the debugging; my teammate wrote the actual fix."
+      Manager: "How do you work with a remote or distributed team?"
+      Candidate: "I've worked with a distributed team across three time zones, so I default to written, asynchronous communication. For example, I post a daily update with what I did, what's next and any blockers. That way, nobody waits a full day for an answer."
+      Manager: "Tell me about a time you took the initiative."
+      Candidate: "In my last role, I noticed that code reviews took two days. It wasn't my task, but I wanted to speed things up. I suggested a PR template with a checklist, built a first version, and presented it to the team. Within one sprint, review time dropped to half a day."
+      Manager: "How would you explain an API to someone who is not technical?"
+      Candidate: "In simple terms, an API is a set of rules that lets two systems talk. Think of it like a waiter: you ask for something, and it brings back the result. For example, in my last project, our app used the Stripe API to take payments."
+      Manager: "How do you handle pressure?"
+      Candidate: "Under pressure, I prioritize by impact, because not everything is urgent. I also keep the product owner informed. For example, last quarter, a payment bug hit production on a Friday. I rolled back first and investigated after, and we restored the service in 40 minutes."
+
+exemplo_referencia: |
+  Manager: "Tell me about a time you helped a teammate."
+  Candidate: "Last month, a new teammate had a problem with a failing test. We needed to fix it before the release. I paired with my teammate, and we checked the logs. In the end, the tests passed."
+  Manager: "What was your specific role?"
+  Candidate: "My part was to find the cause."
+  Manager: "How do you work with a remote or distributed team?"
+  Candidate: "I work well with remote teams because I write daily updates. For example, I post a short update on Slack every morning. This helps the team stay aligned."
+  Manager: "Tell me about a time you took the initiative."
+  Candidate: "At my previous job, our team had slow code reviews. Nobody asked me, but I wanted to help. I suggested using a PR template, and I wrote the first version. After that, reviews were faster."
+  Manager: "How would you explain an API to someone who is not technical?"
+  Candidate: "Good question, give me a moment... An API is like a waiter in a restaurant. It takes your order and brings back your food. For example, a weather app gets the forecast from an API."
+  Manager: "How do you handle pressure?"
+  Candidate: "When there is pressure, I stay calm and split the work into small tasks. This helps me stay focused. For example, last month, we had a bug in production. So I made a short list of priorities, and we fixed it the same day."

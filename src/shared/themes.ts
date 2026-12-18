@@ -18,7 +18,8 @@ export type ThemeKind = (typeof THEME_KINDS)[number];
 export const THEME_STATUSES = ['draft', 'published'] as const;
 export type ThemeStatus = (typeof THEME_STATUSES)[number];
 
-export const ANSWER_FRAMEWORKS = ['star', 'direct-detail-link', 'definition-example-tradeoff', 'free'] as const;
+/** `par`: a short story told as Problem, Action, Result (a lighter STAR). */
+export const ANSWER_FRAMEWORKS = ['star', 'par', 'direct-detail-link', 'definition-example-tradeoff', 'free'] as const;
 export type AnswerFramework = (typeof ANSWER_FRAMEWORKS)[number];
 
 export const STAR_STEPS = ['S', 'T', 'A', 'R'] as const;

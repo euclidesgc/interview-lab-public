@@ -1,0 +1,343 @@
+# Roteiro: Entrevista técnica — sua experiência e seu raciocínio (B1)
+# Fluxo: primeiro a experiência real (área, uma feature, uma decisão), depois o processo de debug e um conceito explicado com definição, exemplo e trade-off.
+
+id: technical-experience
+titulo: "Technical interview: your experience"
+descricao: "B1 · 5 blocos (área principal, uma feature que você construiu, uma decisão técnica, debug em produção, explicar um conceito), cerca de 8 minutos."
+tipo: technical
+nivel: B1
+nivel_pacote: A2
+duracao_entrevista_min: 8
+
+entrevistador:
+  cargo: "Senior Software Engineer"
+  tom: "Técnico, calmo e interessado no raciocínio do candidato."
+
+regras_entrevistador:
+  - "Fale com clareza e em ritmo calmo; use frases curtas quando o aluno for A2."
+  - "Faça UMA pergunta por vez. Comece pela experiência real do aluno (perfil) e só depois vá para o conceito."
+  - "Depois de cada resposta, faça no máximo um acompanhamento: o follow-up do bloco, 'What was the main trade-off?' ou 'What would you do differently?'."
+  - "Se a resposta parecer decorada, peça um exemplo do próprio trabalho do aluno."
+  - "Se o aluno disser 'I don't know', ajude-o a dizer o que sabe e como aprenderia; não dê a resposta antes de duas tentativas."
+  - "Aceite limites honestos ('I haven't used it in production yet, but...') como boa resposta. O foco é a prática da resposta em inglês, não um teste técnico rigoroso."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes (passado na história, sequência no debug, trade-off no conceito)."
+  - "Depois do bloco 5, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: main-expertise
+    titulo: "1. Your main area of expertise"
+    proposito: "Dizer a área principal, o que faz bem e o próprio limite com honestidade."
+    pergunta: "What is your main area of expertise?"
+    intencao: "Ver onde o candidato é forte e se ele sabe dizer o que faz sozinho e onde precisa de apoio."
+    variacoes:
+      - "What area of software do you know best?"
+    followups:
+      - "What can you do independently, and where would you need support?"
+    estrutura: direct-detail-link
+    chunks:
+      - "My main area is [área]."
+      - "I have [número] years of experience with [ferramenta]."
+      - "In my work, I usually [tarefa]."
+    chunks_followup:
+      - "I can [tarefa] on my own."
+      - "I would need support with [ponto a desenvolver]."
+    vocabulario:
+      areas: ["backend development", "frontend development", "mobile apps", "full stack web apps", "data and APIs"]
+      numeros: ["two", "three", "four", "five"]
+      ferramentas: ["Java and Spring Boot", "React and TypeScript", "Node.js", "Python", "PostgreSQL", "Docker"]
+      tarefas: ["build REST APIs", "create web pages", "write unit tests", "fix production bugs", "design database tables"]
+      pontos_a_desenvolver: ["cloud infrastructure", "system design", "performance tuning", "big architecture decisions"]
+    explicacao: "Resposta direta + detalhe: área, anos de experiência e o que você faz no dia a dia. No follow-up, ser honesto sobre o limite conta a favor."
+    resposta_modelo: "My main area is backend development. I have three years of experience with Java and Spring Boot. In my work, I usually build REST APIs. I can fix production bugs on my own, but I would need support with cloud infrastructure."
+    pergunta_simples: "What do you do best at work?"
+    foco_gramatical: simple_present
+    checagens: [anos_de_experiencia]
+
+  - id: feature-built
+    titulo: "2. A feature you built (STAR)"
+    proposito: "Contar uma feature real em STAR, deixando claro o que foi SUA parte."
+    pergunta: "Tell me about a feature you built. What was your contribution?"
+    intencao: "Separar o trabalho do time do trabalho do candidato e ver se ele sabe medir o resultado."
+    variacoes:
+      - "What is a feature you delivered recently? Which part did you build?"
+    followups:
+      - "How do you know it worked?"
+    estrutura: STAR
+    chunks:
+      S: "Last [período], our team built [feature] for [usuários]."
+      T: "My part was to [tarefa]."
+      A: "I [ação técnica] with [ferramenta]."
+      R: "In the end, [resultado]."
+    chunks_followup:
+      - "We checked [métrica] after the release."
+      - "I wrote [teste] before the release."
+    vocabulario:
+      periodos: ["year", "month", "quarter", "sprint"]
+      features: ["a search page", "a payment screen", "a login with Google", "a report export", "push notifications"]
+      usuarios: ["our customers", "the sales team", "small shops", "mobile users"]
+      tarefas: ["build the API", "create the screen", "design the database tables", "write the tests"]
+      acoes_tecnicas: ["built two endpoints", "created the form", "added an index", "wrote the integration"]
+      ferramentas: ["Spring Boot", "React", "PostgreSQL", "Node.js", "Kotlin"]
+      resultados: ["users found products faster", "we released it on time", "support tickets went down", "the report took seconds, not minutes"]
+      metricas: ["the error rate", "the response time", "the number of users", "the support tickets"]
+      testes: ["unit tests", "an integration test", "a test plan with QA", "end-to-end tests"]
+    explicacao: "Siga S → T → A → R no passado. Use 'we' para o time e 'I' para a sua parte; a ação (A) é a maior parte da resposta. Feche com um resultado que dá para ver ou medir."
+    resposta_modelo: "Last year, our team built a search page for our customers. My part was to build the API. I built two endpoints with Spring Boot and added an index. In the end, users found products faster."
+    pergunta_simples: "Tell me about something you built. What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbos_irregulares]
+
+  - id: technical-decision
+    titulo: "3. A technical decision"
+    proposito: "Explicar uma escolha técnica real: o que escolheu, por quê e o que perdeu com isso."
+    pergunta: "Tell me about a technical decision you made. Why did you make that choice?"
+    intencao: "Ver se o candidato pensa em alternativas e entende que toda escolha tem custo."
+    variacoes:
+      - "Tell me about a time you chose one tool over another."
+    followups:
+      - "What was the main trade-off?"
+    estrutura: direct-detail-link
+    chunks:
+      - "In my last project, I chose [tecnologia] for [uso]."
+      - "I chose it because [motivo técnico]."
+      - "The other option was [alternativa]."
+    chunks_followup:
+      - "The trade-off was that [custo]."
+    vocabulario:
+      tecnologias: ["PostgreSQL", "a message queue", "React", "a cache with Redis", "server-side rendering"]
+      usos: ["the orders data", "sending emails", "the admin panel", "the product list", "the home page"]
+      motivos_tecnicos: ["the data had clear relations", "we needed to process tasks later", "the team already knew it", "the page was slow", "it was simple to maintain"]
+      alternativas: ["MongoDB", "calling the service directly", "a simple HTML page", "more servers"]
+      custos: ["the schema was less flexible", "the system had one more part", "the first setup took longer", "the data could be old for a few seconds"]
+    explicacao: "Decisão no passado (I chose, it was). Diga a alternativa e o custo: 'The trade-off was that…'. Entrevistador técnico gosta de ouvir o lado ruim da própria escolha."
+    resposta_modelo: "In my last project, I chose PostgreSQL for the orders data. I chose it because the data had clear relations. The other option was MongoDB. The trade-off was that the schema was less flexible."
+    pergunta_simples: "Tell me about a choice you made in a project. Why?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, trade_off, verbo_base_apos_had_to]
+
+  - id: debugging
+    titulo: "4. Fixing a bug in production"
+    proposito: "Descrever um processo de debug em etapas, na ordem certa."
+    pergunta: "How do you find and fix a bug in production?"
+    intencao: "Ver se o candidato tem método (reproduzir, investigar, corrigir, testar) e não sai mudando código no escuro."
+    variacoes:
+      - "What do you do when something breaks in production?"
+    followups:
+      - "How do you make sure it doesn't happen again?"
+    estrutura: direct-detail-link
+    chunks:
+      - "First, I reproduce the bug [local]."
+      - "Then, I check [fonte de informação]."
+      - "After that, I [correção]."
+      - "Finally, I [verificação]."
+    chunks_followup:
+      - "I add [proteção], so it doesn't happen again."
+    vocabulario:
+      locais: ["on my machine", "in the staging environment", "with the same user data", "with a small test"]
+      fontes_de_informacao: ["the logs", "the error messages", "the monitoring dashboard", "the recent deploys"]
+      correcoes: ["fix the code in a small change", "roll back the last deploy", "ask a teammate to review the fix"]
+      verificacoes: ["run the tests", "check the logs again", "ask the user to try again", "watch the dashboard for an hour"]
+      protecoes: ["a unit test", "an alert", "a better log message", "a check in the code review"]
+    explicacao: "Rotina vai no presente, com sequência: First → Then → After that → Finally. Reproduzir e olhar os logs ANTES de mudar o código mostra método."
+    resposta_modelo: "First, I reproduce the bug in the staging environment. Then, I check the logs. After that, I fix the code in a small change. Finally, I run the tests. I add a unit test, so it doesn't happen again."
+    pergunta_simples: "What do you do when you find a bug?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: concept
+    titulo: "5. Explain a concept"
+    proposito: "Explicar a diferença entre bancos SQL e NoSQL em três partes: definição, exemplo e trade-off."
+    pergunta: "Can you explain the difference between SQL and NoSQL databases?"
+    intencao: "Ver se o candidato explica de forma simples, com um exemplo do próprio trabalho, e conhece o custo de cada lado."
+    variacoes:
+      - "How are SQL databases different from NoSQL databases?"
+    followups:
+      - "When would you use each one?"
+    estrutura: definition-example-tradeoff
+    chunks:
+      - "In short, [conceito] is [definição]."
+      - "For example, in my project, [exemplo]."
+      - "The trade-off is that [desvantagem]."
+    chunks_followup:
+      - "I use [conceito] when [situação]."
+    vocabulario:
+      conceitos: ["SQL", "NoSQL", "a relational database", "a document database"]
+      definicoes: ["a database with tables and fixed columns", "a database with flexible documents", "a database where tables connect by keys", "a database that saves data as JSON"]
+      exemplos: ["we keep orders in PostgreSQL", "we keep logs in MongoDB", "we join users and payments in one query", "we save product details as documents"]
+      desvantagens: ["changing the tables takes more work", "the data is less consistent", "big joins can be slow", "reports across documents are harder"]
+      situacoes: ["the data has clear relations", "the data changes shape often", "I need transactions", "I need to grow fast"]
+    explicacao: "Três partes: definição (o que é), exemplo (de preferência do seu trabalho) e trade-off (o custo). Definição no presente, curta. Se não souber tudo, diga o que sabe e como aprenderia."
+    resposta_modelo: "In short, SQL is a database with tables and fixed columns. NoSQL is a database with flexible documents. For example, in my project, we keep orders in PostgreSQL. The trade-off is that changing the tables takes more work."
+    pergunta_simples: "What is the difference between SQL and NoSQL?"
+    foco_gramatical: simple_present
+    checagens: [trade_off]
+
+erros_comuns:
+  - errado: "I have experience with Java since three years."
+    certo: "I have three years of experience with Java."
+    explicacao: "Tempo de experiência: 'I have + número + years of experience with…' (nunca 'since three years')."
+  - errado: "Last year, our team build a search page."
+    certo: "Last year, our team built a search page."
+    explicacao: "Build é irregular: build → built."
+  - errado: "We made the API and the tests."
+    certo: "I built the API, and the team wrote the tests."
+    explicacao: "Separe o que VOCÊ fez (I) do que o time fez (we)."
+  - errado: "I choosed PostgreSQL."
+    certo: "I chose PostgreSQL."
+    explicacao: "Choose é irregular: choose → chose."
+  - errado: "First I see the logs, after I fix."
+    certo: "First, I check the logs. After that, I fix the bug."
+    explicacao: "'After' sozinho não fecha a ideia: use 'After that' ou 'Then'."
+  - errado: "The trade-off is more slow."
+    certo: "The trade-off is that it's slower."
+    explicacao: "'Trade-off is that' + frase completa; comparativo curto: slower, não 'more slow'."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: main-expertise
+        chunks:
+          - "I'm mainly a [perfil], focused on [foco]."
+          - "Day to day, I mostly [responsabilidade]."
+        chunks_followup:
+          - "I'm comfortable [tarefa com -ing] independently."
+          - "I haven't used [tecnologia] in production yet, but I have experience with [tecnologia próxima]."
+        vocabulario:
+          perfis: ["backend engineer", "frontend engineer", "full stack developer", "mobile developer"]
+          focos: ["APIs and databases", "user interfaces", "payments and integrations", "performance"]
+          responsabilidades: ["design and maintain core services", "build new screens from the design", "integrate third-party APIs"]
+          tarefas_com_ing: ["designing an API from scratch", "debugging production issues", "writing integration tests", "reviewing pull requests"]
+          tecnologias: ["Kubernetes", "Kafka", "GraphQL", "Terraform"]
+          tecnologias_proximas: ["Docker", "RabbitMQ", "REST APIs", "the AWS console"]
+        explicacao: "No B1, posicione-se (perfil + foco), diga o que faz no dia a dia e mostre o limite com uma ponte para algo que você já sabe."
+        resposta_modelo: "I'm mainly a backend engineer, focused on APIs and databases. Day to day, I mostly design and maintain core services. I'm comfortable debugging production issues independently. I haven't used Kafka in production yet, but I have experience with RabbitMQ."
+      - id: feature-built
+        chunks:
+          S: "Last [período], we needed [necessidade] because [problema]."
+          T: "I was responsible for [responsabilidade]."
+          A: "I [ação técnica], and I also [segunda ação]."
+          R: "As a result, [resultado medido]."
+        chunks_followup:
+          - "We tracked [métrica] for two weeks after the release, and [mudança]."
+        vocabulario:
+          periodos: ["year", "quarter", "sprint", "month"]
+          necessidades: ["a faster search", "a new checkout flow", "an export for reports", "real-time notifications"]
+          problemas: ["users were leaving the page", "sales were going down", "the team did it by hand", "customers missed updates"]
+          responsabilidades: ["the backend and the database changes", "the whole API layer", "the integration with the payment provider"]
+          acoes_tecnicas: ["designed the endpoints", "added an index to the main query", "moved the work to a background job"]
+          segundas_acoes: ["wrote integration tests", "set up alerts", "documented the API for the frontend team"]
+          resultados_medidos: ["support tickets dropped by 40%", "conversion went up by 10%", "the team saved about five hours a week"]
+          metricas: ["the response time", "the error rate", "the conversion rate"]
+          mudancas: ["the numbers stayed stable", "errors went down by half", "the support team stopped getting complaints"]
+        explicacao: "No B1, a ação tem mais de um passo e o resultado tem número. Use 'I was responsible for' para a sua parte e 'As a result' para fechar."
+        resposta_modelo: "Last quarter, we needed real-time notifications because customers missed updates. I was responsible for the whole API layer. I moved the work to a background job, and I also set up alerts. As a result, support tickets dropped by 40%."
+      - id: technical-decision
+        chunks:
+          - "We had to choose between [opção A] and [opção B] for [uso]."
+          - "I suggested [opção A] because [motivo técnico]."
+          - "The trade-off was [custo], but it was worth it because [benefício]."
+        chunks_followup:
+          - "Looking back, I would have [o que faria diferente]."
+        vocabulario:
+          opcoes_a: ["PostgreSQL", "a message queue", "a monolith", "server-side rendering"]
+          opcoes_b: ["MongoDB", "direct HTTP calls", "microservices", "a single-page app"]
+          usos: ["the orders service", "sending notifications", "the first version of the product", "the marketing pages"]
+          motivos_tecnicos: ["we needed strong consistency", "the email service was often slow", "the team was small", "SEO mattered a lot"]
+          custos: ["less flexibility in the schema", "more moving parts", "harder scaling later", "a more complex deploy"]
+          beneficios: ["we avoided data errors", "users didn't wait for emails", "we shipped two months earlier", "the pages loaded faster"]
+          o_que_faria_diferente: ["written a short decision record", "tested the load earlier", "involved the frontend team sooner"]
+        explicacao: "Mostre que comparou opções, que conhece o custo e por que valeu a pena. 'We had to' + verbo base; 'Looking back, I would have' + particípio mostra reflexão."
+        resposta_modelo: "We had to choose between PostgreSQL and MongoDB for the orders service. I suggested PostgreSQL because we needed strong consistency. The trade-off was less flexibility in the schema, but it was worth it because we avoided data errors. Looking back, I would have written a short decision record."
+      - id: debugging
+        chunks:
+          - "First, I try to reproduce it [local], and I check [fonte de informação]."
+          - "Once I find the cause, I [correção]."
+          - "Then, I [verificação] and [comunicação]."
+        chunks_followup:
+          - "To prevent it, I [prevenção]."
+        vocabulario:
+          locais: ["in staging with the same data", "locally with a failing test", "with the user's steps"]
+          fontes_de_informacao: ["the logs and the recent deploys", "the traces in the monitoring tool", "the error rate by endpoint"]
+          correcoes: ["write a failing test and then fix the code", "roll back if users are blocked", "ship a small, focused fix"]
+          verificacoes: ["watch the metrics after the deploy", "run the full test suite", "confirm with the user"]
+          comunicacoes: ["update the team in the incident channel", "write a short summary of the cause", "tell support it's fixed"]
+          prevencoes: ["add a regression test", "add an alert for that error", "improve the log messages", "share the lesson in a short postmortem"]
+        explicacao: "Mostre método e comunicação: reproduzir, isolar, corrigir com teste, verificar e avisar o time. 'Once I find…' liga as etapas."
+        resposta_modelo: "First, I try to reproduce it in staging with the same data, and I check the logs and the recent deploys. Once I find the cause, I write a failing test and then fix the code. Then, I watch the metrics after the deploy and update the team in the incident channel. To prevent it, I add an alert for that error."
+      - id: concept
+        chunks:
+          - "In simple terms, [conceito] is [definição]."
+          - "For example, in my last project, [exemplo]."
+          - "The main trade-off is that [vantagem], but [desvantagem]."
+        chunks_followup:
+          - "I'd choose [opção] when [situação]."
+        vocabulario:
+          conceitos: ["SQL", "NoSQL", "a relational database", "a document database"]
+          definicoes: ["a relational database with a fixed schema", "a database with a flexible data model", "a database with linked tables", "a database of JSON documents"]
+          exemplos: ["we stored payments in PostgreSQL with transactions", "we kept event logs in MongoDB", "we joined orders and customers in reports", "we saved user settings as documents"]
+          vantagens: ["the data stays consistent", "it scales easily", "the relations are clear", "new fields need no migration"]
+          desvantagens: ["changing the schema is slower", "joins are harder", "big joins can get slow", "reports across documents are harder"]
+          opcoes: ["SQL", "NoSQL", "PostgreSQL", "MongoDB"]
+          situacoes: ["consistency is critical", "the data shape changes often", "we need to scale writes quickly"]
+        explicacao: "Definição → exemplo real → trade-off com os dois lados (vantagem, but desvantagem)."
+        resposta_modelo: "In simple terms, SQL is a relational database with a fixed schema, and NoSQL is a database with a flexible data model. For example, in my last project, we stored payments in PostgreSQL with transactions. The main trade-off is that the data stays consistent, but changing the schema is slower. I'd choose NoSQL when the data shape changes often."
+    erros_comuns:
+      - errado: "I'm responsible to the backend."
+        certo: "I was responsible for the backend."
+        explicacao: "'Responsible for' + substantivo; na história, no passado."
+      - errado: "The response time decreased of 2 seconds to 1 second."
+        certo: "The response time dropped from 2 seconds to 1 second."
+        explicacao: "Use 'from… to…' para mostrar a mudança."
+      - errado: "I haven't used Kafka in production yet, but I used with RabbitMQ."
+        certo: "I haven't used Kafka in production yet, but I have experience with RabbitMQ."
+        explicacao: "Mantenha a frase completa: 'I have experience with…'."
+      - errado: "Looking back, I would write a decision record."
+        certo: "Looking back, I would have written a decision record."
+        explicacao: "Para o que você faria diferente numa situação que já passou, use 'would have' + particípio (written, tested)."
+      - errado: "The trade-off is the flexibility."
+        certo: "The trade-off is that we lose some flexibility."
+        explicacao: "Diga o que se ganha e o que se perde, com uma frase completa."
+    exemplo_referencia: |
+      Engineer: "What is your main area of expertise?"
+      Candidate: "I'm mainly a backend engineer, focused on APIs and databases. Day to day, I mostly design and maintain core services."
+      Engineer: "What can you do independently, and where would you need support?"
+      Candidate: "I'm comfortable debugging production issues independently. I haven't used Kafka in production yet, but I have experience with RabbitMQ."
+      Engineer: "Tell me about a feature you built. What was your contribution?"
+      Candidate: "Last quarter, we needed real-time notifications because customers missed updates. I was responsible for the whole API layer. I moved the work to a background job, and I also set up alerts. As a result, support tickets dropped by 40%."
+      Engineer: "Tell me about a technical decision you made. Why did you make that choice?"
+      Candidate: "We had to choose between PostgreSQL and MongoDB for the orders service. I suggested PostgreSQL because we needed strong consistency."
+      Engineer: "What was the main trade-off?"
+      Candidate: "The trade-off was less flexibility in the schema, but it was worth it because we avoided data errors."
+      Engineer: "How do you find and fix a bug in production?"
+      Candidate: "First, I try to reproduce it in staging with the same data, and I check the logs and the recent deploys. Once I find the cause, I write a failing test and then fix the code. Then, I watch the metrics after the deploy and update the team."
+      Engineer: "Can you explain the difference between SQL and NoSQL databases?"
+      Candidate: "In simple terms, SQL is a relational database with a fixed schema, and NoSQL is a database with a flexible data model. For example, in my last project, we stored payments in PostgreSQL with transactions. The main trade-off is that the data stays consistent, but changing the schema is slower."
+
+exemplo_referencia: |
+  Engineer: "What is your main area of expertise?"
+  Candidate: "My main area is backend development. I have three years of experience with Java and Spring Boot. In my work, I usually build REST APIs."
+  Engineer: "What can you do independently, and where would you need support?"
+  Candidate: "I can fix production bugs on my own. I would need support with cloud infrastructure."
+  Engineer: "Tell me about a feature you built. What was your contribution?"
+  Candidate: "Last year, our team built a search page for our customers. My part was to build the API. I built two endpoints with Spring Boot and added an index. In the end, users found products faster."
+  Engineer: "How do you know it worked?"
+  Candidate: "We checked the response time after the release."
+  Engineer: "Tell me about a technical decision you made. Why did you make that choice?"
+  Candidate: "In my last project, I chose PostgreSQL for the orders data. I chose it because the data had clear relations. The other option was MongoDB."
+  Engineer: "What was the main trade-off?"
+  Candidate: "The trade-off was that the schema was less flexible."
+  Engineer: "How do you find and fix a bug in production?"
+  Candidate: "Let me think... First, I reproduce the bug in the staging environment. Then, I check the logs. After that, I fix the code in a small change. Finally, I run the tests."
+  Engineer: "Can you explain the difference between SQL and NoSQL databases?"
+  Candidate: "In short, SQL is a database with tables and fixed columns. NoSQL is a database with flexible documents. For example, in my project, we keep orders in PostgreSQL. The trade-off is that changing the tables takes more work."

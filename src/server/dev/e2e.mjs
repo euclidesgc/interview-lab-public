@@ -452,13 +452,18 @@ try {
   await test('roteiros (temas publicados; o antigo mock-rapido-a1 é o tema screening-call)', async () => {
     const r = await api('GET', '/api/roteiros');
     assert.equal(r.status, 200);
-    assert.deepEqual(r.json.map((x) => x.id), ['screening-call']);
-    assert.equal(r.json[0].empresa_ficticia.nome, 'Lumora Pay');
-    assert.equal(r.json[0].nivel, 'A1-A2');
+    // Every built-in roteiro of content/roteiros is seeded; the old one is still the screening-call theme.
+    const sc = r.json.find((x) => x.id === 'screening-call');
+    assert.ok(sc, r.json.map((x) => x.id).join());
+    assert.equal(new Set(r.json.map((x) => x.id)).size, r.json.length);
+    assert.ok(r.json.every((x) => x.empresa_ficticia.nome === 'Lumora Pay'), 'one practice company for every theme');
+    assert.equal(sc.nivel, 'A1-A2');
   });
 
   await test('temas: seed na 1ª subida, contrato do LocalStorage (golden do prompt incluído) e fallback para os YAML', async () => {
-    assert.match(main.log(), /conteúdo inicial gravado: 1 tema\(s\) \(screening-call\)/);
+    const seeded = /conteúdo inicial gravado: (\d+) tema\(s\) \(([^)]*)\)/.exec(main.log());
+    assert.ok(seeded && seeded[2].split(', ').includes('screening-call'), main.log());
+    assert.equal(Number(seeded[1]), readdirSync(path.join(root, 'content', 'roteiros')).filter((f) => f.endsWith('.yaml')).length, 'one theme per roteiro file');
     assert.ok(existsSync(path.join(dataDir, 'content.json')));
     const mod = await buildThemeContract();
     const contentDir = path.join(root, 'content');

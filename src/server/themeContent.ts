@@ -28,7 +28,7 @@ import {
   type ThemeBundle,
   type ThemeLibraries,
 } from '../shared/themes';
-import { bundleToContent, roteiroToBundle, sharedToLibraries } from '../core/interview/themeConvert';
+import { bundleToContent, roteirosToBundles, sharedToLibraries } from '../core/interview/themeConvert';
 import type { InterviewContent } from '../core/interview/content';
 import { sessionBlockOrder, type ContextInput, type ContextJob } from '../core/interview/context';
 import { candidateCardOf, isProfileEmpty } from '../core/profile';
@@ -39,14 +39,20 @@ import { liveVersionOf } from '../shared/themeAdmin';
 /** Where the content of a session came from (`job`: the virtual theme built from the student's job target). */
 export type ContentSource = 'storage' | 'yaml' | 'job';
 
-/** The old YAML content, converted. Throws (pt-BR) if a file is missing or has an unknown shape. */
+/**
+ * The YAML content, converted: every content/roteiros/*.yaml (by file name) and the libraries. The
+ * practice company is global (a call uses the default one), so exactly one roteiro declares
+ * `empresa_ficticia` and the others take it. Throws (pt-BR) if a file is missing, has an unknown shape,
+ * repeats a theme id, or the company rule is broken; the message names the file.
+ */
 export function readContentSeed(contentDir: string): ThemeSeed {
   const read = (...p: string[]) => parse(readFileSync(path.join(contentDir, ...p), 'utf8')) as unknown;
   const dir = path.join(contentDir, 'roteiros');
-  const bundles = readdirSync(dir)
+  const files = readdirSync(dir)
     .filter((f) => f.endsWith('.yaml'))
     .sort()
-    .map((f) => roteiroToBundle(read('roteiros', f)));
+    .map((f) => ({ file: f, data: read('roteiros', f) }));
+  const bundles = roteirosToBundles(files);
   const libraries = sharedToLibraries(read('shared', 'kit-sobrevivencia.yaml'), read('shared', 'regras-gramaticais.yaml'));
   return { bundles, libraries };
 }

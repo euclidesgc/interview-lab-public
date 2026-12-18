@@ -1,0 +1,279 @@
+# Roteiro: Logística e perguntas finais (A1-B1)
+# Fluxo: perguntas rápidas de condições (salário, contrato, fuso, outros processos) e, no fim, a pergunta do candidato.
+# Numa entrevista com vários temas, estes blocos vão para o encerramento.
+
+id: closing-logistics
+titulo: "Logistics and closing questions"
+descricao: "A1-B1 · 5 blocos (salário, contrato, fuso horário, outros processos, suas perguntas), cerca de 5 minutos."
+tipo: closing
+nivel: A1-B1
+nivel_pacote: A1
+duracao_entrevista_min: 5
+
+entrevistador:
+  cargo: "Talent Acquisition Partner"
+  tom: "Direto, cordial e objetivo, como no fim de uma primeira conversa."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A1/A2)."
+  - "Faça UMA pergunta por vez e espere a resposta; estas perguntas são rápidas, sem pressa para o aluno."
+  - "Em cada bloco, use a pergunta principal ou uma das variações; se a resposta for vaga, faça um único follow-up curto."
+  - "No salário, se o aluno não disser moeda e período, pergunte se é mensal ou anual."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório."
+  - "Se o aluno falar português ou pedir ajuda, entre no modo coach (ver regras_coach) e depois volte à mesma pergunta."
+  - "No último bloco, responda à pergunta do aluno de forma curta usando os dados da empresa fictícia, explique os próximos passos e encerre (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: salary
+    titulo: "1. Salary expectations"
+    proposito: "Dizer uma faixa salarial clara, com valor, moeda e período."
+    pergunta: "What are your salary expectations?"
+    intencao: "Saber se a expectativa cabe no orçamento da vaga e se o aluno fala de dinheiro com segurança."
+    variacoes:
+      - "What's your expected range for this role?"
+    followups:
+      - "Is that monthly or annual?"
+      - "Is that flexible?"
+    chunks:
+      - "My expected range is [valor] to [valor] dollars per month."
+      - "I'm open to discussing it based on [pacote]."
+    chunks_followup:
+      - "It's [período], in US dollars."
+      - "Yes, it's a little flexible, depending on [pacote]."
+    vocabulario:
+      valores: ["three thousand", "four thousand", "five thousand", "six thousand"]
+      pacotes: ["the full package", "the benefits", "the contract type", "the paid time off"]
+      periodos: ["monthly", "yearly", "monthly, before taxes", "yearly, before taxes"]
+    explicacao: "Diga sempre número + dollars + per month (ou per year). Uma faixa curta é melhor que um número só. Se não souber o valor, diga que está aberto a conversar com base no pacote."
+    resposta_modelo: "My expected range is four thousand to five thousand dollars per month. I'm open to discussing it based on the full package."
+    pergunta_simples: "How much money do you want per month?"
+    foco_gramatical: simple_present
+    checagens: [formato_salario]
+
+  - id: contract
+    titulo: "2. Contract type"
+    proposito: "Mostrar que entende o modelo de contratação como prestador de serviço (B2B)."
+    pergunta: "Are you open to working as a contractor?"
+    intencao: "Confirmar que o aluno aceita contrato B2B e sabe emitir nota."
+    variacoes:
+      - "Do you have a company for B2B contracts?"
+    followups:
+      - "Have you worked as a contractor before?"
+    chunks:
+      - "Yes, I'm open to working as [tipo de contrato]."
+      - "I already have [empresa própria] in Brazil."
+    chunks_followup:
+      - "Yes, I worked as a contractor for [tempo]."
+      - "Not yet, but I can [ação de preparação] quickly."
+    vocabulario:
+      tipos_de_contrato: ["a contractor", "an independent contractor", "a remote contractor", "a B2B contractor"]
+      empresas_proprias: ["a company", "a small company", "a registered company", "a company for B2B contracts"]
+      tempos: ["one year", "two years", "six months", "three years"]
+      acoes_de_preparacao: ["open a company", "send monthly invoices", "set up a business account", "talk to an accountant"]
+    explicacao: "Contractor = prestador de serviço (PJ). Responda com 'Yes, I'm open to...' e, se tiver, diga que já tem empresa. Se não tiver, diga que pode abrir rápido."
+    resposta_modelo: "Yes, I'm open to working as a contractor. I already have a small company in Brazil, and I send monthly invoices."
+    pergunta_simples: "Can you work as a contractor?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: time-zone
+    titulo: "3. Time zone and overlap"
+    proposito: "Dizer o fuso horário e quantas horas consegue trabalhar junto com o time."
+    pergunta: "What time zone are you in? Can you overlap with US hours?"
+    intencao: "Ver se o aluno consegue reuniões ao vivo com o time e explica isso com números."
+    variacoes:
+      - "What time zone are you in? Can you overlap with European hours?"
+    followups:
+      - "How many hours can you overlap?"
+    chunks:
+      - "I'm in [cidade], in the [fuso] time zone."
+      - "Yes, I can easily overlap with [região] hours."
+    chunks_followup:
+      - "I can overlap [número de horas] hours, from [hora] to [hora]."
+    vocabulario:
+      cidades: ["São Paulo", "Recife", "Belo Horizonte", "Porto Alegre", "Brazil"]
+      fusos: ["BRT", "UTC minus three", "Brasília"]
+      regioes: ["US", "East Coast", "West Coast", "European"]
+      numeros_de_horas: ["four", "five", "six", "eight"]
+      horas: ["9 a.m.", "10 a.m.", "1 p.m.", "6 p.m."]
+    explicacao: "Diga a cidade e o fuso (BRT, UTC-3). O Brasil fica poucas horas à frente dos EUA e atrás da Europa: apresente isso como vantagem e dê o número de horas em comum."
+    resposta_modelo: "I'm in São Paulo, in the BRT time zone. Yes, I can easily overlap with US hours, from 10 a.m. to 6 p.m."
+    pergunta_simples: "What is your time zone? Can you work during US hours?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: other-processes
+    titulo: "4. Other interviews"
+    proposito: "Falar de outros processos com honestidade, sem pressionar nem parecer desinteressado."
+    pergunta: "Are you interviewing with other companies?"
+    intencao: "Entender a urgência do processo e o interesse real do aluno nesta vaga."
+    variacoes:
+      - "Where are you in your job search?"
+    followups:
+      - "Is this role a priority for you?"
+    chunks:
+      - "I'm in the early stages with [quantidade] companies."
+      - "I'm just starting my search, and this role is my priority."
+    chunks_followup:
+      - "Yes, this role is my priority because [motivo]."
+    vocabulario:
+      quantidades: ["a couple of", "two other", "a few", "three"]
+      motivos: ["it matches my stack", "I like your product", "the team is international", "I want to work with payments"]
+    explicacao: "Só dois caminhos, curtos e honestos: 'early stages with a couple of companies' ou 'just starting, and this role is my priority'. Não dê nomes de empresas nem detalhes."
+    resposta_modelo: "I'm in the early stages with a couple of companies. But this role is my priority, because it matches my stack."
+    pergunta_simples: "Do you have other interviews now?"
+    foco_gramatical: simple_present
+    checagens: []
+
+  - id: final-questions
+    titulo: "5. Your questions"
+    proposito: "Fazer uma ou duas perguntas boas sobre o processo ou a vaga."
+    pergunta: "Before we finish, what would you like to ask me about the role?"
+    intencao: "Ver se o aluno tem interesse real e prepara perguntas."
+    variacoes:
+      - "Do you have any questions for me about the process?"
+    followups:
+      - "[o candidato faz 1 ou 2 perguntas — responda de forma curta usando os dados da empresa fictícia]"
+    chunks:
+      - "Could you tell me more about [tema]?"
+      - "What are the next steps in [etapa]?"
+      - "What will the next interview focus on?"
+    chunks_followup:
+      - "Thank you, that's very clear. I'm excited about [ponto da vaga]."
+    vocabulario:
+      temas: ["the engineering team", "the remote culture", "the payment terms", "the main tech stack", "a normal workday"]
+      etapas: ["the hiring process", "the process", "this process"]
+      pontos_da_vaga: ["the product", "working with your team", "the next interview", "this opportunity"]
+    explicacao: "Tenha duas perguntas prontas: próximos passos e foco da próxima entrevista são sempre seguras. Para contrato PJ, perguntar sobre 'payment terms' é normal."
+    resposta_modelo: "Could you tell me more about the engineering team? And what are the next steps in the hiring process?"
+    pergunta_simples: "Do you have a question for me?"
+    foco_gramatical: simple_present
+    checagens: []
+    espera_pergunta_do_candidato: true
+
+erros_comuns:
+  - errado: "I want five thousand."
+    certo: "I'm looking for five thousand dollars per month."
+    explicacao: "Diga a moeda e o período; sem isso o recrutador precisa perguntar."
+  - errado: "I am in the time zone of Brazil."
+    certo: "I'm in Brazil, in the BRT time zone."
+    explicacao: "Cidade ou país primeiro, depois o nome do fuso."
+  - errado: "I have a company of B2B."
+    certo: "I have a company for B2B contracts."
+    explicacao: "Use 'for' para dizer a finalidade."
+  - errado: "No, I don't have questions."
+    certo: "What are the next steps in the hiring process?"
+    explicacao: "Sempre faça ao menos uma pergunta: mostra interesse."
+
+pacotes:
+  - nivel: B1
+    blocos:
+      - id: salary
+        chunks:
+          - "Based on my experience, I'm looking for [valor] to [valor] dollars per month."
+          - "I'm flexible depending on [pacote]."
+          - "May I ask what the budget range is for this position?"
+        chunks_followup:
+          - "That's a monthly amount, in US dollars, before taxes."
+          - "There's some flexibility, depending on [pacote]."
+        vocabulario:
+          valores: ["four thousand", "five thousand", "six thousand", "seven thousand"]
+          pacotes: ["the full package", "the scope of the role", "the benefits and paid time off", "the seniority level"]
+        explicacao: "No B1, dê a faixa com uma justificativa curta ('Based on my experience...'), mostre flexibilidade ligada ao pacote e devolva a pergunta sobre o orçamento da vaga."
+        resposta_modelo: "Based on my experience, I'm looking for five to six thousand dollars per month. I'm flexible depending on the full package. May I ask what the budget range is for this position?"
+      - id: contract
+        chunks:
+          - "Yes, I've worked as [tipo de contrato] for [tempo]."
+          - "Could you tell me more about [termo de contrato]?"
+        chunks_followup:
+          - "Yes, I already issue monthly invoices through my own company."
+        vocabulario:
+          tipos_de_contrato: ["an independent contractor", "a B2B contractor", "a remote contractor"]
+          tempos: ["two years", "the last three years", "most of my career"]
+          termos_de_contrato: ["the payment terms", "the invoicing process", "the paid time off policy", "the contract length"]
+        explicacao: "Mostre que já conhece o modelo e aproveite para perguntar sobre condições de pagamento."
+        resposta_modelo: "Yes, I've worked as an independent contractor for the last three years. Could you tell me more about the payment terms?"
+      - id: time-zone
+        chunks:
+          - "I'm based in [cidade], which is UTC minus three."
+          - "I can overlap [número de horas] hours with [região] time, for example from [hora] to [hora]."
+        chunks_followup:
+          - "I can also adjust my schedule for important meetings."
+        vocabulario:
+          cidades: ["São Paulo", "Recife", "Curitiba", "Brasília"]
+          numeros_de_horas: ["five", "six", "seven", "eight"]
+          regioes: ["Eastern", "Pacific", "Central European", "UK"]
+          horas: ["9 a.m.", "11 a.m.", "2 p.m.", "6 p.m."]
+        explicacao: "Dê números concretos (quantas horas e o horário) e mostre flexibilidade para reuniões importantes."
+        resposta_modelo: "I'm based in São Paulo, which is UTC minus three. I can overlap six hours with Eastern time, for example from 9 a.m. to 3 p.m. I can also adjust my schedule for important meetings."
+      - id: other-processes
+        chunks:
+          - "I'm in [etapa do processo] with [quantidade] companies."
+          - "To be honest, this role is my priority because [motivo]."
+        chunks_followup:
+          - "I'd be happy to keep you updated if anything changes."
+        vocabulario:
+          etapas_do_processo: ["the early stages", "the technical stage", "the final stage"]
+          quantidades: ["a couple of", "two other", "a few"]
+          motivos: ["the product is a strong match for my experience", "I want international exposure", "the team works with my main stack"]
+        explicacao: "Seja honesto e breve; dizer que pode manter o recrutador atualizado soa profissional."
+        resposta_modelo: "I'm in the early stages with a couple of companies. To be honest, this role is my priority because the product is a strong match for my experience. I'd be happy to keep you updated if anything changes."
+      - id: final-questions
+        chunks:
+          - "What will the next interview focus on?"
+          - "How does the team handle [tema]?"
+          - "What does success look like in [prazo] for this role?"
+        chunks_followup:
+          - "That sounds great. It matches what I'm looking for in [ponto da vaga]."
+        vocabulario:
+          temas: ["code reviews", "time zone differences", "onboarding for contractors", "async communication"]
+          prazos: ["the first three months", "the first six months", "the first year"]
+          pontos_da_vaga: ["my next role", "a remote team", "a product company"]
+        explicacao: "No B1, faça perguntas que mostram que você já se imagina na vaga: sucesso nos primeiros meses, como o time trabalha, foco da próxima etapa."
+        resposta_modelo: "What will the next interview focus on? And what does success look like in the first three months for this role?"
+    erros_comuns:
+      - errado: "My salary expectation is 5k."
+        certo: "I'm looking for five thousand dollars per month."
+        explicacao: "Evite '5k' e diga sempre moeda e período."
+      - errado: "Which is the budget?"
+        certo: "May I ask what the budget range is for this position?"
+        explicacao: "Pergunta indireta: depois de 'May I ask what', o verbo vem no fim, sem inversão."
+      - errado: "I can overlap with US hours all the time."
+        certo: "I can overlap six hours with Eastern time."
+        explicacao: "Números concretos passam mais confiança que promessas amplas."
+    exemplo_referencia: |
+      Recruiter: "What are your salary expectations?"
+      Candidate: "Based on my experience, I'm looking for five to six thousand dollars per month. I'm flexible depending on the full package. May I ask what the budget range is for this position?"
+      Recruiter: "Are you open to working as a contractor?"
+      Candidate: "Yes, I've worked as an independent contractor for the last three years. Could you tell me more about the payment terms?"
+      Recruiter: "What time zone are you in? Can you overlap with US hours?"
+      Candidate: "I'm based in São Paulo, which is UTC minus three. I can overlap six hours with Eastern time, for example from 9 a.m. to 3 p.m."
+      Recruiter: "Are you interviewing with other companies?"
+      Candidate: "I'm in the early stages with a couple of companies. To be honest, this role is my priority because the team works with my main stack."
+      Recruiter: "Before we finish, what would you like to ask me about the role?"
+      Candidate: "What will the next interview focus on? And what does success look like in the first three months for this role?"
+
+exemplo_referencia: |
+  Recruiter: "What are your salary expectations?"
+  Candidate: "My expected range is four thousand to five thousand dollars per month."
+  Recruiter: "Is that flexible?"
+  Candidate: "Yes, it's a little flexible, depending on the full package."
+  Recruiter: "Are you open to working as a contractor?"
+  Candidate: "Yes, I'm open to working as a contractor. I already have a small company in Brazil."
+  Recruiter: "What time zone are you in? Can you overlap with US hours?"
+  Candidate: "I'm in Recife, in the BRT time zone. Yes, I can easily overlap with US hours."
+  Recruiter: "Are you interviewing with other companies?"
+  Candidate: "I'm just starting my search, and this role is my priority."
+  Recruiter: "Before we finish, what would you like to ask me about the role?"
+  Candidate: "Could you tell me more about the remote culture? And what are the next steps in the hiring process?"

@@ -1,0 +1,297 @@
+# Roteiro: Behavioral — "Tell me about a time" com STAR (A2)
+# Fluxo: três histórias curtas (feedback, desacordo, responsabilidade), cada uma em STAR e no passado,
+# com no máximo um acompanhamento curto por bloco.
+
+id: behavioral-tell-me-about-a-time
+titulo: "Behavioral: tell me about a time (STAR)"
+descricao: "A2 · 3 histórias STAR (feedback, desacordo, responsabilidade), cerca de 8 minutos."
+tipo: behavioral
+nivel: A2
+nivel_pacote: A1
+duracao_entrevista_min: 8
+
+entrevistador:
+  cargo: "Engineering Manager"
+  tom: "Amigável, curioso e paciente; quer ouvir um momento real, não uma teoria."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A2)."
+  - "Faça UMA pergunta por vez e espere a resposta."
+  - "Peça um momento real e específico; se o aluno descrever um hábito ('I always...'), pergunte com gentileza: 'Can you tell me about one specific time?'."
+  - "Em cada bloco, use a pergunta principal ou uma variação e, no máximo, um acompanhamento curto ligado ao que o aluno disse; aceite resposta de uma frase no acompanhamento."
+  - "Se faltar a ação ou o resultado, pergunte 'What did YOU do?' ou 'What happened after that?'."
+  - "No desacordo, valorize mostrar a diferença de ideias sem culpar nem atacar ninguém."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes para o relatório. Se o aluno falar português ou pedir ajuda, entre no modo coach e depois volte à mesma pergunta."
+  - "Depois do bloco 3, agradeça, diga que o time vai entrar em contato e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: feedback
+    titulo: "1. Feedback you received"
+    proposito: "Contar um momento real de feedback em STAR, no passado, mostrando o que o aluno mudou."
+    pergunta: "Tell me about a time you received feedback at work."
+    intencao: "Ver se o aluno aceita comentários sobre o trabalho e age a partir deles (elogio também vale)."
+    variacoes:
+      - "Tell me about a time someone gave you feedback."
+    followups:
+      - "What did you change?"
+      - "What did you learn?"
+    estrutura: STAR
+    chunks:
+      S: "Last month, my [pessoa] said [comentário]."
+      T: "I needed to [meta]."
+      A: "I [ação]."
+      R: "After that, my code was easier to [verbo]."
+    chunks_followup:
+      - "I learned to [aprendizado]."
+    vocabulario:
+      pessoas: ["team lead", "manager", "teammate", "QA analyst"]
+      comentarios: ["my PRs were too big", "my code needed tests", "my variable names were not clear", "my PR descriptions were too short"]
+      metas: ["split my work", "write more tests", "use clear names", "explain my changes"]
+      acoes: ["opened smaller PRs", "added unit tests", "renamed the functions", "asked for examples"]
+      verbos: ["review", "read", "test", "understand"]
+      aprendizados: ["ask for feedback early", "keep changes small", "test before I push", "explain my code"]
+    explicacao: "Um momento real, no passado. Após 'needed to' e 'easier to', o verbo fica na forma base."
+    resposta_modelo: "Last month, my team lead said my PRs were too big. I needed to split my work. I opened smaller PRs. After that, my code was easier to review."
+    pergunta_simples: "Did someone at work give you feedback? What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to, verbo_base_apos_adjetivo, feedback_incontavel]
+
+  - id: disagreement
+    titulo: "2. A different idea from a teammate"
+    proposito: "Contar um desacordo simples com um colega, sem culpar ninguém, e como o time decidiu."
+    pergunta: "Tell me about a time you disagreed with a team member."
+    intencao: "Ver se o aluno discorda com respeito, propõe um caminho e foca na solução, não na pessoa."
+    variacoes:
+      - "Tell me about a time you had a different idea from a teammate."
+    followups:
+      - "What happened next?"
+    estrutura: STAR
+    chunks:
+      S: "Last month, we had different ideas about [tema]."
+      T: "We needed to [decisão]."
+      A: "I suggested [sugestão]."
+      R: "In the end, we [desfecho]."
+    chunks_followup:
+      - "Next, we [próximo passo]."
+    vocabulario:
+      temas: ["a library", "an API endpoint", "a page design", "a task priority"]
+      decisoes: ["choose one option", "pick one design", "order the tasks", "agree on one plan"]
+      sugestoes: ["testing both options", "comparing the speed", "asking the PM", "building a small prototype"]
+      desfechos: ["chose the faster option", "agreed on one plan", "delivered on time", "used my teammate's idea"]
+      proximos_passos: ["used the new library", "shared the results", "wrote a short note", "talked about it in the retro"]
+    explicacao: "Mostre a diferença de ideias sem atacar a pessoa. 'I suggested' + -ing (testing, comparing)."
+    resposta_modelo: "Last month, we had different ideas about a date library. We needed to choose one library. I suggested comparing the speed of both. In the end, we chose the faster option."
+    pergunta_simples: "Did you and a teammate have different ideas? What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to, suggested_ing]
+
+  - id: ownership
+    titulo: "3. Taking responsibility"
+    proposito: "Contar uma tarefa pela qual o aluno foi responsável do começo ao fim, com a SUA ação e como soube que terminou."
+    pergunta: "Tell me about a time you took responsibility for a task."
+    intencao: "Ver se o aluno assume uma entrega, pede ajuda quando precisa e sabe dizer quando está pronta."
+    variacoes:
+      - "Tell me about a time you took ownership of something."
+    followups:
+      - "How did you know it was finished?"
+      - "Who did you ask for help?"
+    estrutura: STAR
+    chunks:
+      S: "Last month, I was responsible for [tarefa]."
+      T: "I needed to [objetivo]."
+      A: "I [ação] and asked [pessoa] for help."
+      R: "In the end, [prova]."
+    chunks_followup:
+      - "I knew it was finished because [prova]."
+      - "I asked [pessoa] for help."
+    vocabulario:
+      tarefas: ["a new login page", "a database migration", "the checkout feature", "a new API endpoint"]
+      objetivos: ["finish it before the release", "test every step", "deliver it in two weeks", "keep the old data safe"]
+      acoes: ["made a plan", "wrote the code", "wrote new tests", "tested it on staging"]
+      pessoas: ["a senior developer", "my tech lead", "the QA team", "a teammate"]
+      provas: ["all tests passed", "it worked in production", "we closed the ticket", "QA approved it"]
+    explicacao: "Mostre o que VOCÊ fez, não só o time. Irregulares: made, wrote."
+    resposta_modelo: "Last month, I was responsible for a database migration. I needed to keep the old data safe. I made a plan and asked a senior developer for help. In the end, all tests passed."
+    pergunta_simples: "Did you have a task that was only yours? What did you do?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, ordem_star, acao_individual_no_star, verbo_base_apos_needed_to, verbos_irregulares]
+
+erros_comuns:
+  - errado: "I always check my code."
+    certo: "Last month, I checked my code."
+    explicacao: "Momento real, no passado, não hábito."
+  - errado: "I needed to changed it."
+    certo: "I needed to change it."
+    explicacao: "Forma base após 'needed to'."
+  - errado: "I suggested to test."
+    certo: "I suggested testing."
+    explicacao: "'suggested' + -ing."
+  - errado: "I take the task and I write the tests."
+    certo: "I took the task and I wrote the tests."
+    explicacao: "Na história, verbos no passado, inclusive os irregulares."
+  - errado: "My manager gave me a feedback."
+    certo: "My manager gave me feedback."
+    explicacao: "'Feedback' não leva 'a'."
+
+pacotes:
+  - nivel: A2
+    blocos:
+      - id: feedback
+        chunks:
+          S: "In my last project, my [pessoa] said [comentário]."
+          T: "So, I needed to [meta]."
+          A: "First, I [ação]. Then, I [ação]."
+          R: "After that, my code was easier to [verbo]."
+        chunks_followup:
+          - "I learned to [aprendizado]."
+        vocabulario:
+          pessoas: ["team lead", "manager", "teammate", "QA analyst"]
+          comentarios: ["my PRs were too big", "my code needed tests", "my variable names were not clear", "my PR descriptions were too short"]
+          metas: ["split my work", "write more tests", "use clear names", "explain my changes"]
+          acoes: ["made small tasks", "opened one PR per task", "added unit tests", "renamed the functions"]
+          verbos: ["review", "read", "test", "understand"]
+          aprendizados: ["ask for feedback early", "keep changes small", "test before I push", "explain my code"]
+        explicacao: "Ligue as frases com In my last project → So → First → Then → After that."
+        resposta_modelo: "In my last project, my tech lead said my PRs were too big. So, I needed to split my work. First, I made small tasks. Then, I opened one PR per task. After that, my code was easier to review."
+      - id: disagreement
+        chunks:
+          S: "Last month, a teammate and I had different ideas about [tema]."
+          T: "So, we needed to [decisão] before Friday."
+          A: "First, I listened to the idea. Then, I suggested [sugestão]."
+          R: "In the end, we [desfecho]."
+        chunks_followup:
+          - "After that, we [próximo passo]."
+        vocabulario:
+          temas: ["a chart library", "an API route", "a page design", "a task priority"]
+          decisoes: ["choose one", "pick one design", "order the tasks", "agree on a plan"]
+          sugestoes: ["building a small prototype", "testing both options", "asking the PM", "comparing the speed"]
+          desfechos: ["chose the lighter library", "agreed on one plan", "delivered on time", "used both ideas"]
+          proximos_passos: ["shared the results", "wrote a short note", "updated the docs", "used it in other projects"]
+        explicacao: "Ouça antes de sugerir; 'I suggested' + -ing; sem culpar ninguém."
+        resposta_modelo: "Last month, a teammate and I had different ideas about a chart library. So, we needed to choose one before Friday. First, I listened to the idea. Then, I suggested building a small prototype. In the end, we chose the lighter library."
+      - id: ownership
+        chunks:
+          S: "In my last project, I was responsible for [tarefa]."
+          T: "So, I needed to [objetivo]."
+          A: "First, I [ação]. Then, I asked [pessoa] for help."
+          R: "In the end, [prova]."
+        chunks_followup:
+          - "I knew it was finished because [prova]."
+        vocabulario:
+          tarefas: ["a new login page", "a database migration", "the checkout feature", "a new API endpoint"]
+          objetivos: ["finish it before the release", "test every step", "deliver it in two weeks", "keep the old data safe"]
+          acoes: ["made a plan", "wrote the code", "wrote new tests", "tested it on staging"]
+          pessoas: ["a senior developer", "my tech lead", "the QA team", "a teammate"]
+          provas: ["all tests passed", "we closed the ticket", "it worked in production", "QA approved it"]
+        explicacao: "Conte a SUA parte no passado e diga como soube que estava pronto. Pedir ajuda também é responsabilidade."
+        resposta_modelo: "In my last project, I was responsible for the checkout feature. So, I needed to finish it before the release. First, I made a plan. Then, I asked a senior developer for help. In the end, we closed the ticket."
+    erros_comuns:
+      - errado: "First I check, after I fix."
+        certo: "First, I checked. Then, I fixed it."
+        explicacao: "Use 'Then', no passado."
+      - errado: "So we needed to choosed one."
+        certo: "So, we needed to choose one."
+        explicacao: "Forma base após 'needed to'."
+    exemplo_referencia: |
+      Manager: "Tell me about a time you received feedback at work."
+      Candidate: "In my last project, my tech lead said my PRs were too big. So, I needed to split my work. First, I made small tasks. Then, I opened one PR per task. After that, my code was easier to review."
+      Manager: "What did you learn?"
+      Candidate: "I learned to keep changes small."
+      Manager: "Tell me about a time you disagreed with a team member."
+      Candidate: "Last month, a teammate and I had different ideas about a chart library. So, we needed to choose one before Friday. First, I listened to the idea. Then, I suggested building a small prototype. In the end, we chose the lighter library."
+      Manager: "Tell me about a time you took responsibility for a task."
+      Candidate: "In my last project, I was responsible for the checkout feature. So, I needed to finish it before the release. First, I made a plan. Then, I asked a senior developer for help. In the end, we closed the ticket."
+
+  - nivel: B1
+    blocos:
+      - id: feedback
+        chunks:
+          S: "In my previous role, my tech lead told me that [comentário]."
+          T: "My goal was to [meta]."
+          A: "I [ação], and I also [ação]."
+          R: "As a result, [resultado medido], and I learned to [aprendizado]."
+        chunks_followup:
+          - "Since then, I always [hábito]."
+        vocabulario:
+          comentarios: ["my PRs were hard to review", "my estimates were too low", "my tests were slow", "my demos were very clear"]
+          metas: ["make my code easier to review", "give realistic estimates", "speed up the tests", "share my demo format"]
+          acoes: ["split each feature into small PRs", "added a short description", "tracked my estimates", "removed slow tests"]
+          resultados_medidos: ["reviews took one day, not two", "we had 30% fewer comments", "the tests ran in half the time", "three teams used my format"]
+          aprendizados: ["ask for feedback early", "keep my work easy to review", "measure before I change", "share what works"]
+          habitos: ["open small PRs", "check my estimates", "time my tests", "write a short summary"]
+        explicacao: "Feche com um resultado medido (tempo, número, %) e um aprendizado. O hábito novo vai no presente."
+        resposta_modelo: "In my previous role, my tech lead told me that my PRs were hard to review. My goal was to make my code easier to review. I split each feature into small PRs, and I also added a short description. As a result, reviews took one day, not two, and I learned to ask for feedback early."
+      - id: disagreement
+        chunks:
+          S: "In my previous role, a teammate and I disagreed about [tema]."
+          T: "We had to decide by the end of the sprint."
+          A: "Instead of arguing, I suggested [sugestão], so we could decide with data."
+          R: "As a result, [resultado medido], and I learned to [aprendizado]."
+        chunks_followup:
+          - "After that, we [próximo passo]."
+        vocabulario:
+          temas: ["how to cache the API", "which database to use", "the priority of two features", "a new test library"]
+          sugestoes: ["running a quick benchmark", "testing both options with real data", "measuring both options", "doing a one-day spike"]
+          resultados_medidos: ["the response time dropped to 200 ms", "we chose the option that was 40% faster", "we shipped both features", "the tests ran 30% faster"]
+          aprendizados: ["use data when we disagree", "listen before I suggest", "separate the idea from the person", "agree on criteria first"]
+          proximos_passos: ["wrote a short decision note", "shared the benchmark", "used the same test later", "paired on the change"]
+        explicacao: "Decida com dados ou teste, nunca culpando o colega. 'I suggested' + -ing."
+        resposta_modelo: "In my previous role, a teammate and I disagreed about how to cache the API. We had to decide by the end of the sprint. Instead of arguing, I suggested running a quick benchmark, so we could decide with data. As a result, the response time dropped to 200 ms, and I learned to use data when we disagree."
+      - id: ownership
+        chunks:
+          S: "In my previous role, my manager gave me [tarefa], and I owned it from start to finish."
+          T: "My goal was to [objetivo] without breaking anything."
+          A: "I [ação], and I kept the team updated."
+          R: "As a result, [resultado medido], and I learned to [aprendizado]."
+        chunks_followup:
+          - "I knew it was done when [prova]."
+        vocabulario:
+          tarefas: ["a database migration", "a new payment feature", "an API version upgrade", "a new reports page"]
+          objetivos: ["ship it in two sprints", "move all the data", "replace the old version", "deliver it before the release"]
+          acoes: ["split it into small tasks", "wrote tests for every step", "ran it on staging first", "wrote a rollback plan"]
+          resultados_medidos: ["we shipped it two days early", "we moved 2 million rows with no downtime", "we had zero bugs in the first month", "support tickets dropped by 30%"]
+          aprendizados: ["share progress often", "ask for help early", "define what done means", "plan for a rollback"]
+          provas: ["all tests passed in production", "QA signed off", "the docs were updated", "we turned off the old system"]
+        explicacao: "Uma entrega que era SUA, do começo ao fim: plano, comunicação e resultado com número. Irregulares: gave, wrote, ran, kept."
+        resposta_modelo: "In my previous role, my manager gave me a database migration, and I owned it from start to finish. My goal was to move all the data without breaking anything. I wrote tests for every step, and I kept the team updated. As a result, we moved 2 million rows with no downtime, and I learned to share progress often."
+    erros_comuns:
+      - errado: "The result was very good."
+        certo: "As a result, we shipped it two days early."
+        explicacao: "Resultado com número ou fato."
+      - errado: "My colleague was wrong."
+        certo: "We had different ideas."
+        explicacao: "Sem culpar a pessoa."
+    exemplo_referencia: |
+      Manager: "Tell me about a time you received feedback at work."
+      Candidate: "In my previous role, my tech lead told me that my PRs were hard to review. My goal was to make my code easier to review. I split each feature into small PRs, and I also added a short description. As a result, reviews took one day, not two, and I learned to ask for feedback early."
+      Manager: "What did you change?"
+      Candidate: "Since then, I always open small PRs."
+      Manager: "Tell me about a time you disagreed with a team member."
+      Candidate: "In my previous role, a teammate and I disagreed about how to cache the API. We had to decide by the end of the sprint. Instead of arguing, I suggested running a quick benchmark, so we could decide with data. As a result, the response time dropped to 200 ms, and I learned to use data when we disagree."
+      Manager: "Tell me about a time you took responsibility for a task."
+      Candidate: "In my previous role, my manager gave me a database migration, and I owned it from start to finish. My goal was to move all the data without breaking anything. I wrote tests for every step, and I kept the team updated. As a result, we moved 2 million rows with no downtime, and I learned to share progress often."
+      Manager: "How did you know it was finished?"
+      Candidate: "I knew it was done when all tests passed in production."
+
+exemplo_referencia: |
+  Manager: "Tell me about a time you received feedback at work."
+  Candidate: "Last month, my team lead said my PRs were too big. I needed to split my work. I opened smaller PRs. After that, my code was easier to review."
+  Manager: "What did you learn?"
+  Candidate: "I learned to keep changes small."
+  Manager: "Tell me about a time you disagreed with a team member."
+  Candidate: "Let me think for a second... Last month, we had different ideas about a date library. We needed to choose one library. I suggested comparing the speed of both. In the end, we chose the faster option."
+  Manager: "Tell me about a time you took responsibility for a task."
+  Candidate: "Last month, I was responsible for a database migration. I needed to keep the old data safe. I made a plan and asked a senior developer for help. In the end, all tests passed."
+  Manager: "How did you know it was finished?"
+  Candidate: "I knew it was finished because it worked in production."

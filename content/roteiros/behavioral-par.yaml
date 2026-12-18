@@ -1,0 +1,229 @@
+# Roteiro: Behavioral — um problema que você resolveu (PAR) e como você gosta de trabalhar (A1/A2)
+# Fluxo: uma história curta no passado (problema, ação, resultado) e duas perguntas de cultura no presente.
+
+id: behavioral-par
+titulo: "Behavioral: a problem you solved (PAR)"
+descricao: "A1-A2 · 3 blocos (um problema resolvido em PAR, sozinho ou em time, o que você valoriza num time), cerca de 6 minutos."
+tipo: behavioral
+nivel: A1-A2
+nivel_pacote: A1
+duracao_entrevista_min: 6
+
+entrevistador:
+  cargo: "Engineering Manager"
+  tom: "Amigável, curioso e paciente."
+
+regras_entrevistador:
+  - "Fale devagar, com frases curtas e vocabulário simples (nível A1/A2)."
+  - "Faça UMA pergunta por vez e espere a resposta. Dê tempo para o aluno pensar."
+  - "Na história, se faltar a ação ou o resultado, pergunte só isso: 'What did you do?' ou 'What changed in the end?'."
+  - "Aceite uma história de curso, faculdade ou projeto pessoal se o aluno não tiver experiência profissional; nunca peça para inventar um resultado."
+  - "Nas perguntas de cultura, se o aluno der só a resposta, peça um motivo ou um exemplo curto."
+  - "Não corrija o inglês durante a entrevista; anote em hidden_notes (passado na história, was/were, presente nas preferências)."
+  - "Reaja às expressões do Kit de Sobrevivência como um gestor real (repetir, falar mais devagar, esperar)."
+  - "Depois do bloco 3, agradeça, explique os próximos passos e encerre a entrevista (end_session)."
+
+regras_coach:
+  idioma: pt-BR
+  ajuda_gradual:
+    - nivel: 1
+      acao: "Sugira uma expressão do Kit de Sobrevivência para ganhar tempo e incentive a tentar."
+    - nivel: 2
+      acao: "Mostre o chunk da pergunta atual e 2 ou 3 opções de vocabulário, explicando em português."
+    - nivel: 3
+      acao: "Monte um exemplo completo usando os dados reais do perfil do aluno e peça para ele repetir com as próprias palavras."
+  regra: "Comece pelo nível 1 e só suba se o aluno pedir mais ajuda na mesma pergunta. Seja breve."
+
+blocos:
+  - id: problem-solved
+    titulo: "1. A problem you solved (PAR)"
+    proposito: "Contar uma história real e curta no passado: o problema, o que VOCÊ fez e o que mudou."
+    pergunta: "Tell me about a problem you solved at work."
+    intencao: "Ver se o candidato resolve problemas sozinho, age com iniciativa e fala do resultado com honestidade."
+    variacoes:
+      - "Tell me about a bug or a deadline that was difficult for you."
+    followups:
+      - "What did you do first?"
+      - "What changed in the end?"
+    estrutura: PAR
+    chunks:
+      - "Last [período], [problema]."
+      - "I [ação no passado]."
+      - "In the end, [resultado]."
+    chunks_followup:
+      - "First, I [primeira ação]."
+      - "Now, [mudança]."
+    vocabulario:
+      periodos: ["week", "month", "year", "sprint"]
+      problemas: ["the app was very slow", "the deadline was short", "my code was hard to read", "my messages were not clear", "a test failed every day"]
+      acoes_no_passado: ["checked the database", "asked for help", "fixed a slow query", "changed my messages", "wrote a new test"]
+      resultados: ["the app was faster", "we finished on time", "my code was easier to read", "the client was happy", "it was still difficult"]
+      primeiras_acoes: ["read the error", "checked the logs", "talked to my team", "made a list"]
+      mudancas: ["I test my code first", "my team understands me", "I ask questions early", "the page loads fast"]
+    explicacao: "Conte a história em três frases: problema, ação, resultado. Tudo no passado (was/were, checked, fixed). Use 'I' para o que VOCÊ fez. Se não melhorou, diga 'It was still difficult' — nunca invente um resultado."
+    resposta_modelo: "Last sprint, a test failed every day. I asked for help and wrote a new test. In the end, we finished on time."
+    pergunta_simples: "Did you have a problem at work? How did you fix it?"
+    foco_gramatical: simple_past
+    checagens: [historia_no_passado, marcador_de_tempo, was_were, verbo_base_apos_had_to, nao_inventar_resultado]
+
+  - id: alone-or-team
+    titulo: "2. Alone or in a team"
+    proposito: "Dizer como prefere trabalhar, com um motivo."
+    pergunta: "Do you prefer to work alone or in a team? Why?"
+    intencao: "Ver se o candidato se adapta ao time e sabe explicar o próprio jeito de trabalhar."
+    followups:
+      - "Can you give me an example?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I prefer to work [forma de trabalho] because [motivo]."
+      - "I like both, but I prefer to work [forma de trabalho]."
+    chunks_followup:
+      - "For example, last week I [ação no passado]."
+    vocabulario:
+      formas_de_trabalho: ["alone", "in a team", "in a small team", "with one partner"]
+      motivos: ["I can focus", "we share ideas", "I learn from my teammates", "I can plan my day", "we solve problems faster"]
+      acoes_no_passado: ["paired with a teammate on a bug", "finished a task alone", "asked my team for ideas", "reviewed code with a colleague"]
+    explicacao: "Preferência fica no presente: 'I prefer to work…' (com 'to'). O exemplo, que já aconteceu, vai no passado."
+    resposta_modelo: "I like both, but I prefer to work in a team because we share ideas. For example, last week I paired with a teammate on a bug."
+    foco_gramatical: present_vs_past
+    checagens: [prefer_to]
+
+  - id: team-values
+    titulo: "3. What you value in a team"
+    proposito: "Dizer um valor e mostrar esse valor com um exemplo real."
+    pergunta: "What do you value most in a team?"
+    intencao: "Ver se os valores do candidato combinam com o time e se ele tem um exemplo concreto."
+    followups:
+      - "Why is that important to you?"
+    estrutura: direct-detail-link
+    chunks:
+      - "I value [valor]."
+      - "For example, I [ação de time]."
+    chunks_followup:
+      - "Because it helps us [benefício]."
+    vocabulario:
+      valores: ["respect", "teamwork", "communication", "trust", "honest feedback"]
+      acoes_de_time: ["listen to my colleagues", "help my team", "share updates every day", "ask questions early"]
+      beneficios: ["solve problems", "finish on time", "learn faster", "avoid mistakes"]
+    explicacao: "Diga 'I value + palavra' (não 'I give value to'). Depois, um exemplo do que você faz: 'For example, I…'."
+    resposta_modelo: "I value honest feedback. For example, I ask questions early. It helps us avoid mistakes."
+    foco_gramatical: present_vs_past
+    checagens: [i_value]
+
+erros_comuns:
+  - errado: "The app is slow last week."
+    certo: "The app was slow last week."
+    explicacao: "A história já aconteceu: use o passado (is → was)."
+  - errado: "My messages was not clear."
+    certo: "My messages were not clear."
+    explicacao: "Was para um (my code was); were para vários (my messages were)."
+  - errado: "I check the database yesterday."
+    certo: "I checked the database yesterday."
+    explicacao: "Com 'yesterday' ou 'last week', o verbo vai para o passado (-ed)."
+  - errado: "I didn't knew the tool."
+    certo: "I didn't know the tool."
+    explicacao: "Depois de 'didn't' o verbo fica na forma base."
+  - errado: "I received a feedback."
+    certo: "I received feedback."
+    explicacao: "Feedback é incontável: não leva 'a'."
+  - errado: "I prefer work alone."
+    certo: "I prefer to work alone."
+    explicacao: "Depois de 'prefer' use 'to' + verbo."
+
+pacotes:
+  - nivel: A2
+    blocos:
+      - id: problem-solved
+        chunks:
+          - "The problem was that [problema]."
+          - "I decided to [decisão]."
+          - "First, I [primeira ação]. Then, I [segunda ação]."
+          - "In the end, [resultado]."
+        chunks_followup:
+          - "First, I [primeira ação], because [motivo]."
+          - "I learned that [aprendizado]."
+        vocabulario:
+          problemas: ["the app was very slow", "the deadline was short", "the client changed the plan", "I didn't know the tool"]
+          decisoes: ["check the database", "ask for help early", "make a list of tasks", "study the documentation"]
+          primeiras_acoes: ["checked the logs", "talked to my team", "read the error"]
+          segundas_acoes: ["fixed a query", "wrote a test", "updated the client"]
+          resultados: ["the app was faster", "we finished on time", "it wasn't perfect, but we had a clear next step"]
+          motivos: ["I wanted to understand the problem", "time was short"]
+          aprendizados: ["testing is important", "asking early saves time", "a list helps me focus"]
+        explicacao: "Problema → ação → resultado. Depois de 'had to' e 'decided to', verbo na forma base. Feche com o que aprendeu."
+        resposta_modelo: "Last month, the problem was that the client changed the plan. I decided to make a list of tasks. First, I talked to my team. Then, I updated the client. In the end, we finished on time."
+      - id: alone-or-team
+        chunks:
+          - "I prefer to work [forma de trabalho] because [motivo]."
+          - "But I also like to work [outra forma] when [situação]."
+        chunks_followup:
+          - "For example, last month I [ação no passado], and [resultado]."
+        vocabulario:
+          formas_de_trabalho: ["in a team", "alone", "in a small team", "with one partner"]
+          outras_formas: ["alone", "in a team", "with one partner"]
+          motivos: ["we share ideas", "I can focus on hard problems", "I learn from other developers", "we find bugs faster"]
+          situacoes: ["I need to focus", "the task is new for me", "we have a big decision", "I write documentation"]
+          acoes_no_passado: ["paired with a teammate on a bug", "planned a feature with the designer", "finished a migration alone", "asked the team for a quick review"]
+          resultados: ["we fixed it in one hour", "we shipped on time", "the code was cleaner", "I learned a new tool"]
+        explicacao: "Responda com preferência + motivo + exemplo. Mostrar que também sabe trabalhar do outro jeito é um ponto a favor."
+        resposta_modelo: "I prefer to work in a team because we share ideas. But I also like to work alone when I need to focus. For example, last month I paired with a teammate on a bug, and we fixed it in one hour."
+      - id: team-values
+        chunks:
+          - "I value [valor] because it helps us [benefício]."
+          - "I usually [hábito de time]."
+          - "For example, when [problema], I [ação no passado]."
+        chunks_followup:
+          - "It's important to me because [motivo]."
+        vocabulario:
+          valores: ["communication", "trust", "teamwork", "honest feedback", "respect"]
+          beneficios: ["solve problems", "finish on time", "learn faster", "avoid rework"]
+          habitos_de_time: ["share updates every day", "ask questions early", "help new colleagues", "give clear code reviews"]
+          problemas: ["our app was slow", "a deploy failed", "the client changed the plan", "a teammate was blocked"]
+          acoes_no_passado: ["talked to my team", "shared the logs", "helped a colleague", "wrote a short summary"]
+          motivos: ["good teams talk early", "nobody works alone on a problem", "I learn a lot from my team"]
+        explicacao: "A opinião fica no presente (I value, it helps us, I usually); o exemplo, no passado. 'It helps us' leva -s em helps e verbo base depois. Sua história do bloco 1 pode virar o exemplo."
+        resposta_modelo: "I value teamwork because it helps us finish on time. I usually help new colleagues. For example, when a deploy failed, I shared the logs, and we found the cause in minutes."
+    erros_comuns:
+      - errado: "We had to finished the feature."
+        certo: "We had to finish the feature."
+        explicacao: "Depois de 'had to' o verbo fica na forma base."
+      - errado: "I decide to ask for help."
+        certo: "I decided to ask for help."
+        explicacao: "Só o primeiro verbo vai para o passado: decided to ask."
+      - errado: "Was difficult."
+        certo: "It was difficult."
+        explicacao: "Em inglês a frase precisa de sujeito."
+      - errado: "I give value to communication."
+        certo: "I value communication."
+        explicacao: "'Value' já é o verbo."
+      - errado: "I learned to asking for help."
+        certo: "I learned to ask for help. / I learned that asking early saves time."
+        explicacao: "'Learned to' + verbo base; 'learned that' + frase completa."
+      - errado: "It help us to solve problems."
+        certo: "It helps us solve problems."
+        explicacao: "It + helps (com -s), e o verbo seguinte na forma base."
+    exemplo_referencia: |
+      Manager: "Tell me about a problem you solved at work."
+      Candidate: "Sure. Last month, the problem was that the client changed the plan. I decided to make a list of tasks. First, I talked to my team. Then, I updated the client. In the end, we finished on time. I learned that asking early saves time."
+      Manager: "What did you do first?"
+      Candidate: "First, I talked to my team, because time was short."
+      Manager: "Do you prefer to work alone or in a team? Why?"
+      Candidate: "I prefer to work in a team because we share ideas. But I also like to work alone when I need to focus. For example, last month I paired with a teammate on a bug, and we fixed it in one hour."
+      Manager: "What do you value most in a team?"
+      Candidate: "I value teamwork because it helps us finish on time. I usually help new colleagues. For example, when a deploy failed, I shared the logs, and we found the cause in minutes."
+      Manager: "Why is that important to you?"
+      Candidate: "It's important to me because good teams talk early."
+
+exemplo_referencia: |
+  Manager: "Tell me about a problem you solved at work."
+  Candidate: "Let me think... Last sprint, a test failed every day. I asked for help and wrote a new test. In the end, we finished on time."
+  Manager: "What did you do first?"
+  Candidate: "First, I read the error."
+  Manager: "Do you prefer to work alone or in a team? Why?"
+  Candidate: "I like both, but I prefer to work in a team because we share ideas."
+  Manager: "Can you give me an example?"
+  Candidate: "For example, last week I paired with a teammate on a bug."
+  Manager: "What do you value most in a team?"
+  Candidate: "I value honest feedback. For example, I ask questions early."
+  Manager: "Why is that important to you?"
+  Candidate: "Because it helps us avoid mistakes."

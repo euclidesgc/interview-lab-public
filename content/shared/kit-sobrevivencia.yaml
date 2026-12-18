@@ -4,7 +4,7 @@
 
 expressoes:
   - id: ganhar_tempo
-    exemplos: ["Good question, give me a moment...", "Just a moment, let me think..."]
+    exemplos: ["Good question, give me a moment...", "Just a moment, let me think...", "That's a good question..."]
     significado: "Boa pergunta, me dê um momento... / Só um instante, estou pensando..."
     reacao_entrevistador: "Espere com paciência; pode dizer 'Sure, take your time.'"
 
@@ -20,9 +20,24 @@ expressoes:
     efeito_no_app: reduzir_velocidade_voz   # o app diminui a velocidade do TTS até o fim da sessão
 
   - id: confirmar_entendimento
-    exemplos: ["So you mean [palavra], right?"]
+    exemplos: ["So you mean [palavra], right?", "Do you mean [palavra]?", "Just to make sure I got your point, are you asking about...?"]
     significado: "Então é [palavra], certo?"
     reacao_entrevistador: "Confirme ou explique com outras palavras."
+
+  - id: explicar_de_novo
+    exemplos: ["What I mean is...", "Let me try again."]
+    significado: "O que eu quero dizer é... / Deixa eu tentar de novo."
+    reacao_entrevistador: "Espere o aluno recomeçar, sem completar a frase."
+
+  - id: perguntar_palavra
+    exemplos: ["How do you say [palavra] in English?"]
+    significado: "Como se diz [palavra] em inglês?"
+    reacao_entrevistador: "Diga a palavra em inglês e espere."
+
+  - id: limite_honesto
+    exemplos: ["I haven't used it in production yet, but I have experience with..."]
+    significado: "Ainda não usei em produção, mas tenho experiência com..."
+    reacao_entrevistador: "Aceite e pergunte sobre a experiência citada."
 
 # Comportamentos a evitar (sinalizados no relatório)
 evitar:
@@ -31,3 +46,8 @@ evitar:
     orientacao: "Pedir desculpas pelo inglês passa insegurança; troque por uma das expressões do kit."
   - id: silencio_absoluto
     orientacao: "Evite ficar muito tempo calado: diga algo como 'Just a moment, let me think...' enquanto organiza a resposta."
+  - id: inventar_resultado
+    orientacao: "Não invente números; sem experiência, use um curso ou projeto pessoal."
+  - id: culpar_pessoas
+    exemplos: ["It was my teammate's fault."]
+    orientacao: "Não culpe colegas; conte o que VOCÊ fez."
