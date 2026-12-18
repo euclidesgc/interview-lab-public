@@ -49,6 +49,7 @@ import {
   sortLevelProfiles,
   StorageError,
   type ThemeSeed,
+  type ThemeSeedResult,
   type PersistResult,
   type SessionFileHandle,
   type SessionFileName,
@@ -65,6 +66,7 @@ import type { ContentImportStore } from '../contentImportStore';
 import { PgContentImports } from './contentImports';
 import type { JobTargetStore } from '../jobTargetStore';
 import { PgJobTargets } from './jobTargets';
+import { planThemeSeed, planWrites } from '../themeSeedPlan';
 
 const SESSION_ID_RE = /^[0-9a-f-]{36}$/;
 const TOKEN_HASH_RE = /^[a-f0-9]{64}$/;
@@ -534,49 +536,74 @@ export class PostgresStorage implements Storage {
     return c;
   }
 
-  async seedThemeContent(seed: ThemeSeed): Promise<boolean> {
-    // Validate everything first; then one transaction, under a lock, only if there is no theme yet.
+  async seedThemeContent(seed: ThemeSeed): Promise<ThemeSeedResult> {
+    // Validate everything first; then one transaction, under a lock, that reads the state, plans
+    // (src/server/themeSeedPlan.ts) and inserts only what is missing. Inserts never update
+    // (ON CONFLICT DO NOTHING), so an admin's concurrent write is never overwritten.
     const themes = seed.bundles.map((b) => validateTheme(b.theme));
-    const packs = seed.bundles.flatMap((b, i) => b.packs.map((p) => validateLevelPack(p, themes[i])));
-    const companies = seed.bundles.map((b) => validateCompany(b.company));
-    const grammar = seed.libraries.grammarPoints.map((g) => validateGrammarPoint(g));
-    const phrases = seed.libraries.survivalPhrases.map((x) => validateSurvivalPhrase(x));
-    return this.db.transaction('gravar o conteúdo inicial (temas)', async (q) => {
+    const valid: ThemeSeed = {
+      bundles: seed.bundles.map((b, i) => ({ theme: themes[i], packs: b.packs.map((p) => validateLevelPack(p, themes[i])), company: validateCompany(b.company) })),
+      libraries: {
+        grammarPoints: seed.libraries.grammarPoints.map((g) => validateGrammarPoint(g)),
+        survivalPhrases: seed.libraries.survivalPhrases.map((x) => validateSurvivalPhrase(x)),
+      },
+    };
+    return this.db.transaction('gravar o conteúdo embutido (temas)', async (q) => {
       await q('SELECT pg_advisory_xact_lock($1)', [THEME_SEED_LOCK]);
-      const { rows } = await q('SELECT 1 FROM interview_themes LIMIT 1');
-      if (rows.length) return false;
-      for (const g of grammar) {
-        await q('INSERT INTO grammar_points (id, position, data) VALUES ($1, (SELECT coalesce(max(position), 0) + 1 FROM grammar_points), $2::jsonb) ON CONFLICT DO NOTHING', [
-          g.id,
-          JSON.stringify(g),
-        ]);
+      const ids = async (sql: string) => (await q<{ id: string }>(sql)).rows.map((r) => r.id);
+      const offered = await ids('SELECT theme_id AS id FROM builtin_themes_offered');
+      const companies = (await q<{ id: string; is_default: boolean }>('SELECT id, is_default FROM practice_companies')).rows;
+      const plan = planThemeSeed(valid, {
+        themeIds: await ids('SELECT id FROM interview_themes'),
+        grammarIds: await ids('SELECT id FROM grammar_points'),
+        phraseIds: await ids('SELECT id FROM survival_phrases'),
+        companyIds: companies.map((c) => c.id),
+        hasDefaultCompany: companies.some((c) => c.is_default),
+        offeredThemeIds: offered.length ? offered : null,
+      });
+      const result: ThemeSeedResult = { firstBoot: plan.firstBoot, themeIds: [], grammarPoints: 0, survivalPhrases: 0, companies: 0 };
+      if (!planWrites(plan)) return result;
+      for (const g of plan.grammarPoints) {
+        const r = await q(
+          'INSERT INTO grammar_points (id, position, data) VALUES ($1, (SELECT coalesce(max(position), 0) + 1 FROM grammar_points), $2::jsonb) ON CONFLICT DO NOTHING',
+          [g.id, JSON.stringify(g)],
+        );
+        result.grammarPoints += r.rowCount ?? 0;
       }
-      for (const x of phrases) {
-        await q('INSERT INTO survival_phrases (id, position, data) VALUES ($1, (SELECT coalesce(max(position), 0) + 1 FROM survival_phrases), $2::jsonb) ON CONFLICT DO NOTHING', [
-          x.id,
-          JSON.stringify(x),
-        ]);
+      for (const x of plan.survivalPhrases) {
+        const r = await q(
+          'INSERT INTO survival_phrases (id, position, data) VALUES ($1, (SELECT coalesce(max(position), 0) + 1 FROM survival_phrases), $2::jsonb) ON CONFLICT DO NOTHING',
+          [x.id, JSON.stringify(x)],
+        );
+        result.survivalPhrases += r.rowCount ?? 0;
       }
-      const { rows: hasDefault } = await q('SELECT 1 FROM practice_companies WHERE is_default');
-      let defaultTaken = hasDefault.length > 0;
-      for (const c of companies) {
-        const isDefault = c.isDefault && !defaultTaken;
+      for (const c of plan.companies) {
         const r = await q(
           `INSERT INTO practice_companies (id, name, sector, description, role, stack, team, is_default) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING`,
-          [c.id, c.name, c.sector, c.description, c.role, c.stack, c.team, isDefault],
+          [c.id, c.name, c.sector, c.description, c.role, c.stack, c.team, c.isDefault],
         );
-        if (r.rowCount && isDefault) defaultTaken = true;
+        result.companies += r.rowCount ?? 0;
       }
-      for (const t of themes) {
-        await q('INSERT INTO interview_themes (id, status, version, core) VALUES ($1, $2, $3, $4::jsonb)', [t.id, t.status, t.version, JSON.stringify(t)]);
+      for (const { theme: t, packs } of plan.bundles) {
+        const r = await q('INSERT INTO interview_themes (id, status, version, core) VALUES ($1, $2, $3, $4::jsonb) ON CONFLICT DO NOTHING', [
+          t.id,
+          t.status,
+          t.version,
+          JSON.stringify(t),
+        ]);
+        if (!r.rowCount) continue;
+        result.themeIds.push(t.id);
         if (t.status === 'published') {
           await q('INSERT INTO interview_theme_versions (theme_id, version, snapshot) VALUES ($1, $2, $3::jsonb)', [t.id, t.version, JSON.stringify(t)]);
         }
+        for (const p of packs) {
+          await q('INSERT INTO theme_level_packs (theme_id, level, data) VALUES ($1, $2, $3::jsonb)', [p.themeId, p.level, JSON.stringify(p)]);
+        }
       }
-      for (const p of packs) {
-        await q('INSERT INTO theme_level_packs (theme_id, level, data) VALUES ($1, $2, $3::jsonb)', [p.themeId, p.level, JSON.stringify(p)]);
+      for (const id of plan.newlyOffered) {
+        await q('INSERT INTO builtin_themes_offered (theme_id) VALUES ($1) ON CONFLICT DO NOTHING', [id]);
       }
-      return true;
+      return result;
     });
   }
 

@@ -476,6 +476,15 @@ try {
     assert.equal((await mod.themeStorageContract(fresh, { contentDir, userId: 'dev', tag: 'b', scratch: true })).seededNow, true);
   });
 
+  await test('temas: seed incremental numa instalação antiga (só screening-call, sem registro), segunda subida, tema apagado não volta', async () => {
+    const mod = await buildThemeContract();
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'il-seed-'));
+    await mod.themeSeedUpgradeContract(new mod.LocalStorage(dir), { contentDir: path.join(root, 'content'), userId: 'dev' });
+    // The record is in content.json, apart from the themes.
+    const file = JSON.parse(readFileSync(path.join(dir, 'content.json'), 'utf8'));
+    assert.ok(file.offeredThemeIds.includes('screening-call') && file.offeredThemeIds.includes('contract-new-builtin'));
+  });
+
   // ---------------------------------------------------------------------------
   const ev = openEvents();
   await ev.ready;

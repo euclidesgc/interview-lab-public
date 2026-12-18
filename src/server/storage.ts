@@ -48,6 +48,7 @@ import { validateProfile } from '../core/profile';
 import { USER_ID_RE } from './auth';
 import { LocalContentImports, type ContentImportStore } from './contentImportStore';
 import { LocalJobTargets, type JobTargetStore } from './jobTargetStore';
+import { planThemeSeed, planWrites } from './themeSeedPlan';
 
 /**
  * O armazenamento (banco ou servidor de arquivos) não respondeu ou recusou o pedido. As rotas
@@ -140,10 +141,21 @@ export interface SessionFileHandle {
   stream(start: number, end: number): Readable;
 }
 
-/** Content written on the first boot: the old YAML, converted (src/server/themeContent.ts). */
+/** The built-in content the boot seed offers: the YAML files, converted (src/server/themeContent.ts). */
 export interface ThemeSeed {
   bundles: ThemeBundle[];
   libraries: ThemeLibraries;
+}
+
+/** What one boot seed wrote (src/server/themeSeedPlan.ts). */
+export interface ThemeSeedResult {
+  /** The storage had no theme and no offered record: the whole seed was written. */
+  firstBoot: boolean;
+  /** Ids of the themes inserted, in seed order. */
+  themeIds: string[];
+  grammarPoints: number;
+  survivalPhrases: number;
+  companies: number;
 }
 
 /** Companies: the default one first, then by name. */
@@ -237,10 +249,11 @@ export interface Storage {
   /** Creates or replaces a company; a new default takes the place of the old one. */
   saveCompany(data: unknown): Promise<PracticeCompany>;
   /**
-   * Writes `seed` only if there is no theme yet (first boot), all or nothing. Safe when two servers
-   * boot at once. Resolves true if it wrote.
+   * Adds the built-in content this storage does not have yet (`planThemeSeed`, the rule is in
+   * src/server/themeContent.ts) and records the built-in theme ids as offered; never changes what
+   * exists. All or nothing; safe when two servers boot at once.
    */
-  seedThemeContent(seed: ThemeSeed): Promise<boolean>;
+  seedThemeContent(seed: ThemeSeed): Promise<ThemeSeedResult>;
 }
 
 /** content.json of the disk version. */
@@ -252,6 +265,8 @@ interface ContentFile {
   grammarPoints: GrammarPoint[];
   survivalPhrases: SurvivalPhrase[];
   companies: PracticeCompany[];
+  /** Built-in theme ids already offered by the boot seed (absent in files written before it existed). */
+  offeredThemeIds?: string[];
 }
 
 const emptyContent = (): ContentFile => ({ version: 1, themes: [], versions: [], packs: [], grammarPoints: [], survivalPhrases: [], companies: [] });
@@ -677,27 +692,44 @@ export class LocalStorage implements Storage {
     return company;
   }
 
-  async seedThemeContent(seed: ThemeSeed): Promise<boolean> {
+  async seedThemeContent(seed: ThemeSeed): Promise<ThemeSeedResult> {
     const c = this.readContent();
-    if (c.themes.length > 0) return false;
-    // Validate everything first: all or nothing.
-    const themes = seed.bundles.map((b) => validateTheme(b.theme));
-    const packs = seed.bundles.flatMap((b, i) => b.packs.map((p) => validateLevelPack(p, themes[i])));
-    const companies = seed.bundles.map((b) => validateCompany(b.company));
-    const now = new Date().toISOString();
-    const next: ContentFile = {
-      ...c,
-      themes: themes.map((theme) => ({ theme, updatedBy: null, updatedAt: now })),
-      versions: themes.filter((t) => t.status === 'published').map((t) => ({ themeId: t.id, version: t.version, snapshot: t, publishedAt: now })),
-      packs,
-      grammarPoints: seed.libraries.grammarPoints.reduce((acc, g) => (acc.some((x) => x.id === g.id) ? acc : upsertById(acc, validateGrammarPoint(g))), c.grammarPoints),
-      survivalPhrases: seed.libraries.survivalPhrases.reduce((acc, x) => (acc.some((y) => y.id === x.id) ? acc : upsertById(acc, validateSurvivalPhrase(x))), c.survivalPhrases),
-      companies: companies.reduce((acc, x) => {
-        if (acc.some((y) => y.id === x.id)) return acc;
-        return [...acc, acc.some((y) => y.isDefault) ? { ...x, isDefault: false } : x];
-      }, c.companies),
+    const plan = planThemeSeed(seed, {
+      themeIds: c.themes.map((t) => t.theme.id),
+      grammarIds: c.grammarPoints.map((g) => g.id),
+      phraseIds: c.survivalPhrases.map((x) => x.id),
+      companyIds: c.companies.map((x) => x.id),
+      hasDefaultCompany: c.companies.some((x) => x.isDefault),
+      offeredThemeIds: c.offeredThemeIds ?? null,
+    });
+    const result: ThemeSeedResult = {
+      firstBoot: plan.firstBoot,
+      themeIds: plan.bundles.map((b) => b.theme.id),
+      grammarPoints: plan.grammarPoints.length,
+      survivalPhrases: plan.survivalPhrases.length,
+      companies: plan.companies.length,
     };
-    this.writeContent(next);
-    return true;
+    if (!planWrites(plan)) return result;
+    // Validate everything first: all or nothing.
+    const themes = plan.bundles.map((b) => validateTheme(b.theme));
+    const packs = plan.bundles.flatMap((b, i) => b.packs.map((p) => validateLevelPack(p, themes[i])));
+    const companies = plan.companies.map((x) => validateCompany(x));
+    const grammar = plan.grammarPoints.map((g) => validateGrammarPoint(g));
+    const phrases = plan.survivalPhrases.map((x) => validateSurvivalPhrase(x));
+    const now = new Date().toISOString();
+    this.writeContent({
+      ...c,
+      themes: [...c.themes, ...themes.map((theme) => ({ theme, updatedBy: null, updatedAt: now }))],
+      versions: [
+        ...c.versions,
+        ...themes.filter((t) => t.status === 'published').map((t) => ({ themeId: t.id, version: t.version, snapshot: t, publishedAt: now })),
+      ],
+      packs: [...c.packs, ...packs],
+      grammarPoints: [...c.grammarPoints, ...grammar],
+      survivalPhrases: [...c.survivalPhrases, ...phrases],
+      companies: [...c.companies, ...companies],
+      offeredThemeIds: [...(c.offeredThemeIds ?? []), ...plan.newlyOffered],
+    });
+    return result;
   }
 }

@@ -17,6 +17,9 @@
 //                       (src/shared/studentDocuments.ts); o arquivo original nunca é guardado
 //   content_imports     textos importados à espera do rascunho do agente (src/shared/contentImports.ts)
 //   interview_sessions.context_snapshot  o que o contexto da sessão usou (src/core/interview/context.ts)
+//   job_targets         vagas-alvo do aluno (src/shared/jobTargets.ts)
+//   builtin_themes_offered  ids dos temas embutidos que o seed da subida já ofereceu a esta instalação
+//                       (src/server/themeContent.ts); um tema apagado pelo admin não volta
 //
 // Regras: uma migration aplicada nunca é editada; mudança de esquema é sempre uma migration nova, no
 // fim da lista. Cada uma roda numa transação, junto com o registro em `schema_migrations`.
@@ -304,6 +307,20 @@ export const MIGRATIONS: Migration[] = [
         updated_at   timestamptz NOT NULL DEFAULT now()
       );
       CREATE INDEX job_targets_user_idx ON job_targets (user_id, created_at);
+    `,
+  },
+  {
+    version: 10,
+    name: 'temas_embutidos_oferecidos',
+    sql: `
+      -- Built-in theme ids (content/roteiros/*.yaml) the boot seed already offered to this install
+      -- (src/server/themeContent.ts). A theme whose id is here is never inserted again, so one an admin
+      -- deleted stays deleted. No foreign key: the row outlives the theme. Empty on an install seeded by
+      -- the older code; the seed then counts the stored themes and screening-call as offered.
+      CREATE TABLE builtin_themes_offered (
+        theme_id   text PRIMARY KEY,
+        offered_at timestamptz NOT NULL DEFAULT now()
+      );
     `,
   },
 ];

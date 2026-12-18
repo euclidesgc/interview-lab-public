@@ -47,8 +47,9 @@ if (config.storage === 'postgres') {
 
 storage ??= new LocalStorage(config.dataDir);
 
-// Temas: na primeira subida (armazenamento sem nenhum tema), o conteúdo dos YAML vai para o
-// armazenamento. Se falhar, o servidor sobe mesmo assim: as entrevistas vêm dos YAML (e o log diz).
+// Temas: a cada subida, o conteúdo embutido (YAML) que o armazenamento ainda não tem vai para ele, sem
+// alterar o que existe (regra em src/server/themeContent.ts). Se falhar, o servidor sobe mesmo assim:
+// as entrevistas vêm do que já está gravado ou dos YAML (e o log diz).
 try {
   console.log(`[dados] ${await seedThemeContent(storage, config.contentDir)}`);
 } catch (e) {

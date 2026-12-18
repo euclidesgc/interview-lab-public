@@ -1,13 +1,28 @@
 // Interview content from the storage, with the YAML files as fallback.
 //
-// - First boot: `seedThemeContent` converts content/roteiros/*.yaml and content/shared/*.yaml
-//   (src/core/interview/themeConvert.ts) and writes them to the storage if it has no theme yet.
+// - Every boot: `seedThemeContent` converts content/roteiros/*.yaml and content/shared/*.yaml
+//   (src/core/interview/themeConvert.ts) and adds to the storage the built-in content it does not have
+//   yet (plan in src/server/themeSeedPlan.ts, the same for the file and the Postgres storage):
+//   - First boot (no theme and no offered record): everything is written, as always.
+//   - Afterwards, only what is missing is inserted; nothing that exists is ever changed, even if the
+//     YAML differs (an admin may have edited it). Grammar points and survival phrases: by id, those the
+//     storage lacks (admins cannot delete them). The practice company: only if there is none.
+//   - Themes: each install keeps a record of the built-in theme ids already offered to it
+//     (`builtin_themes_offered` in Postgres, `offeredThemeIds` in content.json). A built-in theme is
+//     inserted (published, with its level packs) only if its id is neither stored nor in that record,
+//     and every built-in id is then recorded. So a new theme arrives on the next boot, and a built-in
+//     theme removed from the storage does not come back, even if every theme was removed. (The theme
+//     editor refuses to delete a repository theme, 409 `tema_do_repositorio` in themeAdmin.ts, so today
+//     that means a removal outside the app; the record is what keeps it gone if that rule is lifted.)
+//   - Upgrade: an install seeded by the older code (themes stored, no record) counts its stored themes
+//     and `screening-call` (the only theme that code ever wrote) as offered, and gets the rest.
+//   - A theme is inserted only with the grammar points it refers to present after the same run.
 // - Each interview: `loadThemeContent` reads the theme (an old id such as `mock-rapido-a1` is an
 //   alias), its level packs, the libraries and the default company from the storage and turns them
 //   into the content the engine and the prompt read. A theme the storage does not have comes from the
 //   YAML files, through the same conversion (so the prompt is the same either way). A theme that is
 //   in the storage but not published is not found. A storage failure is not hidden: it propagates.
-// - The YAML files stay in the repository for one release, as this fallback and for the tests.
+// - The YAML files stay in the repository: they are the seed, this fallback and the tests' reference.
 // - Job targets (S9): `loadSessionContent` reads the student's job (`jobTargetId`), puts its section in
 //   the session context and builds the virtual theme `job` ("Requisitos da vaga") when it is asked for;
 //   with `companyMode: 'real'` the company of the call is the posting's. `themeMinutes` overrides the
@@ -57,14 +72,24 @@ export function readContentSeed(contentDir: string): ThemeSeed {
   return { bundles, libraries };
 }
 
-/** First boot: writes the YAML content to an empty storage. Returns a log line. */
+/** Every boot: adds the built-in content the storage does not have yet (rule above). Returns a log line. */
 export async function seedThemeContent(storage: Storage, contentDir: string): Promise<string> {
   const seed = readContentSeed(contentDir);
-  const wrote = await storage.seedThemeContent(seed);
-  return wrote
-    ? `conteúdo inicial gravado: ${seed.bundles.length} tema(s) (${seed.bundles.map((b) => b.theme.id).join(', ')}), ` +
-        `${seed.libraries.grammarPoints.length} pontos de gramática, ${seed.libraries.survivalPhrases.length} expressões do kit`
-    : 'temas já estavam no armazenamento (seed não precisou rodar)';
+  const r = await storage.seedThemeContent(seed);
+  if (r.firstBoot) {
+    return (
+      `conteúdo inicial gravado: ${seed.bundles.length} tema(s) (${seed.bundles.map((b) => b.theme.id).join(', ')}), ` +
+      `${seed.libraries.grammarPoints.length} pontos de gramática, ${seed.libraries.survivalPhrases.length} expressões do kit`
+    );
+  }
+  if (!r.themeIds.length && !r.grammarPoints && !r.survivalPhrases && !r.companies) {
+    return 'conteúdo embutido completo: nada faltava (temas já estavam no armazenamento)';
+  }
+  return (
+    `conteúdo embutido novo gravado: ${r.themeIds.length} tema(s)${r.themeIds.length ? ` (${r.themeIds.join(', ')})` : ''}, ` +
+    `${r.grammarPoints} pontos de gramática, ${r.survivalPhrases} expressões do kit` +
+    (r.companies ? `, ${r.companies} empresa(s) de prática` : '')
+  );
 }
 
 export interface LoadedContent {

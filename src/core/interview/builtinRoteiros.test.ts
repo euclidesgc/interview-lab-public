@@ -1,4 +1,4 @@
-// Every built-in roteiro (content/roteiros/*.yaml) is seeded on first boot. This test loads them ALL the
+// Every built-in roteiro (content/roteiros/*.yaml) is seeded on boot (when missing). This test loads them ALL the
 // way the seed does (roteirosToBundles), validates them with the real validators and builds the
 // interview prompt and the session context from each one, at every CEFR level. A new file that is
 // invalid, repeats an id or breaks the company rule fails here, with the file name in the message.

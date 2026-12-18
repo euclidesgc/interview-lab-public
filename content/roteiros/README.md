@@ -1,7 +1,10 @@
 # Roteiros embutidos
 
-Cada `*.yaml` desta pasta vira um tema publicado na primeira subida do servidor (só quando o
-armazenamento ainda não tem nenhum tema). A conversão está em `src/core/interview/themeConvert.ts`
+Cada `*.yaml` desta pasta vira um tema publicado. A cada subida, o servidor grava os temas embutidos
+que a instalação ainda não recebeu (e os itens novos de `content/shared`), sem nunca alterar o que já
+existe: editar um YAML de um tema que a instalação já tem não muda o tema dela, e um tema embutido que
+saiu do armazenamento não volta (a regra completa está no cabeçalho de `src/server/themeContent.ts`). Um tema
+novo precisa de um `id` novo. A conversão está em `src/core/interview/themeConvert.ts`
 (`roteiroToBundle`, `roteirosToBundles`) e o seed em `src/server/themeContent.ts`.
 
 Para validar um arquivo novo (carrega TODOS os roteiros, valida com os validadores reais e monta o

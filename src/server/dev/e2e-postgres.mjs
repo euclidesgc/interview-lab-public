@@ -49,10 +49,17 @@ import { themeApiTests } from './e2e-themes.mjs';
 import { contentDraftingTests } from './e2e-content-drafting.mjs';
 import { jobsApiTests } from './e2e-jobs.mjs';
 import { cvStoriesApiTests } from './e2e-cv-stories.mjs';
+import { parse as parseYaml } from 'yaml';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const svc = devServices();
 const run = randomBytes(4).toString('hex');
+/** Built-in theme ids, in seed order (content/roteiros/*.yaml by file name; the old mock is screening-call). */
+const BUILTIN_THEMES = readdirSync(path.join(root, 'content', 'roteiros'))
+  .filter((f) => f.endsWith('.yaml'))
+  .sort()
+  .map((f) => parseYaml(readFileSync(path.join(root, 'content', 'roteiros', f), 'utf8')).id)
+  .map((id) => (id === 'mock-rapido-a1' ? 'screening-call' : id));
 const dbName = `il_test_${run}`;
 const bucket = `il-test-${run}`;
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'il-pg-'));
@@ -548,8 +555,8 @@ try {
   await test('subida num banco novo: migrations sob trava, tabelas (com a user_settings vazia: gravação em vídeo desligada para todos), chaves estrangeiras em cascata, bucket criado (fora de produção) e usuários iniciais', async () => {
     srv = await startServer(serverEnv({ SEED_ADMIN_EMAIL: seedEmail, SEED_ADMIN_NAME: 'Dona do Site' }));
     c = client(srv.base);
-    assert.match(srv.log(), /\[dados\] Postgres em 127\.0\.0\.1:\d+\/il_test_\w+: migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\)\n/);
-    assert.match(srv.log(), /\[dados\] conteúdo inicial gravado: 1 tema\(s\) \(screening-call\), \d+ pontos de gramática, \d+ expressões do kit/);
+    assert.match(srv.log(), /\[dados\] Postgres em 127\.0\.0\.1:\d+\/il_test_\w+: migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\), 10 \(temas_embutidos_oferecidos\)\n/);
+    assert.match(srv.log(), new RegExp(`\\[dados\\] conteúdo inicial gravado: ${BUILTIN_THEMES.length} tema\\(s\\) \\(${BUILTIN_THEMES.join(', ')}\\), \\d+ pontos de gramática, \\d+ expressões do kit`));
     assert.match(srv.log(), /\[dados\] cadastrado: usuário de desenvolvimento \(dev\), usuário inicial \(SEED_ADMIN_EMAIL\)/);
     assert.match(srv.log(), new RegExp(`bucket "${bucket}" criado`));
     assert.match(srv.log(), /dados: Postgres \+ S3/);
@@ -561,6 +568,7 @@ try {
 
     const tables = (await rows("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1")).map((r) => r.table_name);
     assert.deepEqual(tables, [
+      'builtin_themes_offered',
       'connector_tokens',
       'content_imports',
       'english_level_profiles',
@@ -630,13 +638,17 @@ try {
       { version: 7, name: 'documentos_do_aluno' },
       { version: 8, name: 'importacoes_de_conteudo' },
       { version: 9, name: 'vagas_alvo' },
+      { version: 10, name: 'temas_embutidos_oferecidos' },
     ]);
-    // Conteúdo inicial: o tema, o pacote A1, a empresa padrão e as bibliotecas.
-    assert.deepEqual(await rows('SELECT id, status, version, owner_user_id, updated_by FROM interview_themes'), [
-      { id: 'screening-call', status: 'published', version: 1, owner_user_id: null, updated_by: null },
-    ]);
-    assert.deepEqual(await rows('SELECT theme_id, version FROM interview_theme_versions'), [{ theme_id: 'screening-call', version: 1 }]);
-    assert.deepEqual(await rows('SELECT theme_id, level FROM theme_level_packs'), [{ theme_id: 'screening-call', level: 'A1' }]);
+    // Conteúdo inicial: todos os temas embutidos (publicados), os pacotes, a empresa padrão, as
+    // bibliotecas e o registro dos temas oferecidos.
+    assert.deepEqual(
+      await rows('SELECT id, status, version, owner_user_id, updated_by FROM interview_themes ORDER BY id'),
+      [...BUILTIN_THEMES].sort().map((id) => ({ id, status: 'published', version: 1, owner_user_id: null, updated_by: null })),
+    );
+    assert.deepEqual(await rows('SELECT theme_id, version FROM interview_theme_versions ORDER BY 1'), [...BUILTIN_THEMES].sort().map((theme_id) => ({ theme_id, version: 1 })));
+    assert.ok((await rows('SELECT theme_id, level FROM theme_level_packs')).some((r) => r.theme_id === 'screening-call' && r.level === 'A1'));
+    assert.deepEqual((await rows('SELECT theme_id FROM builtin_themes_offered ORDER BY 1')).map((r) => r.theme_id), [...BUILTIN_THEMES].sort());
     assert.deepEqual(await rows('SELECT id, is_default FROM practice_companies'), [{ id: 'lumora-pay', is_default: true }]);
     assert.ok((await rows('SELECT count(*)::int AS n FROM grammar_points'))[0].n >= 10);
     assert.ok((await rows('SELECT count(*)::int AS n FROM survival_phrases'))[0].n >= 5);
@@ -658,7 +670,7 @@ try {
   // -------------------------------------------------------------------------
   await test('segunda subida e duas subidas simultâneas num banco novo: migrations idempotentes e usuário inicial cadastrado uma só vez', async () => {
     const before = { migrations: await rows('SELECT * FROM schema_migrations ORDER BY version'), users: await rows('SELECT * FROM users ORDER BY id') };
-    assert.equal(before.migrations.length, 9);
+    assert.equal(before.migrations.length, 10);
     // Mesmo e-mail com outra caixa e outro nome: nada muda.
     await restart({ SEED_ADMIN_EMAIL: seedEmail.toUpperCase(), SEED_ADMIN_NAME: 'Outro Nome' });
     assert.match(srv.log(), /esquema conferido \(nenhuma migration pendente\)/);
@@ -687,14 +699,14 @@ try {
         serverEnv({ DATABASE_URL: svc.databaseUrl(other, pgProxy.port), IL_DATA_DIR: path.join(tmp, `par-${n}`), SEED_ADMIN_EMAIL: seedEmail, SEED_ADMIN_NAME: `Instância ${n}` });
       both.push(...(await Promise.all([startServer(env(1)), startServer(env(2))])));
       const logs = both.map((s) => s.log()).join('\n');
-      assert.equal(logs.match(/migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\)\n/g)?.length, 1, 'só uma instância aplicou as migrations');
+      assert.equal(logs.match(/migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\), 10 \(temas_embutidos_oferecidos\)\n/g)?.length, 1, 'só uma instância aplicou as migrations');
       assert.equal(logs.match(/conteúdo inicial gravado/g)?.length, 1, 'só uma instância gravou o conteúdo inicial');
       assert.equal(logs.match(/temas já estavam no armazenamento/g)?.length, 1, 'a outra esperou a trava e encontrou os temas');
       assert.equal(logs.match(/migrations aplicadas/g)?.length, 1);
       assert.equal(logs.match(/esquema conferido/g)?.length, 1, 'a outra esperou a trava e encontrou tudo pronto');
       assert.equal(logs.match(/usuário inicial \(SEED_ADMIN_EMAIL\)/g)?.length, 1, 'o usuário inicial entrou uma vez só');
-      assert.deepEqual((await peek.query('SELECT version FROM schema_migrations ORDER BY version')).rows, [{ version: 1 }, { version: 2 }, { version: 3 }, { version: 4 }, { version: 5 }, { version: 6 }, { version: 7 }, { version: 8 }, { version: 9 }]);
-      assert.equal((await peek.query('SELECT count(*)::int AS n FROM interview_themes')).rows[0].n, 1, 'o tema entrou uma vez só');
+      assert.deepEqual((await peek.query('SELECT version FROM schema_migrations ORDER BY version')).rows, [{ version: 1 }, { version: 2 }, { version: 3 }, { version: 4 }, { version: 5 }, { version: 6 }, { version: 7 }, { version: 8 }, { version: 9 }, { version: 10 }]);
+      assert.equal((await peek.query('SELECT count(*)::int AS n FROM interview_themes')).rows[0].n, BUILTIN_THEMES.length, 'cada tema entrou uma vez só');
       assert.equal((await peek.query('SELECT count(*)::int AS n FROM user_settings')).rows[0].n, 0, 'a tabela das preferências existe e está vazia');
       assert.deepEqual((await peek.query('SELECT email FROM users')).rows.map((r) => r.email).sort(), [seedEmail.toLowerCase(), 'dev@localhost'].sort());
       for (const s of both) assert.equal((await client(s.base).call('GET', '/api/profile', 'dev')).status, 200);
@@ -1202,6 +1214,20 @@ try {
       await fresh.pool.end();
     } finally {
       await dropDatabase(scratchDb);
+    }
+    // Seed incremental: um banco descartável feito "instalação antiga" (só screening-call, sem registro).
+    const upgradeDb = `${dbName}_seed`;
+    await createDatabase(upgradeDb);
+    try {
+      await mod.migrate(svc.databaseUrl(upgradeDb));
+      const old = makeStorage({ database: upgradeDb });
+      await mod.seedUsers(new mod.Db(old.pool), { seedAdmin: null, devAuth: true });
+      await tm.themeSeedUpgradeContract(old.storage, { contentDir, userId: 'dev' });
+      const offered = (await old.pool.query('SELECT theme_id FROM builtin_themes_offered')).rows.map((r) => r.theme_id);
+      assert.ok(offered.includes('screening-call') && offered.includes('contract-new-builtin'));
+      await old.pool.end();
+    } finally {
+      await dropDatabase(upgradeDb);
     }
     // O tema do contrato ficou como rascunho e anotou quem mudou.
     assert.deepEqual(await rows('SELECT status, updated_by FROM interview_themes WHERE id = $1', [`contract-${run}`]), [{ status: 'draft', updated_by: 'dev' }]);
@@ -2021,7 +2047,7 @@ try {
 
       // 1ª subida: aplica só a 3 e promove o usuário inicial.
       let { log, cl } = await boot();
-      assert.match(log, /migrations aplicadas: 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\)\n/);
+      assert.match(log, /migrations aplicadas: 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\), 10 \(temas_embutidos_oferecidos\)\n/);
       assert.doesNotMatch(log, /1 \(esquema_inicial\)|2 \(preferencias_do_usuario\)/, 'as migrations 1 e 2 não rodaram de novo');
       assert.match(log, /\[dados\] cadastrado: usuário inicial \(SEED_ADMIN_EMAIL\) promovido a admin\n/);
       assert.doesNotMatch(log, /usuário de desenvolvimento/, 'o dev só é promovido com o login de desenvolvimento ligado');
@@ -2029,7 +2055,7 @@ try {
       noSecrets(log);
       assert.deepEqual(await adminFlags(peek), { 'dev@localhost': false, [ownerEmail]: true, [studentEmail]: false });
       await same('1ª subida');
-      assert.deepEqual((await peek.query('SELECT version FROM schema_migrations ORDER BY version')).rows, [{ version: 1 }, { version: 2 }, { version: 3 }, { version: 4 }, { version: 5 }, { version: 6 }, { version: 7 }, { version: 8 }, { version: 9 }]);
+      assert.deepEqual((await peek.query('SELECT version FROM schema_migrations ORDER BY version')).rows, [{ version: 1 }, { version: 2 }, { version: 3 }, { version: 4 }, { version: 5 }, { version: 6 }, { version: 7 }, { version: 8 }, { version: 9 }, { version: 10 }]);
       const settings = await systemRows(peek);
       assert.equal(settings.length, 1);
       assert.deepEqual([settings[0].recording_max_minutes, settings[0].updated_by], [40, null], 'a migração deixou a configuração no padrão');
@@ -2513,8 +2539,8 @@ try {
     try {
       let cp = client(prod.base);
       assert.match(prod.log(), /\(produção; login: central; dados: Postgres \+ S3;/);
-      assert.match(prod.log(), /migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\)\n/);
-      assert.match(prod.log(), /conteúdo inicial gravado: 1 tema\(s\) \(screening-call\)/);
+      assert.match(prod.log(), /migrations aplicadas: 1 \(esquema_inicial\), 2 \(preferencias_do_usuario\), 3 \(admin_e_configuracao_do_sistema\), 4 \(temas_de_entrevista\), 5 \(perfis_de_nivel\), 6 \(contexto_da_sessao\), 7 \(documentos_do_aluno\), 8 \(importacoes_de_conteudo\), 9 \(vagas_alvo\), 10 \(temas_embutidos_oferecidos\)\n/);
+      assert.match(prod.log(), new RegExp(`conteúdo inicial gravado: ${BUILTIN_THEMES.length} tema\\(s\\)`));
       assert.match(prod.log(), /\[dados\] cadastrado: usuário inicial \(SEED_ADMIN_EMAIL\)/);
       assert.match(prod.log(), new RegExp(`bucket "${bucket}" conferido`), 'em produção o bucket é só conferido, nunca criado');
       assert.match(prod.log(), /gravação em vídeo: por aluno \(opção em Configurações, desligada por padrão\)/);
